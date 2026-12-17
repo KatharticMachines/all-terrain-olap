@@ -1,0 +1,3205 @@
+{
+  "suite": "allterrain_specialist_workarounds_v1",
+  "mode": "full",
+  "threads": 16,
+  "mem_limit": "48GiB",
+  "mem_limit_bytes": 51539607552,
+  "timeout_s": 30,
+  "packages": {
+    "duckdb": "2.0.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "igraph": "1.0.0",
+    "kuzu": "0.11.3",
+    "chdb": "4.5.1",
+    "datafusion": "55.0.0",
+    "rapidfuzz": "3.14.7",
+    "pyarrow": "26.0.1"
+  },
+  "summary": {
+    "total_workarounds": 63,
+    "status_counts": {
+      "OK": 59,
+      "TIMEOUT": 3,
+      "UNSUPPORTED": 1
+    },
+    "exact_parity_count": 52,
+    "expected_semantic_divergence_count": 3,
+    "proxy_audit_count": 4,
+    "unexpected_mismatch_count": 0,
+    "unexpected_mismatches": [],
+    "by_category": {
+      "graph_db_kuzu": {
+        "total": 8,
+        "ok": 6,
+        "exact_parity": 6,
+        "expected_divergence": 0,
+        "proxy": 0,
+        "timeout": 1,
+        "oom": 0,
+        "unsupported": 1,
+        "skipped": 0,
+        "loc_flat_sum": 31,
+        "loc_wa_sum": 37,
+        "loc_pairs": 6,
+        "avg_loc_multiplier": 1.19
+      },
+      "graph_lib_igraph_scipy": {
+        "total": 9,
+        "ok": 9,
+        "exact_parity": 9,
+        "expected_divergence": 0,
+        "proxy": 0,
+        "timeout": 0,
+        "oom": 0,
+        "unsupported": 0,
+        "skipped": 0,
+        "loc_flat_sum": 56,
+        "loc_wa_sum": 171,
+        "loc_pairs": 9,
+        "avg_loc_multiplier": 3.05
+      },
+      "dialect_windowfunnel": {
+        "total": 4,
+        "ok": 4,
+        "exact_parity": 1,
+        "expected_divergence": 3,
+        "proxy": 0,
+        "timeout": 0,
+        "oom": 0,
+        "unsupported": 0,
+        "skipped": 0,
+        "loc_flat_sum": 38,
+        "loc_wa_sum": 48,
+        "loc_pairs": 4,
+        "avg_loc_multiplier": 1.26
+      },
+      "python_export_numpy_funnel": {
+        "total": 3,
+        "ok": 3,
+        "exact_parity": 3,
+        "expected_divergence": 0,
+        "proxy": 0,
+        "timeout": 0,
+        "oom": 0,
+        "unsupported": 0,
+        "skipped": 0,
+        "loc_flat_sum": 28,
+        "loc_wa_sum": 117,
+        "loc_pairs": 3,
+        "avg_loc_multiplier": 4.18
+      },
+      "manual_sql_rewrite": {
+        "total": 21,
+        "ok": 19,
+        "exact_parity": 19,
+        "expected_divergence": 0,
+        "proxy": 0,
+        "timeout": 2,
+        "oom": 0,
+        "unsupported": 0,
+        "skipped": 0,
+        "loc_flat_sum": 79,
+        "loc_wa_sum": 350,
+        "loc_pairs": 19,
+        "avg_loc_multiplier": 4.43
+      },
+      "python_export_numpy_sweep": {
+        "total": 5,
+        "ok": 5,
+        "exact_parity": 5,
+        "expected_divergence": 0,
+        "proxy": 0,
+        "timeout": 0,
+        "oom": 0,
+        "unsupported": 0,
+        "skipped": 0,
+        "loc_flat_sum": 36,
+        "loc_wa_sum": 155,
+        "loc_pairs": 5,
+        "avg_loc_multiplier": 4.31
+      },
+      "proxy_approx_analysis": {
+        "total": 4,
+        "ok": 4,
+        "exact_parity": 0,
+        "expected_divergence": 0,
+        "proxy": 4,
+        "timeout": 0,
+        "oom": 0,
+        "unsupported": 0,
+        "skipped": 0,
+        "loc_flat_sum": 29,
+        "loc_wa_sum": 53,
+        "loc_pairs": 4,
+        "avg_loc_multiplier": 1.83
+      },
+      "python_export_rapidfuzz": {
+        "total": 9,
+        "ok": 9,
+        "exact_parity": 9,
+        "expected_divergence": 0,
+        "proxy": 0,
+        "timeout": 0,
+        "oom": 0,
+        "unsupported": 0,
+        "skipped": 0,
+        "loc_flat_sum": 9,
+        "loc_wa_sum": 237,
+        "loc_pairs": 9,
+        "avg_loc_multiplier": 26.33
+      }
+    }
+  },
+  "workarounds": [
+    {
+      "workaround_id": "C1_01__kuzu",
+      "task_id": "C1_01_Triangle_Epinions",
+      "cliff_class": "1_Cyclic_Patterns",
+      "workaround_category": "graph_db_kuzu",
+      "runner": "kuzu",
+      "engine_label": null,
+      "loc_flat_sql": 3,
+      "semantic_caveat": "Requires Parquet export + Kuzu DDL/COPY ingest (two-world split); fixed-length Cypher in Kuzu 0.11 uses homomorphism semantics.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 240.69,
+      "cold_compute_ms": 5622.61,
+      "compute_ms": 5641.66,
+      "total_ms": 5882.36,
+      "loc_workaround": 6,
+      "exact_row_hash": "70e964c243d47566109d7798c117ff59883e125cbf45ac5b0c7e04e098420497",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 2220930.0,
+        "exact_row_hash": "70e964c243d47566109d7798c117ff59883e125cbf45ac5b0c7e04e098420497",
+        "sample": [
+          [
+            "2220930"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 358.61,
+      "ref_exact_row_hash": "70e964c243d47566109d7798c117ff59883e125cbf45ac5b0c7e04e098420497",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 271.36,
+        "chdb": 100.6,
+        "datafusion": 65.3
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C1_02__kuzu",
+      "task_id": "C1_02_C4_WikiVote",
+      "cliff_class": "1_Cyclic_Patterns",
+      "workaround_category": "graph_db_kuzu",
+      "runner": "kuzu",
+      "engine_label": null,
+      "loc_flat_sql": 4,
+      "semantic_caveat": "Requires Parquet export + Kuzu DDL/COPY ingest (two-world split); fixed-length Cypher in Kuzu 0.11 uses homomorphism semantics.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 142.51,
+      "cold_compute_ms": 14107.24,
+      "compute_ms": 14074.76,
+      "total_ms": 14217.27,
+      "loc_workaround": 6,
+      "exact_row_hash": "521f134d16b33458ba0e35ffab7dd4b77187c0416298291ddbb40f91ca49839b",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 5078142.0,
+        "exact_row_hash": "521f134d16b33458ba0e35ffab7dd4b77187c0416298291ddbb40f91ca49839b",
+        "sample": [
+          [
+            "5078142"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 282.93,
+      "ref_exact_row_hash": "521f134d16b33458ba0e35ffab7dd4b77187c0416298291ddbb40f91ca49839b",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 208.6,
+        "chdb": 165.95,
+        "datafusion": 335.05
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C1_03__kuzu",
+      "task_id": "C1_03_C6_EuSub120",
+      "cliff_class": "1_Cyclic_Patterns",
+      "workaround_category": "graph_db_kuzu",
+      "runner": "kuzu",
+      "engine_label": null,
+      "loc_flat_sql": 6,
+      "semantic_caveat": "Requires Parquet export + Kuzu DDL/COPY ingest (two-world split); verifies Kuzu homomorphism vs SQL on 6-cycles.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 97.52,
+      "cold_compute_ms": 28286.53,
+      "compute_ms": 28371.82,
+      "total_ms": 28469.34,
+      "loc_workaround": 6,
+      "exact_row_hash": "4ae6c0fa35557717d65673e5642e9372d75140a8f08e28dbcbb904df5522ea2d",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 116082849.0,
+        "exact_row_hash": "4ae6c0fa35557717d65673e5642e9372d75140a8f08e28dbcbb904df5522ea2d",
+        "sample": [
+          [
+            "116082849"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 275.91,
+      "ref_exact_row_hash": "4ae6c0fa35557717d65673e5642e9372d75140a8f08e28dbcbb904df5522ea2d",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 517.42,
+        "chdb": 4653.81,
+        "datafusion": 861.26
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C1_04__kuzu",
+      "task_id": "C1_04_C7_Distinct_EuSub45",
+      "cliff_class": "1_Cyclic_Patterns",
+      "workaround_category": "graph_db_kuzu",
+      "runner": "kuzu",
+      "loc_flat_sql": 7,
+      "semantic_caveat": "Requires Parquet export + Kuzu DDL/COPY ingest; enumerates 7-cycle matches before DISTINCT projection.",
+      "status": "TIMEOUT",
+      "compute_ms": 30000.0,
+      "total_ms": 30000.0,
+      "ref_exact_row_hash": "abd5a1625e6ae37a9ea49935f1e633e3f739ea99a71822d616a63763e792310f",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 1644.64,
+        "chdb": 3154.8,
+        "datafusion": 4805.56
+      },
+      "parity_match_ref": null,
+      "parity_status": "N/A_TIMEOUT"
+    },
+    {
+      "workaround_id": "ROB2__kuzu",
+      "task_id": "ROB2_TimeOrderedCycle",
+      "cliff_class": "1_Cyclic_Patterns",
+      "workaround_category": "graph_db_kuzu",
+      "runner": "kuzu",
+      "engine_label": null,
+      "loc_flat_sql": 4,
+      "semantic_caveat": "Requires Parquet export + Kuzu edge-property ingest (two-world split).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 114.19,
+      "cold_compute_ms": 84.04,
+      "compute_ms": 71.72,
+      "total_ms": 185.91,
+      "loc_workaround": 6,
+      "exact_row_hash": "65f5567d6afcea2becca74e7625e2dd8f03cd18237cd8b16eec7c152e1928925",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 66261.0,
+        "exact_row_hash": "65f5567d6afcea2becca74e7625e2dd8f03cd18237cd8b16eec7c152e1928925",
+        "sample": [
+          [
+            "66261"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 275.69,
+      "ref_exact_row_hash": "65f5567d6afcea2becca74e7625e2dd8f03cd18237cd8b16eec7c152e1928925",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 25.87,
+        "chdb": 29.92,
+        "datafusion": 11.51
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C2_01__kuzu",
+      "task_id": "C2_01_Reach128_Epinions",
+      "cliff_class": "2_Recursive_ANSI",
+      "workaround_category": "graph_db_kuzu",
+      "runner": "kuzu",
+      "engine_label": null,
+      "loc_flat_sql": 6,
+      "semantic_caveat": "Non-portable bound: Kuzu caps recursive SHORTEST at max 30 hops and min 1 hop; 0-hop seed self-pairs must be added separately and paths >30 hops would silently truncate.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 246.74,
+      "cold_compute_ms": 781.59,
+      "compute_ms": 728.38,
+      "total_ms": 975.12,
+      "loc_workaround": 7,
+      "exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 224300025596.0,
+        "exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+        "sample": [
+          [
+            "6102528",
+            "19181055996",
+            "205112867072"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 590.9,
+      "ref_exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 970.7,
+        "chdb": "UNSUPPORTED",
+        "datafusion": 2317.06
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C2_02__kuzu",
+      "task_id": "C2_02_BlastRadius_H5_EuCore",
+      "cliff_class": "2_Recursive_ANSI",
+      "workaround_category": "graph_db_kuzu",
+      "runner": "kuzu",
+      "engine_label": null,
+      "loc_flat_sql": 8,
+      "semantic_caveat": "Valid only because snap_eucore has uniform unit weights (w=1); SHORTEST counts hops and excludes 0-hop source unless manually added.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 109.48,
+      "cold_compute_ms": 19.71,
+      "compute_ms": 3.13,
+      "total_ms": 112.61,
+      "loc_workaround": 6,
+      "exact_row_hash": "c0819e538f42cc0bbd2ceb36e981358645cf733435eaa04f6ccebb4fd0448b70",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 2625.0,
+        "exact_row_hash": "c0819e538f42cc0bbd2ceb36e981358645cf733435eaa04f6ccebb4fd0448b70",
+        "sample": [
+          [
+            "965",
+            "1660"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 272.4,
+      "ref_exact_row_hash": "c0819e538f42cc0bbd2ceb36e981358645cf733435eaa04f6ccebb4fd0448b70",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": "TIMEOUT",
+        "chdb": "OOM",
+        "datafusion": "OOM"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C2_03__kuzu",
+      "task_id": "C2_03_SignedNegW_H4_Bitcoin",
+      "cliff_class": "2_Recursive_ANSI",
+      "workaround_category": "graph_db_kuzu",
+      "runner": "kuzu",
+      "engine_label": null,
+      "loc_flat_sql": 8,
+      "semantic_caveat": "Kuzu WSHORTEST uses Dijkstra and rejects negative edge weights at runtime (UNSUPPORTED).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "UNSUPPORTED",
+      "error": "Runtime exception: Found negative weight -1. This is not supported in weighted shortest path.",
+      "vmhwm_mb": 253.49,
+      "ref_exact_row_hash": "01b0ade2308e87fbd008faa95a59d241572b6788b269f5dea378273707dcccfc",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 157.69,
+        "chdb": 229.6,
+        "datafusion": 58.53
+      },
+      "parity_match_ref": null,
+      "parity_status": "N/A_UNSUPPORTED"
+    },
+    {
+      "workaround_id": "C1_01__scipy",
+      "task_id": "C1_01_Triangle_Epinions",
+      "cliff_class": "1_Cyclic_Patterns",
+      "workaround_category": "graph_lib_igraph_scipy",
+      "runner": "scipy_graph",
+      "engine_label": null,
+      "loc_flat_sql": 3,
+      "semantic_caveat": "Requires DuckDB->NumPy export + CSR matrix construction; exact homomorphism count via int64 tr(A^3) = sum((A@A) * A^T).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 100.74,
+      "cold_compute_ms": 472.82,
+      "compute_ms": 423.61,
+      "total_ms": 524.35,
+      "loc_workaround": 14,
+      "exact_row_hash": "70e964c243d47566109d7798c117ff59883e125cbf45ac5b0c7e04e098420497",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 2220930.0,
+        "exact_row_hash": "70e964c243d47566109d7798c117ff59883e125cbf45ac5b0c7e04e098420497",
+        "sample": [
+          [
+            "2220930"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 391.38,
+      "ref_exact_row_hash": "70e964c243d47566109d7798c117ff59883e125cbf45ac5b0c7e04e098420497",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 271.36,
+        "chdb": 100.6,
+        "datafusion": 65.3
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C1_02__scipy",
+      "task_id": "C1_02_C4_WikiVote",
+      "cliff_class": "1_Cyclic_Patterns",
+      "workaround_category": "graph_lib_igraph_scipy",
+      "runner": "scipy_graph",
+      "engine_label": null,
+      "loc_flat_sql": 4,
+      "semantic_caveat": "Requires DuckDB->NumPy export + CSR matrix construction; exact homomorphism count via int64 tr(A^4) = sum(A^2 * (A^2)^T).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 38.03,
+      "cold_compute_ms": 130.7,
+      "compute_ms": 74.86,
+      "total_ms": 112.89,
+      "loc_workaround": 15,
+      "exact_row_hash": "521f134d16b33458ba0e35ffab7dd4b77187c0416298291ddbb40f91ca49839b",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 5078142.0,
+        "exact_row_hash": "521f134d16b33458ba0e35ffab7dd4b77187c0416298291ddbb40f91ca49839b",
+        "sample": [
+          [
+            "5078142"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 155.73,
+      "ref_exact_row_hash": "521f134d16b33458ba0e35ffab7dd4b77187c0416298291ddbb40f91ca49839b",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 208.6,
+        "chdb": 165.95,
+        "datafusion": 335.05
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C1_03__scipy",
+      "task_id": "C1_03_C6_EuSub120",
+      "cliff_class": "1_Cyclic_Patterns",
+      "workaround_category": "graph_lib_igraph_scipy",
+      "runner": "scipy_graph",
+      "engine_label": null,
+      "loc_flat_sql": 6,
+      "semantic_caveat": "Requires DuckDB->NumPy export + CSR matrix construction; exact homomorphism count via int64 tr(A^6) = sum(A^3 * (A^3)^T).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 26.46,
+      "cold_compute_ms": 48.82,
+      "compute_ms": 1.54,
+      "total_ms": 28.01,
+      "loc_workaround": 15,
+      "exact_row_hash": "4ae6c0fa35557717d65673e5642e9372d75140a8f08e28dbcbb904df5522ea2d",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 116082849.0,
+        "exact_row_hash": "4ae6c0fa35557717d65673e5642e9372d75140a8f08e28dbcbb904df5522ea2d",
+        "sample": [
+          [
+            "116082849"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 99.35,
+      "ref_exact_row_hash": "4ae6c0fa35557717d65673e5642e9372d75140a8f08e28dbcbb904df5522ea2d",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 517.42,
+        "chdb": 4653.81,
+        "datafusion": 861.26
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C1_04__scipy",
+      "task_id": "C1_04_C7_Distinct_EuSub45",
+      "cliff_class": "1_Cyclic_Patterns",
+      "workaround_category": "graph_lib_igraph_scipy",
+      "runner": "scipy_graph",
+      "engine_label": null,
+      "loc_flat_sql": 7,
+      "semantic_caveat": "Requires DuckDB->NumPy export + boolean sparse matrix powers (A^3 > 0) * (A^4 > 0)^T; bespoke algebraic reformulation per query shape.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 26.08,
+      "cold_compute_ms": 48.55,
+      "compute_ms": 1.37,
+      "total_ms": 27.45,
+      "loc_workaround": 20,
+      "exact_row_hash": "abd5a1625e6ae37a9ea49935f1e633e3f739ea99a71822d616a63763e792310f",
+      "digest": {
+        "row_count": 1832,
+        "num_sum": 83571.0,
+        "exact_row_hash": "abd5a1625e6ae37a9ea49935f1e633e3f739ea99a71822d616a63763e792310f",
+        "sample": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "10"
+          ],
+          [
+            "0",
+            "11"
+          ],
+          [
+            "0",
+            "12"
+          ],
+          [
+            "0",
+            "13"
+          ],
+          [
+            "0",
+            "14"
+          ],
+          [
+            "0",
+            "17"
+          ],
+          [
+            "0",
+            "18"
+          ],
+          [
+            "0",
+            "19"
+          ],
+          [
+            "0",
+            "2"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 97.88,
+      "ref_exact_row_hash": "abd5a1625e6ae37a9ea49935f1e633e3f739ea99a71822d616a63763e792310f",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 1644.64,
+        "chdb": 3154.8,
+        "datafusion": 4805.56
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C2_01__scipy",
+      "task_id": "C2_01_Reach128_Epinions",
+      "cliff_class": "2_Recursive_ANSI",
+      "workaround_category": "graph_lib_igraph_scipy",
+      "runner": "scipy_graph",
+      "engine_label": null,
+      "loc_flat_sql": 6,
+      "semantic_caveat": "Requires DuckDB->NumPy export + CSR build; single-threaded scipy.sparse.csgraph.breadth_first_order loop over seeds.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 106.32,
+      "cold_compute_ms": 395.24,
+      "compute_ms": 336.06,
+      "total_ms": 442.37,
+      "loc_workaround": 24,
+      "exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 224300025596.0,
+        "exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+        "sample": [
+          [
+            "6102528",
+            "19181055996",
+            "205112867072"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 172.25,
+      "ref_exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 970.7,
+        "chdb": "UNSUPPORTED",
+        "datafusion": 2317.06
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C2_02__scipy",
+      "task_id": "C2_02_BlastRadius_H5_EuCore",
+      "cliff_class": "2_Recursive_ANSI",
+      "workaround_category": "graph_lib_igraph_scipy",
+      "runner": "scipy_graph",
+      "engine_label": null,
+      "loc_flat_sql": 8,
+      "semantic_caveat": "Requires DuckDB->NumPy export + CSR build; unweighted Dijkstra limit=5 valid only because all edge weights equal 1.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 30.05,
+      "cold_compute_ms": 47.32,
+      "compute_ms": 0.26,
+      "total_ms": 30.31,
+      "loc_workaround": 17,
+      "exact_row_hash": "c0819e538f42cc0bbd2ceb36e981358645cf733435eaa04f6ccebb4fd0448b70",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 2625.0,
+        "exact_row_hash": "c0819e538f42cc0bbd2ceb36e981358645cf733435eaa04f6ccebb4fd0448b70",
+        "sample": [
+          [
+            "965",
+            "1660"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 101.46,
+      "ref_exact_row_hash": "c0819e538f42cc0bbd2ceb36e981358645cf733435eaa04f6ccebb4fd0448b70",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": "TIMEOUT",
+        "chdb": "OOM",
+        "datafusion": "OOM"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C2_03__scipy",
+      "task_id": "C2_03_SignedNegW_H4_Bitcoin",
+      "cliff_class": "2_Recursive_ANSI",
+      "workaround_category": "graph_lib_igraph_scipy",
+      "runner": "scipy_graph",
+      "engine_label": null,
+      "loc_flat_sql": 8,
+      "semantic_caveat": "scipy.sparse.csgraph.bellman_ford lacks hop bounds and aborts on negative cycles; practitioner must hand-write 4-step vectorized tropical Bellman-Ford relaxation in NumPy.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 29.8,
+      "cold_compute_ms": 48.44,
+      "compute_ms": 1.3,
+      "total_ms": 31.09,
+      "loc_workaround": 26,
+      "exact_row_hash": "01b0ade2308e87fbd008faa95a59d241572b6788b269f5dea378273707dcccfc",
+      "digest": {
+        "row_count": 1,
+        "num_sum": -63501.0,
+        "exact_row_hash": "01b0ade2308e87fbd008faa95a59d241572b6788b269f5dea378273707dcccfc",
+        "sample": [
+          [
+            "5835",
+            "-69336"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 100.57,
+      "ref_exact_row_hash": "01b0ade2308e87fbd008faa95a59d241572b6788b269f5dea378273707dcccfc",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 157.69,
+        "chdb": 229.6,
+        "datafusion": 58.53
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C2_01__igraph",
+      "task_id": "C2_01_Reach128_Epinions",
+      "cliff_class": "2_Recursive_ANSI",
+      "workaround_category": "graph_lib_igraph_scipy",
+      "runner": "igraph",
+      "engine_label": null,
+      "loc_flat_sql": 6,
+      "semantic_caveat": "Requires DuckDB->NumPy export + igraph C Graph construction (two-world split); single-threaded subcomponent BFS.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 233.17,
+      "cold_compute_ms": 599.84,
+      "compute_ms": 604.18,
+      "total_ms": 837.35,
+      "loc_workaround": 22,
+      "exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 224300025596.0,
+        "exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+        "sample": [
+          [
+            "6102528",
+            "19181055996",
+            "205112867072"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 230.19,
+      "ref_exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 970.7,
+        "chdb": "UNSUPPORTED",
+        "datafusion": 2317.06
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C2_02__igraph",
+      "task_id": "C2_02_BlastRadius_H5_EuCore",
+      "cliff_class": "2_Recursive_ANSI",
+      "workaround_category": "graph_lib_igraph_scipy",
+      "runner": "igraph",
+      "engine_label": null,
+      "loc_flat_sql": 8,
+      "semantic_caveat": "Requires DuckDB->NumPy export + igraph C Graph construction; valid only for unit edge weights.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 45.15,
+      "cold_compute_ms": 0.27,
+      "compute_ms": 0.16,
+      "total_ms": 45.32,
+      "loc_workaround": 18,
+      "exact_row_hash": "c0819e538f42cc0bbd2ceb36e981358645cf733435eaa04f6ccebb4fd0448b70",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 2625.0,
+        "exact_row_hash": "c0819e538f42cc0bbd2ceb36e981358645cf733435eaa04f6ccebb4fd0448b70",
+        "sample": [
+          [
+            "965",
+            "1660"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 91.59,
+      "ref_exact_row_hash": "c0819e538f42cc0bbd2ceb36e981358645cf733435eaa04f6ccebb4fd0448b70",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": "TIMEOUT",
+        "chdb": "OOM",
+        "datafusion": "OOM"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "ROB3__chdb_windowfunnel_strict_once",
+      "task_id": "ROB3_TotalWindowFunnel",
+      "cliff_class": "3_Behavioral_Funnels",
+      "workaround_category": "dialect_windowfunnel",
+      "runner": "chdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 10,
+      "semantic_caveat": "Non-portable ClickHouse dialect; requires BOTH 'strict_increase' AND 'strict_once' flags to avoid overlapping-predicate state clobbering, and only supports distinct-user total-span funnels (cannot express C3_01/C3_02 path counts or C3_04 grouped RegionID counts).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 109.62,
+      "compute_ms": 121.04,
+      "total_ms": 121.04,
+      "loc_workaround": 12,
+      "exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 249511.0,
+        "exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+        "sample": [
+          [
+            "249511"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 3330.69,
+      "ref_exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 160.15,
+        "chdb": 221.93,
+        "datafusion": 2111.45
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "ROB3__chdb_windowfunnel_strict_inc_only",
+      "task_id": "ROB3_TotalWindowFunnel",
+      "cliff_class": "3_Behavioral_Funnels",
+      "workaround_category": "dialect_windowfunnel",
+      "runner": "chdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 10,
+      "semantic_caveat": "SILENT DIALECT TRAP: windowFunnel(600, 'strict_increase') without 'strict_once' undercounts users when an event satisfies overlapping stage predicates (e.g., DontCountHits=0 AND AdvEngineID=0 on the same row).",
+      "expected_semantic_divergence": true,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 91.72,
+      "compute_ms": 99.66,
+      "total_ms": 99.66,
+      "loc_workaround": 12,
+      "exact_row_hash": "6a02e6f01f99cf6aba9bb63905a478baf42e4a06d8026a7bb457d692e8fa5e14",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 92981.0,
+        "exact_row_hash": "6a02e6f01f99cf6aba9bb63905a478baf42e4a06d8026a7bb457d692e8fa5e14",
+        "sample": [
+          [
+            "92981"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 3250.43,
+      "ref_exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 160.15,
+        "chdb": 221.93,
+        "datafusion": 2111.45
+      },
+      "parity_match_ref": false,
+      "extra_metrics": {
+        "got_scalar": 92981.0,
+        "ref_scalar": 249511.0,
+        "abs_diff": -156530.0,
+        "rel_diff_pct": -62.73
+      },
+      "parity_status": "EXPECTED_SEMANTIC_DIVERGENCE"
+    },
+    {
+      "workaround_id": "C3_03__chdb_windowfunnel_strict_once",
+      "task_id": "C3_03_Funnel3_DistinctUsers_10M",
+      "cliff_class": "3_Behavioral_Funnels",
+      "workaround_category": "dialect_windowfunnel",
+      "runner": "chdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 9,
+      "semantic_caveat": "SILENT SEMANTIC MISMATCH: ClickHouse windowFunnel(600) enforces total span (e3-e1 <= 600s) instead of ANSI adjacent-step gaps (e2-e1 <= 600s AND e3-e2 <= 600s), silently undercounting valid users.",
+      "expected_semantic_divergence": true,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 120.82,
+      "compute_ms": 132.13,
+      "total_ms": 132.13,
+      "loc_workaround": 12,
+      "exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 249511.0,
+        "exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+        "sample": [
+          [
+            "249511"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 3265.14,
+      "ref_exact_row_hash": "1e703c86f777ec796c6ca642ddb88b4cf36240157e14b0817d6c292366c4eb27",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 164.45,
+        "chdb": 114.49,
+        "datafusion": 529.9
+      },
+      "parity_match_ref": false,
+      "extra_metrics": {
+        "got_scalar": 249511.0,
+        "ref_scalar": 253357.0,
+        "abs_diff": -3846.0,
+        "rel_diff_pct": -1.52
+      },
+      "parity_status": "EXPECTED_SEMANTIC_DIVERGENCE"
+    },
+    {
+      "workaround_id": "C3_03__chdb_windowfunnel_default",
+      "task_id": "C3_03_Funnel3_DistinctUsers_10M",
+      "cliff_class": "3_Behavioral_Funnels",
+      "workaround_category": "dialect_windowfunnel",
+      "runner": "chdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 9,
+      "semantic_caveat": "SILENT DIALECT TRAP: default windowFunnel(600) allows same-timestamp matches (t1=t2=t3), massively overcounting single rows satisfying all 3 stage predicates.",
+      "expected_semantic_divergence": true,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 89.77,
+      "compute_ms": 101.01,
+      "total_ms": 101.01,
+      "loc_workaround": 12,
+      "exact_row_hash": "ded921c623e036ec9705df3286ecbd5bf728e6e268ba5b20d3bb872b96eb77f8",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 1013750.0,
+        "exact_row_hash": "ded921c623e036ec9705df3286ecbd5bf728e6e268ba5b20d3bb872b96eb77f8",
+        "sample": [
+          [
+            "1013750"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 3285.68,
+      "ref_exact_row_hash": "1e703c86f777ec796c6ca642ddb88b4cf36240157e14b0817d6c292366c4eb27",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 164.45,
+        "chdb": 114.49,
+        "datafusion": 529.9
+      },
+      "parity_match_ref": false,
+      "extra_metrics": {
+        "got_scalar": 1013750.0,
+        "ref_scalar": 253357.0,
+        "abs_diff": 760393.0,
+        "rel_diff_pct": 300.13
+      },
+      "parity_status": "EXPECTED_SEMANTIC_DIVERGENCE"
+    },
+    {
+      "workaround_id": "C3_01__numpy_export",
+      "task_id": "C3_01_Funnel3_Organic_10M",
+      "cliff_class": "3_Behavioral_Funnels",
+      "workaround_category": "python_export_numpy_funnel",
+      "runner": "numpy_funnel",
+      "engine_label": null,
+      "loc_flat_sql": 9,
+      "semantic_caveat": "Requires exporting 10M rows from DuckDB to NumPy + hand-writing custom packed uint64 searchsorted DP (exact parity, high export tax).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 209.26,
+      "cold_compute_ms": 2492.94,
+      "compute_ms": 2480.09,
+      "total_ms": 2689.35,
+      "loc_workaround": 39,
+      "exact_row_hash": "0256241b6a2c2146818c4451e5df78602744d572248856afc6db1942b8fc47c1",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 723247514.0,
+        "exact_row_hash": "0256241b6a2c2146818c4451e5df78602744d572248856afc6db1942b8fc47c1",
+        "sample": [
+          [
+            "723247514"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 1457.17,
+      "ref_exact_row_hash": "0256241b6a2c2146818c4451e5df78602744d572248856afc6db1942b8fc47c1",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 16130.43,
+        "chdb": 1313.61,
+        "datafusion": 26117.89
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C3_03__numpy_export",
+      "task_id": "C3_03_Funnel3_DistinctUsers_10M",
+      "cliff_class": "3_Behavioral_Funnels",
+      "workaround_category": "python_export_numpy_funnel",
+      "runner": "numpy_funnel",
+      "engine_label": null,
+      "loc_flat_sql": 9,
+      "semantic_caveat": "Requires exporting 10M rows from DuckDB to NumPy + hand-writing custom packed uint64 searchsorted DP (exact parity, high export tax).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 209.94,
+      "cold_compute_ms": 2127.19,
+      "compute_ms": 2099.05,
+      "total_ms": 2308.99,
+      "loc_workaround": 39,
+      "exact_row_hash": "1e703c86f777ec796c6ca642ddb88b4cf36240157e14b0817d6c292366c4eb27",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 253357.0,
+        "exact_row_hash": "1e703c86f777ec796c6ca642ddb88b4cf36240157e14b0817d6c292366c4eb27",
+        "sample": [
+          [
+            "253357"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 1567.31,
+      "ref_exact_row_hash": "1e703c86f777ec796c6ca642ddb88b4cf36240157e14b0817d6c292366c4eb27",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 164.45,
+        "chdb": 114.49,
+        "datafusion": 529.9
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "ROB3__numpy_export",
+      "task_id": "ROB3_TotalWindowFunnel",
+      "cliff_class": "3_Behavioral_Funnels",
+      "workaround_category": "python_export_numpy_funnel",
+      "runner": "numpy_funnel",
+      "engine_label": null,
+      "loc_flat_sql": 10,
+      "semantic_caveat": "Requires exporting 10M rows from DuckDB to NumPy + hand-writing custom packed uint64 searchsorted DP (exact parity, high export tax).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 210.64,
+      "cold_compute_ms": 2057.26,
+      "compute_ms": 2035.08,
+      "total_ms": 2245.71,
+      "loc_workaround": 39,
+      "exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 249511.0,
+        "exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+        "sample": [
+          [
+            "249511"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 1566.8,
+      "ref_exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 160.15,
+        "chdb": 221.93,
+        "datafusion": 2111.45
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C4_01__apriori_sql_duckdb",
+      "task_id": "C4_01_IcebergCube_6D_10M",
+      "cliff_class": "4_ANSI_Cube",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 6,
+      "semantic_caveat": "Manual 2-pass Apriori SQL rewrite: requires hardcoding non-colliding type-specific sentinels per column and explicit GROUPING() exclusion predicates; breaks silently if real data ever hits a sentinel.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 257.35,
+      "compute_ms": 176.27,
+      "total_ms": 176.27,
+      "loc_workaround": 41,
+      "exact_row_hash": "4c71f145802357dba3c01e73571e2c3f57ffe9a241ea6f774582aaf4618b1862",
+      "digest": {
+        "row_count": 4527,
+        "num_sum": 286633316.0,
+        "exact_row_hash": "4c71f145802357dba3c01e73571e2c3f57ffe9a241ea6f774582aaf4618b1862",
+        "sample": [
+          [
+            "1060",
+            "1",
+            "<NULL>",
+            "<NULL>",
+            "0",
+            "<NULL>",
+            "13",
+            "5218"
+          ],
+          [
+            "1060",
+            "1",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "15",
+            "5257"
+          ],
+          [
+            "1060",
+            "2",
+            "2",
+            "<NULL>",
+            "0",
+            "<NULL>",
+            "5",
+            "6757"
+          ],
+          [
+            "1060",
+            "2",
+            "2",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "7",
+            "6816"
+          ],
+          [
+            "1060",
+            "2",
+            "44",
+            "<NULL>",
+            "0",
+            "<NULL>",
+            "5",
+            "8239"
+          ],
+          [
+            "1060",
+            "2",
+            "44",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "7",
+            "8310"
+          ],
+          [
+            "1060",
+            "2",
+            "<NULL>",
+            "0",
+            "0",
+            "<NULL>",
+            "9",
+            "10596"
+          ],
+          [
+            "1060",
+            "2",
+            "<NULL>",
+            "0",
+            "<NULL>",
+            "<NULL>",
+            "11",
+            "10616"
+          ],
+          [
+            "1060",
+            "2",
+            "<NULL>",
+            "2",
+            "0",
+            "<NULL>",
+            "9",
+            "5580"
+          ],
+          [
+            "1060",
+            "2",
+            "<NULL>",
+            "2",
+            "<NULL>",
+            "<NULL>",
+            "11",
+            "5580"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 1797.46,
+      "ref_exact_row_hash": "4c71f145802357dba3c01e73571e2c3f57ffe9a241ea6f774582aaf4618b1862",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 926.47,
+        "chdb": 14073.03,
+        "datafusion": 2433.36
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C4_02__apriori_sql_duckdb",
+      "task_id": "C4_02_IcebergCube_8D_10M",
+      "cliff_class": "4_ANSI_Cube",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 6,
+      "semantic_caveat": "Manual 2-pass Apriori SQL rewrite over 8 dimensions: 40+ lines of brittle sentinel/GROUPING SQL; only prunes 1D infrequent values (cannot prune multi-dimensional combinations).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 739.6,
+      "compute_ms": 658.17,
+      "total_ms": 658.17,
+      "loc_workaround": 51,
+      "exact_row_hash": "1b985e7f158235d1e7f137ba798b6e9e3890c0503b2a7e9c821a7912e7ebe62b",
+      "digest": {
+        "row_count": 6386,
+        "num_sum": 474494250.0,
+        "exact_row_hash": "1b985e7f158235d1e7f137ba798b6e9e3890c0503b2a7e9c821a7912e7ebe62b",
+        "sample": [
+          [
+            "0",
+            "1",
+            "0",
+            "2",
+            "1638",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "7",
+            "10029"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "2",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "15",
+            "20485"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "229",
+            "1638",
+            "3922",
+            "<NULL>",
+            "<NULL>",
+            "3",
+            "10035"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "229",
+            "1638",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "7",
+            "22336"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "229",
+            "<NULL>",
+            "3922",
+            "<NULL>",
+            "<NULL>",
+            "11",
+            "17815"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "229",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "15",
+            "40138"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "<NULL>",
+            "1368",
+            "3922",
+            "<NULL>",
+            "<NULL>",
+            "19",
+            "12805"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "<NULL>",
+            "1368",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "23",
+            "18981"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "<NULL>",
+            "1638",
+            "3922",
+            "<NULL>",
+            "<NULL>",
+            "19",
+            "53847"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "<NULL>",
+            "1638",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "23",
+            "88038"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 2233.24,
+      "ref_exact_row_hash": "1b985e7f158235d1e7f137ba798b6e9e3890c0503b2a7e9c821a7912e7ebe62b",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 3525.15,
+        "chdb": "TIMEOUT",
+        "datafusion": "OOM"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "ROB5__apriori_sql_duckdb",
+      "task_id": "ROB5_TextCube",
+      "cliff_class": "4_ANSI_Cube",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 6,
+      "semantic_caveat": "Manual 2-pass Apriori SQL rewrite with string sentinels; fragile to sentinel collisions and requires full multi-pass table scans.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 675.63,
+      "compute_ms": 574.6,
+      "total_ms": 574.6,
+      "loc_workaround": 41,
+      "exact_row_hash": "0fa0f0914017d05eeebba2dbfe0237f196e5688aa0bb4435b97cfaba470a4b4e",
+      "digest": {
+        "row_count": 3933,
+        "num_sum": 288015388.0,
+        "exact_row_hash": "0fa0f0914017d05eeebba2dbfe0237f196e5688aa0bb4435b97cfaba470a4b4e",
+        "sample": [
+          [
+            "0",
+            "1",
+            "0",
+            "2",
+            "<NULL>",
+            "",
+            "2",
+            "20485"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "2",
+            "<NULL>",
+            "<NULL>",
+            "3",
+            "20485"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "208",
+            "<NULL>",
+            "",
+            "2",
+            "6862"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "208",
+            "<NULL>",
+            "<NULL>",
+            "3",
+            "6862"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "229",
+            "<NULL>",
+            "",
+            "2",
+            "40138"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "229",
+            "<NULL>",
+            "<NULL>",
+            "3",
+            "40138"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "<NULL>",
+            "<NULL>",
+            "",
+            "6",
+            "164435"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "7",
+            "164435"
+          ],
+          [
+            "0",
+            "1",
+            "2",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "7",
+            "17675"
+          ],
+          [
+            "0",
+            "1",
+            "3",
+            "<NULL>",
+            "<NULL>",
+            "<NULL>",
+            "7",
+            "5723"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 2485.34,
+      "ref_exact_row_hash": "0fa0f0914017d05eeebba2dbfe0237f196e5688aa0bb4435b97cfaba470a4b4e",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 7334.92,
+        "chdb": "TIMEOUT",
+        "datafusion": "OOM"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C5_01__bucket_sql_tuned_3600",
+      "task_id": "C5_01_RealCB_SessionOverlap_40k",
+      "cliff_class": "5_Temporal_Overlap",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Manual time-bucket SQL (B=3600s) with first-overlap-bucket dedup; requires hand-tuning bucket width B to session-length distribution.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "extra_config": {
+        "bucket_width": 3600,
+        "sensitivity_regime": "tuned"
+      },
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 4573.48,
+      "compute_ms": 4620.1,
+      "total_ms": 4620.1,
+      "loc_workaround": 17,
+      "exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 74085008.0,
+        "exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+        "sample": [
+          [
+            "74085008"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 250.46,
+      "ref_exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 326.27,
+        "chdb": 7128.87,
+        "datafusion": 841.07
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C5_01__bucket_sql_too_small_60",
+      "task_id": "C5_01_RealCB_SessionOverlap_40k",
+      "cliff_class": "5_Temporal_Overlap",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Brittle bucket sensitivity (B=60s too small): long multi-day ClickBench sessions explode UNNEST(generate_series) into millions of replicated rows.",
+      "status": "TIMEOUT",
+      "compute_ms": 30000.0,
+      "total_ms": 30000.0,
+      "ref_exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 326.27,
+        "chdb": 7128.87,
+        "datafusion": 841.07
+      },
+      "parity_match_ref": null,
+      "parity_status": "N/A_TIMEOUT"
+    },
+    {
+      "workaround_id": "C5_01__bucket_sql_too_large_1M",
+      "task_id": "C5_01_RealCB_SessionOverlap_40k",
+      "cliff_class": "5_Temporal_Overlap",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Brittle bucket sensitivity (B=1000000s too large): almost all sessions hash into 1-2 buckets, degrading back to O(N^2) nested-loop join.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "extra_config": {
+        "bucket_width": 1000000,
+        "sensitivity_regime": "too_large"
+      },
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 6124.21,
+      "compute_ms": 6110.28,
+      "total_ms": 6110.28,
+      "loc_workaround": 17,
+      "exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 74085008.0,
+        "exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+        "sample": [
+          [
+            "74085008"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 216.37,
+      "ref_exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 326.27,
+        "chdb": 7128.87,
+        "datafusion": 841.07
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C5_02__bucket_sql_tuned_3600",
+      "task_id": "C5_02_RealCB_SessionOverlap_Grp",
+      "cliff_class": "5_Temporal_Overlap",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Manual grouped time-bucket SQL (B=3600s) with first-overlap-bucket dedup.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "extra_config": {
+        "bucket_width": 3600,
+        "sensitivity_regime": "tuned"
+      },
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 369.98,
+      "compute_ms": 360.87,
+      "total_ms": 360.87,
+      "loc_workaround": 18,
+      "exact_row_hash": "2de91e6d5f2c89b0cb8aa576d061d955e8b85eb10a1b1d49ee35b0b5994c6396",
+      "digest": {
+        "row_count": 345,
+        "num_sum": 6563551.0,
+        "exact_row_hash": "2de91e6d5f2c89b0cb8aa576d061d955e8b85eb10a1b1d49ee35b0b5994c6396",
+        "sample": [
+          [
+            "1",
+            "8337"
+          ],
+          [
+            "10",
+            "628"
+          ],
+          [
+            "1000",
+            "18"
+          ],
+          [
+            "10031",
+            "3"
+          ],
+          [
+            "101",
+            "1"
+          ],
+          [
+            "10114",
+            "1"
+          ],
+          [
+            "10117",
+            "5"
+          ],
+          [
+            "10137",
+            "1"
+          ],
+          [
+            "10227",
+            "1"
+          ],
+          [
+            "10278",
+            "2"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 310.35,
+      "ref_exact_row_hash": "2de91e6d5f2c89b0cb8aa576d061d955e8b85eb10a1b1d49ee35b0b5994c6396",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 335.72,
+        "chdb": 374.34,
+        "datafusion": 99.93
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C5_03__bucket_sql_tuned",
+      "task_id": "C5_03_DenseIntervalOverlap_50k",
+      "cliff_class": "5_Temporal_Overlap",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Manual time-bucket SQL (B=2000, matched to exact interval width); optimal only when interval lengths are known and uniform.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "extra_config": {
+        "bucket_width": 2000,
+        "sensitivity_regime": "tuned"
+      },
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 927.1,
+      "compute_ms": 923.0,
+      "total_ms": 923.0,
+      "loc_workaround": 17,
+      "exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 39840000.0,
+        "exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+        "sample": [
+          [
+            "39840000"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 228.4,
+      "ref_exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 93.09,
+        "chdb": 8677.42,
+        "datafusion": 802.71
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C5_03__bucket_sql_too_small",
+      "task_id": "C5_03_DenseIntervalOverlap_50k",
+      "cliff_class": "5_Temporal_Overlap",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Brittle bucket sensitivity (B=10 too small): 200x row replication via generate_series causes severe fanout/slowdown.",
+      "status": "TIMEOUT",
+      "compute_ms": 30000.0,
+      "total_ms": 30000.0,
+      "ref_exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 93.09,
+        "chdb": 8677.42,
+        "datafusion": 802.71
+      },
+      "parity_match_ref": null,
+      "parity_status": "N/A_TIMEOUT"
+    },
+    {
+      "workaround_id": "C5_03__bucket_sql_too_large",
+      "task_id": "C5_03_DenseIntervalOverlap_50k",
+      "cliff_class": "5_Temporal_Overlap",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Brittle bucket sensitivity (B=100000 too large): collapses intervals into huge buckets, degrading toward quadratic join cost.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "extra_config": {
+        "bucket_width": 100000,
+        "sensitivity_regime": "too_large"
+      },
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 2213.13,
+      "compute_ms": 2246.09,
+      "total_ms": 2246.09,
+      "loc_workaround": 17,
+      "exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 39840000.0,
+        "exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+        "sample": [
+          [
+            "39840000"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 229.66,
+      "ref_exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 93.09,
+        "chdb": 8677.42,
+        "datafusion": 802.71
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "ROB1__grid2d_sql_tuned_25",
+      "task_id": "ROB1_BandBetween",
+      "cliff_class": "5_Temporal_Overlap",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Manual 9-neighbor 2D spatial grid hash SQL (G=25 matched to band radius); exact but brittle if radius changes or coordinates are skewed.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "extra_config": {
+        "grid_width": 25,
+        "sensitivity_regime": "tuned"
+      },
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 17.11,
+      "compute_ms": 12.41,
+      "total_ms": 12.41,
+      "loc_workaround": 22,
+      "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 2610.0,
+        "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+        "sample": [
+          [
+            "2610"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 124.97,
+      "ref_exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 1932.36,
+        "chdb": 12286.21,
+        "datafusion": 1049.64
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "ROB1__grid2d_sql_too_large",
+      "task_id": "ROB1_BandBetween",
+      "cliff_class": "5_Temporal_Overlap",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Brittle spatial grid sensitivity (G=2500 = 100x radius): degrades toward quadratic per-cell join.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "extra_config": {
+        "grid_width": 2500,
+        "sensitivity_regime": "too_large"
+      },
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 126.7,
+      "compute_ms": 120.49,
+      "total_ms": 120.49,
+      "loc_workaround": 22,
+      "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 2610.0,
+        "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+        "sample": [
+          [
+            "2610"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 123.92,
+      "ref_exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 1932.36,
+        "chdb": 12286.21,
+        "datafusion": 1049.64
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C6_01__numpy_kung_sweep",
+      "task_id": "C6_01_Pareto2D_Skyline_Count_30k",
+      "cliff_class": "6_Pareto_Spatial",
+      "workaround_category": "python_export_numpy_sweep",
+      "runner": "numpy_skyline",
+      "engine_label": null,
+      "loc_flat_sql": 7,
+      "semantic_caveat": "Requires DuckDB->NumPy export + custom tie-safe Kung's staircase sweep outside SQL (two-world split).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 48.88,
+      "cold_compute_ms": 3.09,
+      "compute_ms": 2.46,
+      "total_ms": 51.34,
+      "loc_workaround": 25,
+      "exact_row_hash": "a39b63a670fe4e1dd967a6d4848c8c687aad0b13cb81aef303d839287b03e56f",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 549.0,
+        "exact_row_hash": "a39b63a670fe4e1dd967a6d4848c8c687aad0b13cb81aef303d839287b03e56f",
+        "sample": [
+          [
+            "549"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 85.74,
+      "ref_exact_row_hash": "a39b63a670fe4e1dd967a6d4848c8c687aad0b13cb81aef303d839287b03e56f",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 2454.64,
+        "chdb": 4945.92,
+        "datafusion": 734.07
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C6_02__numpy_kung_sweep",
+      "task_id": "C6_02_RealCB_Pareto2D_Skyline_Count",
+      "cliff_class": "6_Pareto_Spatial",
+      "workaround_category": "python_export_numpy_sweep",
+      "runner": "numpy_skyline",
+      "engine_label": null,
+      "loc_flat_sql": 7,
+      "semantic_caveat": "Requires DuckDB->NumPy export + custom tie-safe Kung's staircase sweep outside SQL (two-world split).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 45.18,
+      "cold_compute_ms": 1.87,
+      "compute_ms": 1.36,
+      "total_ms": 46.54,
+      "loc_workaround": 25,
+      "exact_row_hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 3.0,
+        "exact_row_hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+        "sample": [
+          [
+            "3"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 88.62,
+      "ref_exact_row_hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 31.85,
+        "chdb": 92.72,
+        "datafusion": 1063.77
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C6_04__numpy_kung_sweep",
+      "task_id": "C6_04_Pareto3D_Skyline_Count_25k",
+      "cliff_class": "6_Pareto_Spatial",
+      "workaround_category": "python_export_numpy_sweep",
+      "runner": "numpy_skyline",
+      "engine_label": null,
+      "loc_flat_sql": 7,
+      "semantic_caveat": "Requires DuckDB->NumPy export + custom 3D sorted blocked frontier check outside SQL; scales poorly when 3D frontier size grows.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 41.32,
+      "cold_compute_ms": 5.78,
+      "compute_ms": 5.24,
+      "total_ms": 46.57,
+      "loc_workaround": 47,
+      "exact_row_hash": "89e56b272669de11431602f3c77e560ecf6c61512fa8db5ac0006606e88d5282",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 68.0,
+        "exact_row_hash": "89e56b272669de11431602f3c77e560ecf6c61512fa8db5ac0006606e88d5282",
+        "sample": [
+          [
+            "68"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 85.57,
+      "ref_exact_row_hash": "89e56b272669de11431602f3c77e560ecf6c61512fa8db5ac0006606e88d5282",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 3315.35,
+        "chdb": 6731.72,
+        "datafusion": 1337.2
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "ROB4__numpy_kung_sweep",
+      "task_id": "ROB4_GroupedSkyline",
+      "cliff_class": "6_Pareto_Spatial",
+      "workaround_category": "python_export_numpy_sweep",
+      "runner": "numpy_skyline",
+      "engine_label": null,
+      "loc_flat_sql": 8,
+      "semantic_caveat": "Requires DuckDB->NumPy export + custom grouped sort + per-partition Kung's sweep outside SQL.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 45.19,
+      "cold_compute_ms": 2.92,
+      "compute_ms": 2.48,
+      "total_ms": 47.67,
+      "loc_workaround": 33,
+      "exact_row_hash": "45f78f5469186afe46de8f0bf55d026271619c7159850d0cd3838a7021974943",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 2351.0,
+        "exact_row_hash": "45f78f5469186afe46de8f0bf55d026271619c7159850d0cd3838a7021974943",
+        "sample": [
+          [
+            "2351"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 86.05,
+      "ref_exact_row_hash": "45f78f5469186afe46de8f0bf55d026271619c7159850d0cd3838a7021974943",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 379.06,
+        "chdb": 651.61,
+        "datafusion": 175.71
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "NC08__numpy_kung_sweep",
+      "task_id": "NC08_Skyline_HighFrontier_5k",
+      "cliff_class": "6_Pareto_Spatial",
+      "workaround_category": "python_export_numpy_sweep",
+      "runner": "numpy_skyline",
+      "engine_label": null,
+      "loc_flat_sql": 7,
+      "semantic_caveat": "Requires DuckDB->NumPy export + custom tie-safe Kung's staircase sweep outside SQL.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 45.64,
+      "cold_compute_ms": 0.44,
+      "compute_ms": 0.16,
+      "total_ms": 45.8,
+      "loc_workaround": 25,
+      "exact_row_hash": "6277eb84c9a9fb29bcd3eec6138697588d1f63c92f002cdd370f0a6ec06e8fb2",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 2501.0,
+        "exact_row_hash": "6277eb84c9a9fb29bcd3eec6138697588d1f63c92f002cdd370f0a6ec06e8fb2",
+        "sample": [
+          [
+            "2501"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 82.95,
+      "ref_exact_row_hash": "6277eb84c9a9fb29bcd3eec6138697588d1f63c92f002cdd370f0a6ec06e8fb2",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 49.03,
+        "chdb": 122.84,
+        "datafusion": 57.29
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C6_01__weighted_sum_proxy",
+      "task_id": "C6_01_Pareto2D_Skyline_Count_30k",
+      "cliff_class": "6_Pareto_Spatial",
+      "workaround_category": "proxy_approx_analysis",
+      "runner": "skyline_proxy",
+      "engine_label": null,
+      "loc_flat_sql": 7,
+      "semantic_caveat": "APPROXIMATE PROXY: Linear weighted-sum Top-K (even given oracle K=|skyline|) can only recover convex-hull frontier points and silently drops non-convex Pareto-optimal items while returning dominated interior items.",
+      "expected_semantic_divergence": true,
+      "is_proxy": true,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 6.41,
+      "compute_ms": 3.5,
+      "total_ms": 3.5,
+      "loc_workaround": 10,
+      "extra_metrics": {
+        "true_skyline_size_K": 549,
+        "zscore_proxy_recovered": 279,
+        "zscore_proxy_missed_pareto": 270,
+        "zscore_proxy_false_positives_dominated": 270,
+        "zscore_recall_pct": 50.82,
+        "minmax_proxy_recovered": 106,
+        "minmax_recall_pct": 19.31
+      },
+      "exact_row_hash": "9caf928552fa5f85f1e375f045448ec39211095b435a3a599074c173e960e171",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 279.0,
+        "exact_row_hash": "9caf928552fa5f85f1e375f045448ec39211095b435a3a599074c173e960e171",
+        "sample": [
+          [
+            "279"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 117.27,
+      "ref_exact_row_hash": "a39b63a670fe4e1dd967a6d4848c8c687aad0b13cb81aef303d839287b03e56f",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 2454.64,
+        "chdb": 4945.92,
+        "datafusion": 734.07
+      },
+      "parity_match_ref": false,
+      "parity_status": "APPROXIMATE_PROXY"
+    },
+    {
+      "workaround_id": "C6_02__weighted_sum_proxy",
+      "task_id": "C6_02_RealCB_Pareto2D_Skyline_Count",
+      "cliff_class": "6_Pareto_Spatial",
+      "workaround_category": "proxy_approx_analysis",
+      "runner": "skyline_proxy",
+      "engine_label": null,
+      "loc_flat_sql": 7,
+      "semantic_caveat": "APPROXIMATE PROXY: Linear weighted-sum Top-K (even given oracle K=|skyline|) silently drops genuine Pareto-optimal extreme-tradeoff users.",
+      "expected_semantic_divergence": true,
+      "is_proxy": true,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 5.67,
+      "compute_ms": 2.89,
+      "total_ms": 2.89,
+      "loc_workaround": 10,
+      "extra_metrics": {
+        "true_skyline_size_K": 3,
+        "zscore_proxy_recovered": 3,
+        "zscore_proxy_missed_pareto": 0,
+        "zscore_proxy_false_positives_dominated": 0,
+        "zscore_recall_pct": 100.0,
+        "minmax_proxy_recovered": 3,
+        "minmax_recall_pct": 100.0
+      },
+      "exact_row_hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 3.0,
+        "exact_row_hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+        "sample": [
+          [
+            "3"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 119.4,
+      "ref_exact_row_hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 31.85,
+        "chdb": 92.72,
+        "datafusion": 1063.77
+      },
+      "parity_match_ref": false,
+      "parity_status": "APPROXIMATE_PROXY"
+    },
+    {
+      "workaround_id": "ROB4__weighted_sum_proxy",
+      "task_id": "ROB4_GroupedSkyline",
+      "cliff_class": "6_Pareto_Spatial",
+      "workaround_category": "proxy_approx_analysis",
+      "runner": "skyline_proxy",
+      "engine_label": null,
+      "loc_flat_sql": 8,
+      "semantic_caveat": "APPROXIMATE PROXY: Per-category weighted-sum Top-K (given oracle K_cat per category) silently drops non-convex Pareto points across all categories.",
+      "expected_semantic_divergence": true,
+      "is_proxy": true,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 13.9,
+      "compute_ms": 6.11,
+      "total_ms": 6.11,
+      "loc_workaround": 23,
+      "extra_metrics": {
+        "true_skyline_size_K": 2351,
+        "zscore_proxy_recovered": 1673,
+        "zscore_proxy_missed_pareto": 678,
+        "zscore_proxy_false_positives_dominated": 678,
+        "zscore_recall_pct": 71.16,
+        "minmax_proxy_recovered": 877,
+        "minmax_recall_pct": 37.3
+      },
+      "exact_row_hash": "3b20b436fb83582f4e4470391f1f468b6d3dcffd69edb14e2ad60bb1bf39d322",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 1673.0,
+        "exact_row_hash": "3b20b436fb83582f4e4470391f1f468b6d3dcffd69edb14e2ad60bb1bf39d322",
+        "sample": [
+          [
+            "1673"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 181.69,
+      "ref_exact_row_hash": "45f78f5469186afe46de8f0bf55d026271619c7159850d0cd3838a7021974943",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 379.06,
+        "chdb": 651.61,
+        "datafusion": 175.71
+      },
+      "parity_match_ref": false,
+      "parity_status": "APPROXIMATE_PROXY"
+    },
+    {
+      "workaround_id": "NC08__weighted_sum_proxy",
+      "task_id": "NC08_Skyline_HighFrontier_5k",
+      "cliff_class": "6_Pareto_Spatial",
+      "workaround_category": "proxy_approx_analysis",
+      "runner": "skyline_proxy",
+      "engine_label": null,
+      "loc_flat_sql": 7,
+      "semantic_caveat": "APPROXIMATE PROXY: Adversarial linear anti-correlated frontier check (x+y constant on frontier -> linear sum aligns only on this degenerate linear frontier).",
+      "expected_semantic_divergence": true,
+      "is_proxy": true,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 6.78,
+      "compute_ms": 3.77,
+      "total_ms": 3.77,
+      "loc_workaround": 10,
+      "extra_metrics": {
+        "true_skyline_size_K": 2501,
+        "zscore_proxy_recovered": 2501,
+        "zscore_proxy_missed_pareto": 0,
+        "zscore_proxy_false_positives_dominated": 0,
+        "zscore_recall_pct": 100.0,
+        "minmax_proxy_recovered": 2501,
+        "minmax_recall_pct": 100.0
+      },
+      "exact_row_hash": "6277eb84c9a9fb29bcd3eec6138697588d1f63c92f002cdd370f0a6ec06e8fb2",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 2501.0,
+        "exact_row_hash": "6277eb84c9a9fb29bcd3eec6138697588d1f63c92f002cdd370f0a6ec06e8fb2",
+        "sample": [
+          [
+            "2501"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 129.96,
+      "ref_exact_row_hash": "6277eb84c9a9fb29bcd3eec6138697588d1f63c92f002cdd370f0a6ec06e8fb2",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 49.03,
+        "chdb": 122.84,
+        "datafusion": 57.29
+      },
+      "parity_match_ref": false,
+      "parity_status": "APPROXIMATE_PROXY"
+    },
+    {
+      "workaround_id": "C7_01__factorized_cte_duckdb",
+      "task_id": "C7_01_BI_Fanout_GroupedDistinct_3Way",
+      "cliff_class": "7_Factorized_BI",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "engine_label": "duckdb_pypi",
+      "loc_flat_sql": 5,
+      "semantic_caveat": "Manual algebraic factorization / semi-join CTE rewrite in stock DuckDB PyPI; proves performance cliff is purely an optimizer gap (exact parity, but human must rewrite every BI query).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 12.62,
+      "compute_ms": 4.01,
+      "total_ms": 4.01,
+      "loc_workaround": 7,
+      "exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+      "digest": {
+        "row_count": 50,
+        "num_sum": 1725.0,
+        "exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+        "sample": [
+          [
+            "0",
+            "10"
+          ],
+          [
+            "1",
+            "10"
+          ],
+          [
+            "10",
+            "10"
+          ],
+          [
+            "11",
+            "10"
+          ],
+          [
+            "12",
+            "10"
+          ],
+          [
+            "13",
+            "10"
+          ],
+          [
+            "14",
+            "10"
+          ],
+          [
+            "15",
+            "10"
+          ],
+          [
+            "16",
+            "10"
+          ],
+          [
+            "17",
+            "10"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 146.15,
+      "ref_exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 483.42,
+        "chdb": 95.38,
+        "datafusion": 22.36
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C7_01__factorized_cte_chdb",
+      "task_id": "C7_01_BI_Fanout_GroupedDistinct_3Way",
+      "cliff_class": "7_Factorized_BI",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "chdb_sql",
+      "engine_label": "chdb",
+      "loc_flat_sql": 5,
+      "semantic_caveat": "Manual algebraic factorization / semi-join CTE rewrite in ClickHouse (chDB); proves performance cliff is purely an optimizer gap.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 14.69,
+      "compute_ms": 4.79,
+      "total_ms": 4.79,
+      "loc_workaround": 7,
+      "exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+      "digest": {
+        "row_count": 50,
+        "num_sum": 1725.0,
+        "exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+        "sample": [
+          [
+            "0",
+            "10"
+          ],
+          [
+            "1",
+            "10"
+          ],
+          [
+            "10",
+            "10"
+          ],
+          [
+            "11",
+            "10"
+          ],
+          [
+            "12",
+            "10"
+          ],
+          [
+            "13",
+            "10"
+          ],
+          [
+            "14",
+            "10"
+          ],
+          [
+            "15",
+            "10"
+          ],
+          [
+            "16",
+            "10"
+          ],
+          [
+            "17",
+            "10"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 409.0,
+      "ref_exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 483.42,
+        "chdb": 95.38,
+        "datafusion": 22.36
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C7_01__factorized_cte_datafusion",
+      "task_id": "C7_01_BI_Fanout_GroupedDistinct_3Way",
+      "cliff_class": "7_Factorized_BI",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "datafusion_sql",
+      "engine_label": "datafusion",
+      "loc_flat_sql": 5,
+      "semantic_caveat": "Manual algebraic factorization / semi-join CTE rewrite in Apache DataFusion; proves performance cliff is purely an optimizer gap.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 12.52,
+      "compute_ms": 5.53,
+      "total_ms": 5.53,
+      "loc_workaround": 7,
+      "exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+      "digest": {
+        "row_count": 50,
+        "num_sum": 1725.0,
+        "exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+        "sample": [
+          [
+            "0",
+            "10"
+          ],
+          [
+            "1",
+            "10"
+          ],
+          [
+            "10",
+            "10"
+          ],
+          [
+            "11",
+            "10"
+          ],
+          [
+            "12",
+            "10"
+          ],
+          [
+            "13",
+            "10"
+          ],
+          [
+            "14",
+            "10"
+          ],
+          [
+            "15",
+            "10"
+          ],
+          [
+            "16",
+            "10"
+          ],
+          [
+            "17",
+            "10"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 259.42,
+      "ref_exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 483.42,
+        "chdb": 95.38,
+        "datafusion": 22.36
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C7_02__factorized_cte_duckdb",
+      "task_id": "C7_02_BI_Fanout_DistinctTree_4Way",
+      "cliff_class": "7_Factorized_BI",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "engine_label": "duckdb_pypi",
+      "loc_flat_sql": 8,
+      "semantic_caveat": "Manual algebraic factorization / semi-join CTE rewrite in stock DuckDB PyPI; proves performance cliff is purely an optimizer gap (exact parity, but human must rewrite every BI query).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 17.55,
+      "compute_ms": 7.06,
+      "total_ms": 7.06,
+      "loc_workaround": 7,
+      "exact_row_hash": "8e5bd89ee3a51259844cc42b59976132de775fd2beb8a906262af9076edbf3db",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 6250037500.0,
+        "exact_row_hash": "8e5bd89ee3a51259844cc42b59976132de775fd2beb8a906262af9076edbf3db",
+        "sample": [
+          [
+            "100000",
+            "6249937500.000000"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 164.93,
+      "ref_exact_row_hash": "8e5bd89ee3a51259844cc42b59976132de775fd2beb8a906262af9076edbf3db",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": "TIMEOUT",
+        "chdb": "OOM",
+        "datafusion": "TIMEOUT"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C7_02__factorized_cte_chdb",
+      "task_id": "C7_02_BI_Fanout_DistinctTree_4Way",
+      "cliff_class": "7_Factorized_BI",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "chdb_sql",
+      "engine_label": "chdb",
+      "loc_flat_sql": 8,
+      "semantic_caveat": "Manual algebraic factorization / semi-join CTE rewrite in ClickHouse (chDB); proves performance cliff is purely an optimizer gap.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 17.11,
+      "compute_ms": 11.75,
+      "total_ms": 11.75,
+      "loc_workaround": 7,
+      "exact_row_hash": "8e5bd89ee3a51259844cc42b59976132de775fd2beb8a906262af9076edbf3db",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 6250037500.0,
+        "exact_row_hash": "8e5bd89ee3a51259844cc42b59976132de775fd2beb8a906262af9076edbf3db",
+        "sample": [
+          [
+            "100000",
+            "6249937500.000000"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 440.45,
+      "ref_exact_row_hash": "8e5bd89ee3a51259844cc42b59976132de775fd2beb8a906262af9076edbf3db",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": "TIMEOUT",
+        "chdb": "OOM",
+        "datafusion": "TIMEOUT"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C7_02__factorized_cte_datafusion",
+      "task_id": "C7_02_BI_Fanout_DistinctTree_4Way",
+      "cliff_class": "7_Factorized_BI",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "datafusion_sql",
+      "engine_label": "datafusion",
+      "loc_flat_sql": 8,
+      "semantic_caveat": "Manual algebraic factorization / semi-join CTE rewrite in Apache DataFusion; proves performance cliff is purely an optimizer gap.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 17.46,
+      "compute_ms": 9.11,
+      "total_ms": 9.11,
+      "loc_workaround": 7,
+      "exact_row_hash": "8e5bd89ee3a51259844cc42b59976132de775fd2beb8a906262af9076edbf3db",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 6250037500.0,
+        "exact_row_hash": "8e5bd89ee3a51259844cc42b59976132de775fd2beb8a906262af9076edbf3db",
+        "sample": [
+          [
+            "100000",
+            "6249937500.000000"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 283.2,
+      "ref_exact_row_hash": "8e5bd89ee3a51259844cc42b59976132de775fd2beb8a906262af9076edbf3db",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": "TIMEOUT",
+        "chdb": "OOM",
+        "datafusion": "TIMEOUT"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C7_03__factorized_cte_duckdb",
+      "task_id": "C7_03_FactorizedCovar_3Table",
+      "cliff_class": "7_Factorized_BI",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "duckdb_sql",
+      "engine_label": "duckdb_pypi",
+      "loc_flat_sql": 5,
+      "semantic_caveat": "Manual algebraic factorization / semi-join CTE rewrite in stock DuckDB PyPI; proves performance cliff is purely an optimizer gap (exact parity, but human must rewrite every BI query).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 15.35,
+      "compute_ms": 6.02,
+      "total_ms": 6.02,
+      "loc_workaround": 15,
+      "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 39957526053.375,
+        "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+        "sample": [
+          [
+            "1920000000",
+            "5759827200.000000",
+            "2399880000.000000",
+            "4319820000.000000",
+            "7199425080.000000",
+            "5399502600.000000",
+            "12959071173.375000"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 175.55,
+      "ref_exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 11178.15,
+        "chdb": 9777.77,
+        "datafusion": 814.95
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C7_03__factorized_cte_chdb",
+      "task_id": "C7_03_FactorizedCovar_3Table",
+      "cliff_class": "7_Factorized_BI",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "chdb_sql",
+      "engine_label": "chdb",
+      "loc_flat_sql": 5,
+      "semantic_caveat": "Manual algebraic factorization / semi-join CTE rewrite in ClickHouse (chDB); proves performance cliff is purely an optimizer gap.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 19.04,
+      "compute_ms": 40.47,
+      "total_ms": 40.47,
+      "loc_workaround": 15,
+      "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 39957526053.375,
+        "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+        "sample": [
+          [
+            "1920000000",
+            "5759827200.000000",
+            "2399880000.000000",
+            "4319820000.000000",
+            "7199425080.000000",
+            "5399502600.000000",
+            "12959071173.375000"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 441.63,
+      "ref_exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 11178.15,
+        "chdb": 9777.77,
+        "datafusion": 814.95
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C7_03__factorized_cte_datafusion",
+      "task_id": "C7_03_FactorizedCovar_3Table",
+      "cliff_class": "7_Factorized_BI",
+      "workaround_category": "manual_sql_rewrite",
+      "runner": "datafusion_sql",
+      "engine_label": "datafusion",
+      "loc_flat_sql": 5,
+      "semantic_caveat": "Manual algebraic factorization / semi-join CTE rewrite in Apache DataFusion; proves performance cliff is purely an optimizer gap.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 0.0,
+      "cold_compute_ms": 14.51,
+      "compute_ms": 7.03,
+      "total_ms": 7.03,
+      "loc_workaround": 15,
+      "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 39957526053.375,
+        "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+        "sample": [
+          [
+            "1920000000",
+            "5759827200.000000",
+            "2399880000.000000",
+            "4319820000.000000",
+            "7199425080.000000",
+            "5399502600.000000",
+            "12959071173.375000"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 287.86,
+      "ref_exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 11178.15,
+        "chdb": 9777.77,
+        "datafusion": 814.95
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C8_01__rapidfuzz_dedup",
+      "task_id": "C8_01_FuzzyURL_Lev2_10k",
+      "cliff_class": "8_Fuzzy_Text",
+      "workaround_category": "python_export_rapidfuzz",
+      "runner": "rapidfuzz",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Requires DuckDB->Python export + 16-thread C++ SIMD O(N^2) RapidFuzz cdist (score_cutoff=2, deduplicated); quadratic pairwise cost still scales as O(N^2).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 49.4,
+      "cold_compute_ms": 525.72,
+      "compute_ms": 527.24,
+      "total_ms": 576.64,
+      "loc_workaround": 26,
+      "extra_metrics": {
+        "raw_rows_a": 10000,
+        "unique_strings_a": 10000,
+        "raw_rows_b": 10000,
+        "unique_strings_b": 10000,
+        "deduplicated": true
+      },
+      "exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 18.0,
+        "exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+        "sample": [
+          [
+            "18"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 438.01,
+      "ref_exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": "TIMEOUT",
+        "chdb": "TIMEOUT",
+        "datafusion": "TIMEOUT"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C8_02__rapidfuzz_dedup",
+      "task_id": "C8_02_FuzzyPhrase_UTF8_Lev2_15k",
+      "cliff_class": "8_Fuzzy_Text",
+      "workaround_category": "python_export_rapidfuzz",
+      "runner": "rapidfuzz",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Requires DuckDB->Python export + 16-thread C++ SIMD O(N^2) RapidFuzz cdist (UTF-8 codepoints, score_cutoff=2, deduplicated).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 51.58,
+      "cold_compute_ms": 1584.43,
+      "compute_ms": 1586.18,
+      "total_ms": 1637.76,
+      "loc_workaround": 26,
+      "extra_metrics": {
+        "raw_rows_a": 15000,
+        "unique_strings_a": 15000,
+        "raw_rows_b": 15000,
+        "unique_strings_b": 15000,
+        "deduplicated": true
+      },
+      "exact_row_hash": "1430000d87b180fcdb97c0acac41e8994725f8bb93005ec6e673e47525c1270c",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 253.0,
+        "exact_row_hash": "1430000d87b180fcdb97c0acac41e8994725f8bb93005ec6e673e47525c1270c",
+        "sample": [
+          [
+            "253"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 615.37,
+      "ref_exact_row_hash": "1430000d87b180fcdb97c0acac41e8994725f8bb93005ec6e673e47525c1270c",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": "TIMEOUT",
+        "chdb": "TIMEOUT",
+        "datafusion": "TIMEOUT"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C8_03__rapidfuzz_dedup",
+      "task_id": "C8_03_FuzzyURL_Damerau2_10k",
+      "cliff_class": "8_Fuzzy_Text",
+      "workaround_category": "python_export_rapidfuzz",
+      "runner": "rapidfuzz",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Requires DuckDB->Python export + 16-thread C++ SIMD O(N^2) RapidFuzz unrestricted Lowrance-Wagner DamerauLevenshtein cdist (score_cutoff=2).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 52.28,
+      "cold_compute_ms": 8194.04,
+      "compute_ms": 8179.8,
+      "total_ms": 8232.08,
+      "loc_workaround": 26,
+      "extra_metrics": {
+        "raw_rows_a": 10000,
+        "unique_strings_a": 10000,
+        "raw_rows_b": 10000,
+        "unique_strings_b": 10000,
+        "deduplicated": true
+      },
+      "exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 18.0,
+        "exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+        "sample": [
+          [
+            "18"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 433.4,
+      "ref_exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": "TIMEOUT",
+        "chdb": "TIMEOUT",
+        "datafusion": "UNSUPPORTED"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C8_04__python_jaccard_prefix",
+      "task_id": "C8_04_FuzzyPhrase_Jaccard085_15k",
+      "cliff_class": "8_Fuzzy_Text",
+      "workaround_category": "python_export_rapidfuzz",
+      "runner": "jaccard_prefix",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "RapidFuzz lacks exact character-set Jaccard; practitioner must export strings to Python and hand-implement an AllPairs frequency-ordered prefix filter + exact set verification.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 49.66,
+      "cold_compute_ms": 6905.34,
+      "compute_ms": 7406.79,
+      "total_ms": 7456.46,
+      "loc_workaround": 45,
+      "exact_row_hash": "5f658f57a221256a1a2113ca074b765b9dc9431cab5046afba8b8efc3b11c9fc",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 36567.0,
+        "exact_row_hash": "5f658f57a221256a1a2113ca074b765b9dc9431cab5046afba8b8efc3b11c9fc",
+        "sample": [
+          [
+            "36567"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 109.63,
+      "ref_exact_row_hash": "5f658f57a221256a1a2113ca074b765b9dc9431cab5046afba8b8efc3b11c9fc",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": "TIMEOUT",
+        "chdb": "TIMEOUT",
+        "datafusion": "UNSUPPORTED"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C8_05__rapidfuzz_dedup",
+      "task_id": "C8_05_FuzzySkew_Cross_Lev1_50k",
+      "cliff_class": "8_Fuzzy_Text",
+      "workaround_category": "python_export_rapidfuzz",
+      "runner": "rapidfuzz",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Savvy practitioner deduplicates skewed strings + weights multiplicities before 16-thread RapidFuzz cdist (score_cutoff=1).",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 102.01,
+      "cold_compute_ms": 4106.93,
+      "compute_ms": 4073.65,
+      "total_ms": 4175.66,
+      "loc_workaround": 26,
+      "extra_metrics": {
+        "raw_rows_a": 50000,
+        "unique_strings_a": 15638,
+        "raw_rows_b": 50000,
+        "unique_strings_b": 36194,
+        "deduplicated": true
+      },
+      "exact_row_hash": "2b85c567a4264abeedb241b6ac3ba177364e97dfe72fe39aa17802f1fbd8e4a7",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 163454.0,
+        "exact_row_hash": "2b85c567a4264abeedb241b6ac3ba177364e97dfe72fe39aa17802f1fbd8e4a7",
+        "sample": [
+          [
+            "163454"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 1372.78,
+      "ref_exact_row_hash": "2b85c567a4264abeedb241b6ac3ba177364e97dfe72fe39aa17802f1fbd8e4a7",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": "TIMEOUT",
+        "chdb": "TIMEOUT",
+        "datafusion": "TIMEOUT"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "C8_05__rapidfuzz_naive_nodedup",
+      "task_id": "C8_05_FuzzySkew_Cross_Lev1_50k",
+      "cliff_class": "8_Fuzzy_Text",
+      "workaround_category": "python_export_rapidfuzz",
+      "runner": "rapidfuzz",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Naive non-deduplicated 50k x 50k RapidFuzz cdist (2.5B pairs): demonstrates O(N^2) cliff when practitioner forgets multiplicity deduplication.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 90.87,
+      "cold_compute_ms": 16581.62,
+      "compute_ms": 16568.12,
+      "total_ms": 16658.99,
+      "loc_workaround": 18,
+      "extra_metrics": {
+        "raw_rows_a": 50000,
+        "unique_strings_a": 50000,
+        "raw_rows_b": 50000,
+        "unique_strings_b": 50000,
+        "deduplicated": false
+      },
+      "exact_row_hash": "2b85c567a4264abeedb241b6ac3ba177364e97dfe72fe39aa17802f1fbd8e4a7",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 163454.0,
+        "exact_row_hash": "2b85c567a4264abeedb241b6ac3ba177364e97dfe72fe39aa17802f1fbd8e4a7",
+        "sample": [
+          [
+            "163454"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 1861.54,
+      "ref_exact_row_hash": "2b85c567a4264abeedb241b6ac3ba177364e97dfe72fe39aa17802f1fbd8e4a7",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": "TIMEOUT",
+        "chdb": "TIMEOUT",
+        "datafusion": "TIMEOUT"
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "NC01__rapidfuzz_dedup",
+      "task_id": "NC01_Fuzzy_ShortHighK_2k",
+      "cliff_class": "8_Fuzzy_Text",
+      "workaround_category": "python_export_rapidfuzz",
+      "runner": "rapidfuzz",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Short high-k control (256 unique 4-char strings): deduplicated RapidFuzz collapses 2k x 2k to 256 x 256.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 38.32,
+      "cold_compute_ms": 0.88,
+      "compute_ms": 0.62,
+      "total_ms": 38.94,
+      "loc_workaround": 26,
+      "extra_metrics": {
+        "raw_rows_a": 2000,
+        "unique_strings_a": 256,
+        "raw_rows_b": 2000,
+        "unique_strings_b": 256,
+        "deduplicated": true
+      },
+      "exact_row_hash": "7150f7d9ac4632c285e24c16e09e89fc88fd8e563aa81970353513de8c269368",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 605499.0,
+        "exact_row_hash": "7150f7d9ac4632c285e24c16e09e89fc88fd8e563aa81970353513de8c269368",
+        "sample": [
+          [
+            "605499"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 88.18,
+      "ref_exact_row_hash": "7150f7d9ac4632c285e24c16e09e89fc88fd8e563aa81970353513de8c269368",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 137.33,
+        "chdb": 443.33,
+        "datafusion": 86.08
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "NC09__rapidfuzz_dedup",
+      "task_id": "NC09_Fuzzy_HighMatch_2k",
+      "cliff_class": "8_Fuzzy_Text",
+      "workaround_category": "python_export_rapidfuzz",
+      "runner": "rapidfuzz",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "High-match control (27 unique strings): deduplicated RapidFuzz collapses 2k x 2k to 27 x 27.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 44.07,
+      "cold_compute_ms": 0.66,
+      "compute_ms": 0.4,
+      "total_ms": 44.47,
+      "loc_workaround": 26,
+      "extra_metrics": {
+        "raw_rows_a": 2000,
+        "unique_strings_a": 27,
+        "raw_rows_b": 2000,
+        "unique_strings_b": 27,
+        "deduplicated": true
+      },
+      "exact_row_hash": "9aff43e2843ea9dd8c45f335c3be3608bb402f9b26814f477e73eaf004b45e6e",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 3044808.0,
+        "exact_row_hash": "9aff43e2843ea9dd8c45f335c3be3608bb402f9b26814f477e73eaf004b45e6e",
+        "sample": [
+          [
+            "3044808"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 82.54,
+      "ref_exact_row_hash": "9aff43e2843ea9dd8c45f335c3be3608bb402f9b26814f477e73eaf004b45e6e",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 1240.34,
+        "chdb": 1224.35,
+        "datafusion": 834.17
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    },
+    {
+      "workaround_id": "NC09__rapidfuzz_naive_nodedup",
+      "task_id": "NC09_Fuzzy_HighMatch_2k",
+      "cliff_class": "8_Fuzzy_Text",
+      "workaround_category": "python_export_rapidfuzz",
+      "runner": "rapidfuzz",
+      "engine_label": null,
+      "loc_flat_sql": 1,
+      "semantic_caveat": "Naive non-deduplicated 2k x 2k RapidFuzz cdist on high-match control.",
+      "expected_semantic_divergence": false,
+      "is_proxy": false,
+      "status": "OK",
+      "export_ingest_ms": 43.41,
+      "cold_compute_ms": 13.45,
+      "compute_ms": 9.84,
+      "total_ms": 53.25,
+      "loc_workaround": 18,
+      "extra_metrics": {
+        "raw_rows_a": 2000,
+        "unique_strings_a": 2000,
+        "raw_rows_b": 2000,
+        "unique_strings_b": 2000,
+        "deduplicated": false
+      },
+      "exact_row_hash": "9aff43e2843ea9dd8c45f335c3be3608bb402f9b26814f477e73eaf004b45e6e",
+      "digest": {
+        "row_count": 1,
+        "num_sum": 3044808.0,
+        "exact_row_hash": "9aff43e2843ea9dd8c45f335c3be3608bb402f9b26814f477e73eaf004b45e6e",
+        "sample": [
+          [
+            "3044808"
+          ]
+        ]
+      },
+      "exceeds_total_budget_timeout": false,
+      "vmhwm_mb": 121.1,
+      "ref_exact_row_hash": "9aff43e2843ea9dd8c45f335c3be3608bb402f9b26814f477e73eaf004b45e6e",
+      "incumbent_flat_sql_ms": {
+        "duckdb_pypi": 1240.34,
+        "chdb": 1224.35,
+        "datafusion": 834.17
+      },
+      "parity_match_ref": true,
+      "parity_status": "EXACT"
+    }
+  ]
+}

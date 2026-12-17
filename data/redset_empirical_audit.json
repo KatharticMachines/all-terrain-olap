@@ -1,0 +1,144 @@
+{
+  "provisioned": {
+    "n_total": 433108,
+    "query_types": [
+      [
+        "select",
+        87604,
+        20.23
+      ],
+      [
+        "delete",
+        84128,
+        19.42
+      ],
+      [
+        "insert",
+        67890,
+        15.68
+      ],
+      [
+        "other",
+        55466,
+        12.81
+      ],
+      [
+        "analyze",
+        44275,
+        10.22
+      ],
+      [
+        "copy",
+        40958,
+        9.46
+      ],
+      [
+        "ctas",
+        25097,
+        5.79
+      ],
+      [
+        "update",
+        23663,
+        5.46
+      ],
+      [
+        "vacuum",
+        2157,
+        0.5
+      ],
+      [
+        "unload",
+        1870,
+        0.43
+      ]
+    ],
+    "select_stats": {
+      "n_sel": 87604,
+      "pct_has_join": 28.34,
+      "pct_joins_3plus": 9.32,
+      "pct_joins_5plus": 4.24,
+      "pct_has_agg": 63.59,
+      "pct_has_scan": 86.11,
+      "pct_cached": 0.0,
+      "pct_aborted": 0.5,
+      "avg_joins": 0.87,
+      "max_joins": 492,
+      "avg_aggs": 2.43,
+      "p50_ms": 76.0,
+      "p95_ms": 9660.0,
+      "p99_ms": 49365.590000000055
+    }
+  },
+  "serverless": {
+    "n_total": 8244,
+    "query_types": [
+      [
+        "insert",
+        3022,
+        36.66
+      ],
+      [
+        "select",
+        2155,
+        26.14
+      ],
+      [
+        "copy",
+        996,
+        12.08
+      ],
+      [
+        "delete",
+        744,
+        9.02
+      ],
+      [
+        "other",
+        651,
+        7.9
+      ],
+      [
+        "analyze",
+        309,
+        3.75
+      ],
+      [
+        "unload",
+        192,
+        2.33
+      ],
+      [
+        "ctas",
+        146,
+        1.77
+      ],
+      [
+        "update",
+        16,
+        0.19
+      ],
+      [
+        "vacuum",
+        13,
+        0.16
+      ]
+    ],
+    "select_stats": {
+      "n_sel": 2155,
+      "pct_has_join": 69.42,
+      "pct_joins_3plus": 3.94,
+      "pct_joins_5plus": 2.55,
+      "pct_has_agg": 94.34,
+      "pct_has_scan": 48.82,
+      "pct_cached": 0.0,
+      "pct_aborted": 0.42,
+      "avg_joins": 1.37,
+      "max_joins": 103,
+      "avg_aggs": 2.76,
+      "p50_ms": 4416.0,
+      "p95_ms": 61686.19999999997,
+      "p99_ms": 197177.1000000002
+    }
+  }
+}

@@ -1,0 +1,1634 @@
+{
+  "threads": 16,
+  "timeout_s": 30,
+  "engines": [
+    "duckdb",
+    "chdb",
+    "datafusion"
+  ],
+  "tasks": [
+    {
+      "id": "OR28_UnprunedCube_5D_10M",
+      "group": "expansion",
+      "class": "4_Iceberg_Cube",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "OR28_UnprunedCube_5D_10M",
+          "status": "OK",
+          "hot_ms": 349.56,
+          "digest": {
+            "row_count": 1092242,
+            "num_sum": 15541492803.0
+          },
+          "vmhwm_mb": 1287.15
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "OR28_UnprunedCube_5D_10M",
+          "status": "OK",
+          "hot_ms": 147.46,
+          "digest": {
+            "row_count": 1092242,
+            "num_sum": 15541492803.0
+          },
+          "vmhwm_mb": 4808.11
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "OR28_UnprunedCube_5D_10M",
+          "status": "OK",
+          "hot_ms": 666.72,
+          "digest": {
+            "row_count": 1092242,
+            "num_sum": 15541492803.0
+          },
+          "vmhwm_mb": 872.86
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "OR29_AllenDense_50k",
+      "group": "expansion",
+      "class": "5_Temporal_Overlap",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "OR29_AllenDense_50k",
+          "status": "OK",
+          "hot_ms": 87.16,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 478076410.0
+          },
+          "vmhwm_mb": 197.39
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "OR29_AllenDense_50k",
+          "status": "OK",
+          "hot_ms": 296.39,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 478076410.0
+          },
+          "vmhwm_mb": 347.46
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "OR29_AllenDense_50k",
+          "status": "OK",
+          "hot_ms": 800.59,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 478076410.0
+          },
+          "vmhwm_mb": 195.74
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "OR30_RealCB_SessionOverlap_40k",
+      "group": "expansion",
+      "class": "5_Temporal_Overlap",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "OR30_RealCB_SessionOverlap_40k",
+          "status": "OK",
+          "hot_ms": 371.28,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 7730976366.0
+          },
+          "vmhwm_mb": 224.44
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "OR30_RealCB_SessionOverlap_40k",
+          "status": "OK",
+          "hot_ms": 955.76,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 7730976366.0
+          },
+          "vmhwm_mb": 354.69
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "OR30_RealCB_SessionOverlap_40k",
+          "status": "OK",
+          "hot_ms": 874.3,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 7730976366.0
+          },
+          "vmhwm_mb": 256.38
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "OR31_Dominance3D_25k",
+      "group": "expansion",
+      "class": "6_Pareto_Dominance",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "OR31_Dominance3D_25k",
+          "status": "OK",
+          "hot_ms": 523.71,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1021069650.0
+          },
+          "vmhwm_mb": 210.07
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "OR31_Dominance3D_25k",
+          "status": "OK",
+          "hot_ms": 1609.12,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1021069650.0
+          },
+          "vmhwm_mb": 364.26
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "OR31_Dominance3D_25k",
+          "status": "OK",
+          "hot_ms": 722.34,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1021069650.0
+          },
+          "vmhwm_mb": 249.06
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "OR32_Band2D_Spatial_50k",
+      "group": "expansion",
+      "class": "6_Pareto_Dominance",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "OR32_Band2D_Spatial_50k",
+          "status": "OK",
+          "hot_ms": 3094.79,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 33863.0
+          },
+          "vmhwm_mb": 137.68
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "OR32_Band2D_Spatial_50k",
+          "status": "OK",
+          "hot_ms": 11170.75,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 33863.0
+          },
+          "vmhwm_mb": 343.05
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "OR32_Band2D_Spatial_50k",
+          "status": "OK",
+          "hot_ms": 1005.96,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 33863.0
+          },
+          "vmhwm_mb": 196.05
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "OR33_RealCB_Dominance2D_30k",
+      "group": "expansion",
+      "class": "6_Pareto_Dominance",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "OR33_RealCB_Dominance2D_30k",
+          "status": "OK",
+          "hot_ms": 2458.23,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 3.950212955302065e+17
+          },
+          "vmhwm_mb": 219.8
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "OR33_RealCB_Dominance2D_30k",
+          "status": "OK",
+          "hot_ms": 6590.9,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 3.950212955302065e+17
+          },
+          "vmhwm_mb": 314.23
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "OR33_RealCB_Dominance2D_30k",
+          "status": "OK",
+          "hot_ms": 1403.02,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 3.950212955302065e+17
+          },
+          "vmhwm_mb": 231.32
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "OR34_FactorizedRidge_6Col_500k",
+      "group": "expansion",
+      "class": "7_Factorized_ML",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "OR34_FactorizedRidge_6Col_500k",
+          "status": "OK",
+          "hot_ms": 662.65,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 11843636937.5
+          },
+          "vmhwm_mb": 285.57
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "OR34_FactorizedRidge_6Col_500k",
+          "status": "OK",
+          "hot_ms": 234.1,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 11843636937.5
+          },
+          "vmhwm_mb": 489.23
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "OR34_FactorizedRidge_6Col_500k",
+          "status": "OK",
+          "hot_ms": 204.74,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 11843636937.5
+          },
+          "vmhwm_mb": 223.78
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "OR35_RealCB_FactorizedGram_500k",
+      "group": "expansion",
+      "class": "7_Factorized_ML",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "OR35_RealCB_FactorizedGram_500k",
+          "status": "OK",
+          "hot_ms": 23183.81,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1.3383852605654467e+17
+          },
+          "vmhwm_mb": 606.44
+        },
+        "datafusion": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        }
+      },
+      "parity_vs_duckdb": "N/A_STOCK_TIMEOUT"
+    },
+    {
+      "id": "OR36_HighCard_HavingSum_TPCH_Q18",
+      "group": "expansion",
+      "class": "8_HighCard_TopK",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "OR36_HighCard_HavingSum_TPCH_Q18",
+          "status": "OK",
+          "hot_ms": 108.68,
+          "digest": {
+            "row_count": 100,
+            "num_sum": 3123974628.0
+          },
+          "vmhwm_mb": 1688.82
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "OR36_HighCard_HavingSum_TPCH_Q18",
+          "status": "OK",
+          "hot_ms": 232.67,
+          "digest": {
+            "row_count": 100,
+            "num_sum": 3175141234.28
+          },
+          "vmhwm_mb": 5490.43
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "OR36_HighCard_HavingSum_TPCH_Q18",
+          "status": "OK",
+          "hot_ms": 683.19,
+          "digest": {
+            "row_count": 100,
+            "num_sum": 3123974628.0
+          },
+          "vmhwm_mb": 4763.58
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "OR37_HighCard_UserMinPhrase_Q18",
+      "group": "expansion",
+      "class": "8_HighCard_TopK",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "OR37_HighCard_UserMinPhrase_Q18",
+          "status": "OK",
+          "hot_ms": 71.29,
+          "digest": {
+            "row_count": 10,
+            "num_sum": 2.9632361853323014e+19
+          },
+          "vmhwm_mb": 970.45
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "OR37_HighCard_UserMinPhrase_Q18",
+          "status": "OK",
+          "hot_ms": 48.75,
+          "digest": {
+            "row_count": 10,
+            "num_sum": 2.9632361853323014e+19
+          },
+          "vmhwm_mb": 5011.9
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "OR37_HighCard_UserMinPhrase_Q18",
+          "status": "OK",
+          "hot_ms": 105.48,
+          "digest": {
+            "row_count": 10,
+            "num_sum": 2.9632361853323014e+19
+          },
+          "vmhwm_mb": 2280.82
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "OR38_RegexExtractGB_CB_Q28",
+      "group": "expansion",
+      "class": "9_Compressed_Semiring",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "OR38_RegexExtractGB_CB_Q28",
+          "status": "OK",
+          "hot_ms": 412.0,
+          "digest": {
+            "row_count": 15,
+            "num_sum": 3891114.179
+          },
+          "vmhwm_mb": 1015.57
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "OR38_RegexExtractGB_CB_Q28",
+          "status": "OK",
+          "hot_ms": 76.22,
+          "digest": {
+            "row_count": 15,
+            "num_sum": 3891146.83
+          },
+          "vmhwm_mb": 5347.7
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "OR38_RegexExtractGB_CB_Q28",
+          "status": "OK",
+          "hot_ms": 830.0,
+          "digest": {
+            "row_count": 15,
+            "num_sum": 3891051.809
+          },
+          "vmhwm_mb": 2047.1
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "OR39_DistinctJoin_4Way_100k",
+      "group": "expansion",
+      "class": "9_Compressed_Semiring",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "OR39_DistinctJoin_4Way_100k",
+          "status": "OOM",
+          "error": "Code: 241. DB::Exception: Query memory limit exceeded: would use 35.39 GiB (attempt to allocate chunk of 4.03 MiB), maximum: 35.39 GiB: While executing JoiningTransform. (MEMORY_LIMIT_EXCEEDED)"
+        },
+        "datafusion": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        }
+      },
+      "parity_vs_duckdb": "N/A_STOCK_TIMEOUT"
+    },
+    {
+      "id": "OR40_RealCB_SessionOverlap_Grp",
+      "group": "expansion",
+      "class": "5_Temporal_Overlap",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "OR40_RealCB_SessionOverlap_Grp",
+          "status": "OK",
+          "hot_ms": 231.47,
+          "digest": {
+            "row_count": 380,
+            "num_sum": 373898687.0
+          },
+          "vmhwm_mb": 143.25
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "OR40_RealCB_SessionOverlap_Grp",
+          "status": "OK",
+          "hot_ms": 512.29,
+          "digest": {
+            "row_count": 380,
+            "num_sum": 373898687.0
+          },
+          "vmhwm_mb": 402.33
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "OR40_RealCB_SessionOverlap_Grp",
+          "status": "OK",
+          "hot_ms": 256.28,
+          "digest": {
+            "row_count": 380,
+            "num_sum": 373898687.0
+          },
+          "vmhwm_mb": 314.07
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "NC01_Fuzzy_ShortHighK_2k",
+      "group": "negative_control",
+      "class": "NC_Adversarial",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "NC01_Fuzzy_ShortHighK_2k",
+          "status": "OK",
+          "hot_ms": 136.59,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 605499.0
+          },
+          "vmhwm_mb": 89.87
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC01_Fuzzy_ShortHighK_2k",
+          "status": "OK",
+          "hot_ms": 441.75,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 605499.0
+          },
+          "vmhwm_mb": 310.48
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC01_Fuzzy_ShortHighK_2k",
+          "status": "OK",
+          "hot_ms": 85.92,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 605499.0
+          },
+          "vmhwm_mb": 199.23
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "NC02_Cube_LowThreshold_10M",
+      "group": "negative_control",
+      "class": "NC_Adversarial",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "NC02_Cube_LowThreshold_10M",
+          "status": "OK",
+          "hot_ms": 53.33,
+          "digest": {
+            "row_count": 139644,
+            "num_sum": 2738639712.0
+          },
+          "vmhwm_mb": 694.04
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC02_Cube_LowThreshold_10M",
+          "status": "OK",
+          "hot_ms": 31.75,
+          "digest": {
+            "row_count": 139644,
+            "num_sum": 2738639712.0
+          },
+          "vmhwm_mb": 4806.54
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC02_Cube_LowThreshold_10M",
+          "status": "OK",
+          "hot_ms": 284.35,
+          "digest": {
+            "row_count": 139644,
+            "num_sum": 2738639712.0
+          },
+          "vmhwm_mb": 440.78
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "NC03_RLE_HighCard_Abstain",
+      "group": "negative_control",
+      "class": "NC_Adversarial",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "NC03_RLE_HighCard_Abstain",
+          "status": "OK",
+          "hot_ms": 1.1,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1200070001.0
+          },
+          "vmhwm_mb": 87.27
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC03_RLE_HighCard_Abstain",
+          "status": "OK",
+          "hot_ms": 1.94,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1200070001.0
+          },
+          "vmhwm_mb": 344.32
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC03_RLE_HighCard_Abstain",
+          "status": "OK",
+          "hot_ms": 2.18,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1200070001.0
+          },
+          "vmhwm_mb": 191.51
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "NC04_Funnel_SparseRare_10M",
+      "group": "negative_control",
+      "class": "NC_Adversarial",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "NC04_Funnel_SparseRare_10M",
+          "status": "OK",
+          "hot_ms": 42.94,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 218496.0
+          },
+          "vmhwm_mb": 440.0
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC04_Funnel_SparseRare_10M",
+          "status": "OK",
+          "hot_ms": 30.71,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 218496.0
+          },
+          "vmhwm_mb": 4816.29
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC04_Funnel_SparseRare_10M",
+          "status": "OK",
+          "hot_ms": 74.29,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 218496.0
+          },
+          "vmhwm_mb": 1555.91
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "NC05_Recursive_2Hop_Easy",
+      "group": "negative_control",
+      "class": "NC_Adversarial",
+      "x_val": null,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "NC05_Recursive_2Hop_Easy",
+          "status": "OK",
+          "hot_ms": 3.58,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2374.0
+          },
+          "vmhwm_mb": 157.08
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC05_Recursive_2Hop_Easy",
+          "status": "OK",
+          "hot_ms": 8.44,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2374.0
+          },
+          "vmhwm_mb": 369.65
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC05_Recursive_2Hop_Easy",
+          "status": "OK",
+          "hot_ms": 4.83,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2374.0
+          },
+          "vmhwm_mb": 235.88
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_C6_V40",
+      "group": "sweep_c6",
+      "class": "sweep_c6",
+      "x_val": 40,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_C6_V40",
+          "status": "OK",
+          "hot_ms": 25.68,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 7996516.0
+          },
+          "vmhwm_mb": 144.8
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_C6_V40",
+          "status": "OK",
+          "hot_ms": 132.52,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 7996516.0
+          },
+          "vmhwm_mb": 313.75
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_C6_V40",
+          "status": "OK",
+          "hot_ms": 135.41,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 7996516.0
+          },
+          "vmhwm_mb": 232.4
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_C6_V60",
+      "group": "sweep_c6",
+      "class": "sweep_c6",
+      "x_val": 60,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_C6_V60",
+          "status": "OK",
+          "hot_ms": 51.23,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 15281688.0
+          },
+          "vmhwm_mb": 156.12
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_C6_V60",
+          "status": "OK",
+          "hot_ms": 257.52,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 15281688.0
+          },
+          "vmhwm_mb": 314.28
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_C6_V60",
+          "status": "OK",
+          "hot_ms": 279.25,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 15281688.0
+          },
+          "vmhwm_mb": 237.0
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_C6_V80",
+      "group": "sweep_c6",
+      "class": "sweep_c6",
+      "x_val": 80,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_C6_V80",
+          "status": "OK",
+          "hot_ms": 70.68,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 19115106.0
+          },
+          "vmhwm_mb": 181.75
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_C6_V80",
+          "status": "OK",
+          "hot_ms": 416.13,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 19115106.0
+          },
+          "vmhwm_mb": 317.44
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_C6_V80",
+          "status": "OK",
+          "hot_ms": 333.21,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 19115106.0
+          },
+          "vmhwm_mb": 243.14
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_C6_V100",
+      "group": "sweep_c6",
+      "class": "sweep_c6",
+      "x_val": 100,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_C6_V100",
+          "status": "OK",
+          "hot_ms": 183.22,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 43532367.0
+          },
+          "vmhwm_mb": 239.65
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_C6_V100",
+          "status": "OK",
+          "hot_ms": 1540.76,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 43532367.0
+          },
+          "vmhwm_mb": 315.65
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_C6_V100",
+          "status": "OK",
+          "hot_ms": 510.91,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 43532367.0
+          },
+          "vmhwm_mb": 251.88
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_C6_V120",
+      "group": "sweep_c6",
+      "class": "sweep_c6",
+      "x_val": 120,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_C6_V120",
+          "status": "OK",
+          "hot_ms": 519.72,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 116082849.0
+          },
+          "vmhwm_mb": 293.63
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_C6_V120",
+          "status": "OK",
+          "hot_ms": 4631.88,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 116082849.0
+          },
+          "vmhwm_mb": 357.81
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_C6_V120",
+          "status": "OK",
+          "hot_ms": 854.42,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 116082849.0
+          },
+          "vmhwm_mb": 267.38
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_Blast_H2",
+      "group": "sweep_blast",
+      "class": "sweep_blast",
+      "x_val": 2,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_Blast_H2",
+          "status": "OK",
+          "hot_ms": 3.38,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2374.0
+          },
+          "vmhwm_mb": 157.5
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_Blast_H2",
+          "status": "OK",
+          "hot_ms": 10.0,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2374.0
+          },
+          "vmhwm_mb": 374.66
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_Blast_H2",
+          "status": "OK",
+          "hot_ms": 4.76,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2374.0
+          },
+          "vmhwm_mb": 240.79
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_Blast_H3",
+      "group": "sweep_blast",
+      "class": "sweep_blast",
+      "x_val": 3,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_Blast_H3",
+          "status": "OK",
+          "hot_ms": 13.35,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2610.0
+          },
+          "vmhwm_mb": 241.93
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_Blast_H3",
+          "status": "OK",
+          "hot_ms": 22.52,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2610.0
+          },
+          "vmhwm_mb": 473.49
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_Blast_H3",
+          "status": "OK",
+          "hot_ms": 11.84,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2610.0
+          },
+          "vmhwm_mb": 307.66
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_Blast_H4",
+      "group": "sweep_blast",
+      "class": "sweep_blast",
+      "x_val": 4,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_Blast_H4",
+          "status": "OK",
+          "hot_ms": 379.07,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2625.0
+          },
+          "vmhwm_mb": 1564.87
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_Blast_H4",
+          "status": "OK",
+          "hot_ms": 815.01,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2625.0
+          },
+          "vmhwm_mb": 5394.85
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_Blast_H4",
+          "status": "OK",
+          "hot_ms": 117.65,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2625.0
+          },
+          "vmhwm_mb": 1588.79
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_Blast_H5",
+      "group": "sweep_blast",
+      "class": "sweep_blast",
+      "x_val": 5,
+      "engines": {
+        "duckdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_Blast_H5",
+          "status": "OOM",
+          "error": "Code: 241. DB::Exception: Query memory limit exceeded: would use 35.39 GiB (attempt to allocate chunk of 4.20 MiB), maximum: 35.39 GiB: While executing JoiningTransform: While executing RecursiveCTESource. (MEMORY_LIMIT_EXCEEDED)"
+        },
+        "datafusion": {
+          "status": "OOM",
+          "returncode": -6
+        }
+      },
+      "parity_vs_duckdb": "N/A_STOCK_TIMEOUT"
+    },
+    {
+      "id": "SWEEP_Blast_H6",
+      "group": "sweep_blast",
+      "class": "sweep_blast",
+      "x_val": 6,
+      "engines": {
+        "duckdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0,
+          "skipped_monotonic": true
+        },
+        "chdb": {
+          "status": "OOM",
+          "hot_ms": 30000.0,
+          "skipped_monotonic": true
+        },
+        "datafusion": {
+          "status": "OOM",
+          "hot_ms": 30000.0,
+          "skipped_monotonic": true
+        }
+      },
+      "parity_vs_duckdb": "N/A_STOCK_TIMEOUT"
+    },
+    {
+      "id": "SWEEP_Funnel3_hits_200k",
+      "group": "sweep_funnel3",
+      "class": "sweep_funnel3",
+      "x_val": 200000,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_Funnel3_hits_200k",
+          "status": "OK",
+          "hot_ms": 433.61,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 5119943.0
+          },
+          "vmhwm_mb": 797.14
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_Funnel3_hits_200k",
+          "status": "OK",
+          "hot_ms": 60.81,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 5119943.0
+          },
+          "vmhwm_mb": 536.16
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_Funnel3_hits_200k",
+          "status": "OK",
+          "hot_ms": 950.03,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 5119943.0
+          },
+          "vmhwm_mb": 323.91
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_Funnel3_hits_1m",
+      "group": "sweep_funnel3",
+      "class": "sweep_funnel3",
+      "x_val": 1000000,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_Funnel3_hits_1m",
+          "status": "OK",
+          "hot_ms": 7938.5,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 43829024.0
+          },
+          "vmhwm_mb": 3846.83
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_Funnel3_hits_1m",
+          "status": "OK",
+          "hot_ms": 169.52,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 43829024.0
+          },
+          "vmhwm_mb": 1084.65
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_Funnel3_hits_1m",
+          "status": "OK",
+          "hot_ms": 4410.28,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 43829024.0
+          },
+          "vmhwm_mb": 427.91
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_Funnel3_hits_3m",
+      "group": "sweep_funnel3",
+      "class": "sweep_funnel3",
+      "x_val": 3000000,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_Funnel3_hits_3m",
+          "status": "OK",
+          "hot_ms": 9303.55,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 320233588.0
+          },
+          "vmhwm_mb": 8835.94
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_Funnel3_hits_3m",
+          "status": "OK",
+          "hot_ms": 547.36,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 320233588.0
+          },
+          "vmhwm_mb": 2069.93
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_Funnel3_hits_3m",
+          "status": "OK",
+          "hot_ms": 13226.86,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 320233588.0
+          },
+          "vmhwm_mb": 751.98
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_Funnel3_hits",
+      "group": "sweep_funnel3",
+      "class": "sweep_funnel3",
+      "x_val": 10000000,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_Funnel3_hits",
+          "status": "OK",
+          "hot_ms": 15570.53,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 723247514.0
+          },
+          "vmhwm_mb": 22163.69
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_Funnel3_hits",
+          "status": "OK",
+          "hot_ms": 1260.69,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 723247514.0
+          },
+          "vmhwm_mb": 5130.24
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_Funnel3_hits",
+          "status": "OK",
+          "hot_ms": 22673.21,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 723247514.0
+          },
+          "vmhwm_mb": 1633.95
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_Cube8D_hits_200k",
+      "group": "sweep_cube8d",
+      "class": "sweep_cube8d",
+      "x_val": 200000,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_Cube8D_hits_200k",
+          "status": "OK",
+          "hot_ms": 150.22,
+          "digest": {
+            "row_count": 9746,
+            "num_sum": 2.351785400301672e+21
+          },
+          "vmhwm_mb": 2306.42
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_Cube8D_hits_200k",
+          "status": "OK",
+          "hot_ms": 346.24,
+          "digest": {
+            "row_count": 9746,
+            "num_sum": 2.3517854003016714e+21
+          },
+          "vmhwm_mb": 520.13
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_Cube8D_hits_200k",
+          "status": "OK",
+          "hot_ms": 1147.24,
+          "digest": {
+            "row_count": 9746,
+            "num_sum": 2.3517854003016733e+21
+          },
+          "vmhwm_mb": 898.77
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_Cube8D_hits_1m",
+      "group": "sweep_cube8d",
+      "class": "sweep_cube8d",
+      "x_val": 1000000,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_Cube8D_hits_1m",
+          "status": "OK",
+          "hot_ms": 297.11,
+          "digest": {
+            "row_count": 5002,
+            "num_sum": 9.652014083991408e+19
+          },
+          "vmhwm_mb": 2891.13
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_Cube8D_hits_1m",
+          "status": "OK",
+          "hot_ms": 1966.61,
+          "digest": {
+            "row_count": 5002,
+            "num_sum": 9.652014083991323e+19
+          },
+          "vmhwm_mb": 931.31
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_Cube8D_hits_1m",
+          "status": "OK",
+          "hot_ms": 1358.03,
+          "digest": {
+            "row_count": 5002,
+            "num_sum": 9.652014083991334e+19
+          },
+          "vmhwm_mb": 3833.64
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_Cube8D_hits_3m",
+      "group": "sweep_cube8d",
+      "class": "sweep_cube8d",
+      "x_val": 3000000,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_Cube8D_hits_3m",
+          "status": "OK",
+          "hot_ms": 1389.47,
+          "digest": {
+            "row_count": 5550,
+            "num_sum": -77051971499.0
+          },
+          "vmhwm_mb": 6339.38
+        },
+        "chdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_Cube8D_hits_3m",
+          "status": "OK",
+          "hot_ms": 6846.6,
+          "digest": {
+            "row_count": 5550,
+            "num_sum": -77051971499.0
+          },
+          "vmhwm_mb": 21525.9
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_Cube8D_hits",
+      "group": "sweep_cube8d",
+      "class": "sweep_cube8d",
+      "x_val": 10000000,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_Cube8D_hits",
+          "status": "OK",
+          "hot_ms": 3472.13,
+          "digest": {
+            "row_count": 6386,
+            "num_sum": 474494250.0
+          },
+          "vmhwm_mb": 13721.92
+        },
+        "chdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0,
+          "skipped_monotonic": true
+        },
+        "datafusion": {
+          "status": "OOM",
+          "returncode": -6
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_FuzzyURL_500",
+      "group": "sweep_fuzzy_url",
+      "class": "sweep_fuzzy_url",
+      "x_val": 500,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_FuzzyURL_500",
+          "status": "OK",
+          "hot_ms": 624.31,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2.0
+          },
+          "vmhwm_mb": 144.71
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_FuzzyURL_500",
+          "status": "OK",
+          "hot_ms": 137.0,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2.0
+          },
+          "vmhwm_mb": 354.11
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_FuzzyURL_500",
+          "status": "OK",
+          "hot_ms": 575.49,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2.0
+          },
+          "vmhwm_mb": 191.78
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_FuzzyURL_1000",
+      "group": "sweep_fuzzy_url",
+      "class": "sweep_fuzzy_url",
+      "x_val": 1000,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_FuzzyURL_1000",
+          "status": "OK",
+          "hot_ms": 3816.88,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2.0
+          },
+          "vmhwm_mb": 137.96
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_FuzzyURL_1000",
+          "status": "OK",
+          "hot_ms": 678.61,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2.0
+          },
+          "vmhwm_mb": 331.97
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_FuzzyURL_1000",
+          "status": "OK",
+          "hot_ms": 3775.21,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2.0
+          },
+          "vmhwm_mb": 185.95
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_FuzzyURL_2000",
+      "group": "sweep_fuzzy_url",
+      "class": "sweep_fuzzy_url",
+      "x_val": 2000,
+      "engines": {
+        "duckdb": {
+          "engine": "duckdb",
+          "task_id": "SWEEP_FuzzyURL_2000",
+          "status": "OK",
+          "hot_ms": 15555.03,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 8.0
+          },
+          "vmhwm_mb": 140.44
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_FuzzyURL_2000",
+          "status": "OK",
+          "hot_ms": 2855.74,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 8.0
+          },
+          "vmhwm_mb": 323.67
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "SWEEP_FuzzyURL_2000",
+          "status": "OK",
+          "hot_ms": 15300.21,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 8.0
+          },
+          "vmhwm_mb": 183.83
+        }
+      },
+      "parity_vs_duckdb": "EXACT"
+    },
+    {
+      "id": "SWEEP_FuzzyURL_5000",
+      "group": "sweep_fuzzy_url",
+      "class": "sweep_fuzzy_url",
+      "x_val": 5000,
+      "engines": {
+        "duckdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "SWEEP_FuzzyURL_5000",
+          "status": "OK",
+          "hot_ms": 17996.41,
+          "digest": {
+            "row_count": 1,
+            "num_sum": 72.0
+          },
+          "vmhwm_mb": 355.65
+        },
+        "datafusion": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        }
+      },
+      "parity_vs_duckdb": "N/A_STOCK_TIMEOUT"
+    },
+    {
+      "id": "SWEEP_FuzzyURL_10000",
+      "group": "sweep_fuzzy_url",
+      "class": "sweep_fuzzy_url",
+      "x_val": 10000,
+      "engines": {
+        "duckdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0,
+          "skipped_monotonic": true
+        },
+        "chdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "datafusion": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0,
+          "skipped_monotonic": true
+        }
+      },
+      "parity_vs_duckdb": "N/A_STOCK_TIMEOUT"
+    },
+    {
+      "id": "SWEEP_FuzzyURL_30000",
+      "group": "sweep_fuzzy_url",
+      "class": "sweep_fuzzy_url",
+      "x_val": 30000,
+      "engines": {
+        "duckdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0,
+          "skipped_monotonic": true
+        },
+        "chdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0,
+          "skipped_monotonic": true
+        },
+        "datafusion": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0,
+          "skipped_monotonic": true
+        }
+      },
+      "parity_vs_duckdb": "N/A_STOCK_TIMEOUT"
+    }
+  ]
+}

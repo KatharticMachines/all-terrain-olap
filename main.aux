@@ -1,0 +1,287 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{tpch}
+\citation{clickbench}
+\citation{raasveldt2019duckdb}
+\citation{schulze2024clickhouse}
+\citation{lamb2024datafusion}
+\citation{tpch,nambiar2006tpcds,leis2015job,clickbench}
+\@writefile{toc}{\contentsline {section}{Abstract}{1}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces The paved road and off-road analytical SQL at a glance. Engines are DuckDB, ClickHouse and DataFusion; all numbers are measured in this paper.}}{1}{table.caption.3}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:overview}{{1}{1}{The paved road and off-road analytical SQL at a glance. Engines are DuckDB, ClickHouse and DataFusion; all numbers are measured in this paper}{table.caption.3}{}}
+\newlabel{lst:fanout}{{1}{1}{The 4-table fan-out distinct join of the benchmark. Form (a) fails in all three engines at 30\,s. Form (b) runs in \N {wa.C7_02.factorized_cte_duckdb.cmp}--\N {wa.C7_02.factorized_cte_chdb.cmp}\ms in the same engines and returns the identical result}{lstlisting.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}{\ignorespaces The 4-table fan-out distinct join of the benchmark. Form (a) fails in all three engines at 30\,s. Form (b) runs in \N  {wa.C7_02.factorized_cte_duckdb.cmp}--\N  {wa.C7_02.factorized_cte_chdb.cmp}\,ms\xspace  in the same engines and returns the identical result.}}{1}{lstlisting.1}\protected@file@percent }
+\citation{publicbi,vogelsgesang2018getreal}
+\citation{clickbench}
+\citation{tpch,nambiar2006tpcds}
+\citation{leis2015job}
+\citation{schmidt2025sqlstorm}
+\citation{schmidt2025sqlstorm}
+\citation{vanrenen2024redset}
+\citation{vanrenen2024redset}
+\citation{windowfunnel}
+\citation{khayyat2015iejoin}
+\citation{tenwolde2023duckpgq,feng2023kuzu}
+\citation{deutsch2022gql}
+\@writefile{toc}{\contentsline {paragraph}{Contributions.}{2}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Why Existing Benchmarks Miss the Cliffs}{2}{section.2}\protected@file@percent }
+\newlabel{sec:gap}{{2}{2}{Why Existing Benchmarks Miss the Cliffs}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Corpora and method}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces SQL corpora in the coverage audit. A language model wrote the SQLStorm statements, so we keep that corpus out of all averages over the five human-written and standard corpora.}}{2}{table.caption.6}\protected@file@percent }
+\newlabel{tab:corpora}{{2}{2}{SQL corpora in the coverage audit. A language model wrote the SQLStorm statements, so we keep that corpus out of all averages over the five human-written and standard corpora}{table.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}What the corpora contain}{2}{subsection.2.2}\protected@file@percent }
+\citation{snap}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Coverage audit. (a) Share of parsed statements per corpus that use each construct; the vertical rule separates the five human-written and standard corpora from SQLStorm, whose statements are model-generated. (b) Structure of sampled \texttt  {SELECT} executions in Redset; the dataset has no SQL text, so off-road primitives cannot be detected in it.}}{3}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:coverage}{{1}{3}{Coverage audit. (a) Share of parsed statements per corpus that use each construct; the vertical rule separates the five human-written and standard corpora from SQLStorm, whose statements are model-generated. (b) Structure of sampled \sql {SELECT} executions in Redset; the dataset has no SQL text, so off-road primitives cannot be detected in it}{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Implication: a self-reinforcing blind spot}{3}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}The All-Terrain OLAP Benchmark}{3}{section.3}\protected@file@percent }
+\newlabel{sec:design}{{3}{3}{The All-Terrain OLAP Benchmark}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Design principles}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}The eight off-road classes}{3}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:classes}{{3.2}{3}{The eight off-road classes}{subsection.3.2}{}}
+\citation{snap}
+\citation{chdb}
+\citation{mytkowicz2009wrongdata,raasveldt2018fair}
+\citation{fleming1986geomean}
+\citation{mckeeman1998differential,slutz1998rags}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Rephrasings, negative controls and incumbent-strength queries}{4}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{SQL rephrasings (\N  {n.reph} queries).}{4}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Negative controls (\N  {n.ctrl} queries).}{4}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Incumbent-strength queries (\N  {n.chal} queries).}{4}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Data, hardware and engines}{4}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:hardware}{{3.4}{4}{Data, hardware and engines}{subsection.3.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Timing and aggregation}{4}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:timing}{{3.5}{4}{Timing and aggregation}{subsection.3.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Correctness}{4}{subsection.3.6}\protected@file@percent }
+\newlabel{sec:correctness}{{3.6}{4}{Correctness}{subsection.3.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Exact result hashing.}{4}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Standalone oracles.}{4}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The paved road is checked more weakly.}{4}{section*.13}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces The paved road: hot latency on TPC-H (scale factor 10) and ClickBench (10M rows). ``Done'' counts completed queries; ``Fastest on'' counts queries on which the engine has the lowest latency.}}{5}{table.caption.14}\protected@file@percent }
+\newlabel{tab:track1}{{3}{5}{The paved road: hot latency on TPC-H (scale factor 10) and ClickBench (10M rows). ``Done'' counts completed queries; ``Fastest on'' counts queries on which the engine has the lowest latency}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Paved Road vs.\ Off-Road Performance}{5}{section.4}\protected@file@percent }
+\newlabel{sec:results}{{4}{5}{Paved Road vs.\ Off-Road Performance}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}On the paved road, every engine finishes}{5}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:paved}{{4.1}{5}{On the paved road, every engine finishes}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Off the road, the engines fall off cliffs}{5}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:core}{{4.2}{5}{Off the road, the engines fall off cliffs}{subsection.4.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Completion.}{5}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Latency and spread.}{5}{section*.17}\protected@file@percent }
+\newlabel{lst:blast}{{2}{5}{The 5-hop blast radius: minimum distance from one node to every node within five hops. All three engines fail; a Python oracle answers in \N {gt.C2_02.ms}\ms }{lstlisting.2}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2}{\ignorespaces The 5-hop blast radius: minimum distance from one node to every node within five hops. All three engines fail; a Python oracle answers in \N  {gt.C2_02.ms}\,ms\xspace  .}}{5}{lstlisting.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Classes.}{5}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Eight queries defeat every engine, and hardware is not the reason}{5}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:oracle}{{4.3}{5}{Eight queries defeat every engine, and hardware is not the reason}{subsection.4.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The three engines on and off the paved road. (a) Paved-road geometric means; every query completes. (b) The \N  {n.core} core off-road queries: geometric mean over the completed queries of each class. Labels count timeouts and out-of-memory failures (F) and unsupported statements (U); a dashed outline means the engine completes no query of the class. (c) Queries on which each engine is the fastest, per query group.}}{6}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:cliffs}{{2}{6}{The three engines on and off the paved road. (a) Paved-road geometric means; every query completes. (b) The \N {n.core} core off-road queries: geometric mean over the completed queries of each class. Labels count timeouts and out-of-memory failures (F) and unsupported statements (U); a dashed outline means the engine completes no query of the class. (c) Queries on which each engine is the fastest, per query group}{figure.caption.15}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces The \N  {gt.n} core queries that no engine completes within 30\,s (TO = timeout, OOM = out of memory, n/s = unsupported), the standalone oracle that supplies the reference result, and the fastest workaround of Section\nonbreakingspace \ref {sec:escape} whose result has the same SHA-256 hash. The fuzzy-join oracles compare all pairs. Oracle times are single wall-clock measurements of query-specific programs.}}{6}{table.caption.19}\protected@file@percent }
+\newlabel{tab:zero}{{4}{6}{The \N {gt.n} core queries that no engine completes within 30\,s (TO = timeout, OOM = out of memory, n/s = unsupported), the standalone oracle that supplies the reference result, and the fastest workaround of Section~\ref {sec:escape} whose result has the same SHA-256 hash. The fuzzy-join oracles compare all pairs. Oracle times are single wall-clock measurements of query-specific programs}{table.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}No engine dominates}{6}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:wins}{{4.4}{6}{No engine dominates}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}How the cliffs scale}{6}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:sweeps}{{4.5}{6}{How the cliffs scale}{subsection.4.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Scaling curves of the three engines on five off-road query shapes, from a separate sweep study (Section\nonbreakingspace \ref {sec:sweeps}). A cross is a measured timeout or memory failure; a plus is a point not run because a smaller point of the same curve had failed.}}{7}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:scaling}{{3}{7}{Scaling curves of the three engines on five off-road query shapes, from a separate sweep study (Section~\ref {sec:sweeps}). A cross is a measured timeout or memory failure; a plus is a point not run because a smaller point of the same curve had failed}{figure.caption.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Rephrasings, negative controls and incumbent-strength queries}{7}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:controls}{{4.6}{7}{Rephrasings, negative controls and incumbent-strength queries}{subsection.4.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{The same question in a different SQL shape changes the outcome.}{7}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Negative controls stay fast, with two exceptions.}{7}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Where an operator exists, unusual SQL is fast.}{7}{section*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}What Practitioners Do at the Cliff}{7}{section.5}\protected@file@percent }
+\newlabel{sec:escape}{{5}{7}{What Practitioners Do at the Cliff}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Protocol and overview}{7}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:overview}{{5.1}{7}{Protocol and overview}{subsection.5.1}{}}
+\citation{yannakakis1981acyclic}
+\citation{olteanu2015factorised,schleich2016factorized}
+\citation{agrawal1994apriori,beyer1999buc}
+\citation{dewitt1991nonequi}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces The \N  {wa.n} workaround evaluations by strategy. ``Diverges'' are dialect-function variants with different documented semantics; ``Proxy'' are approximations. The last three columns compare the end-to-end time of each exact workaround (export, ingest and compute) with the fastest engine on the flat statement; ``only finisher'' means no engine completes the flat statement.}}{8}{table.caption.25}\protected@file@percent }
+\newlabel{tab:strategy}{{5}{8}{The \N {wa.n} workaround evaluations by strategy. ``Diverges'' are dialect-function variants with different documented semantics; ``Proxy'' are approximations. The last three columns compare the end-to-end time of each exact workaround (export, ingest and compute) with the fastest engine on the flat statement; ``only finisher'' means no engine completes the flat statement}{table.caption.25}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Manual rewrites inside the same engine: hot latency of the flat statement and of the rewrite. A factor with $>$ is a lower bound from the 30\,s limit. LOC is lines of code, flat $\rightarrow $ rewrite.}}{8}{table.caption.27}\protected@file@percent }
+\newlabel{tab:rewrite}{{6}{8}{Manual rewrites inside the same engine: hot latency of the flat statement and of the rewrite. A factor with $>$ is a lower bound from the 30\,s limit. LOC is lines of code, flat $\rightarrow $ rewrite}{table.caption.27}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Strategy 1: rewrite the SQL by hand inside the same engine}{8}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:s1}{{5.2}{8}{Strategy 1: rewrite the SQL by hand inside the same engine}{subsection.5.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Semijoin and pre-aggregation rewrites.}{8}{section*.28}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Bucket and grid rewrites in DuckDB against the flat statement in DuckDB. Interval joins use time buckets of width $B$; the band join (radius 25) uses a grid of cell width $G$.}}{8}{table.caption.30}\protected@file@percent }
+\newlabel{tab:bucket}{{7}{8}{Bucket and grid rewrites in DuckDB against the flat statement in DuckDB. Interval joins use time buckets of width $B$; the band join (radius 25) uses a grid of cell width $G$}{table.caption.30}{}}
+\@writefile{toc}{\contentsline {paragraph}{Apriori cubes.}{8}{section*.29}\protected@file@percent }
+\citation{feng2023kuzu}
+\citation{francis2018cypher}
+\citation{kuzurepo}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Escape hatches. Top: \N  {fig3.rows} exact workarounds across the eight classes. (a) Hot latency of the flat statement in each engine (hollow markers on the dotted line are timeouts or out-of-memory failures; an unsupported statement has no marker) and end-to-end latency of the workaround (black dot). (b) Share of the workaround's time spent on export and ingest. (c) Lines of code, flat statement $\rightarrow $ workaround. Bottom: quantified traps. (d) Recall of the true skyline by a weighted-sum top-$K$ proxy. (e) Users returned by \texttt  {windowFunnel} relative to the true count. (f) Bucket and grid rewrites against the width parameter; dashed lines are the flat statement of the same color, crosses are timeouts. (g) Workaround code size relative to the flat statement, by tool.}}{9}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:hatches}{{4}{9}{Escape hatches. Top: \N {fig3.rows} exact workarounds across the eight classes. (a) Hot latency of the flat statement in each engine (hollow markers on the dotted line are timeouts or out-of-memory failures; an unsupported statement has no marker) and end-to-end latency of the workaround (black dot). (b) Share of the workaround's time spent on export and ingest. (c) Lines of code, flat statement $\rightarrow $ workaround. Bottom: quantified traps. (d) Recall of the true skyline by a weighted-sum top-$K$ proxy. (e) Users returned by \sql {windowFunnel} relative to the true count. (f) Bucket and grid rewrites against the width parameter; dashed lines are the flat statement of the same color, crosses are timeouts. (g) Workaround code size relative to the flat statement, by tool}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {paragraph}{Buckets and grids: the bucket-width cliff.}{9}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Strategy 2: move the data to a dedicated graph DBMS}{9}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:s2}{{5.3}{9}{Strategy 2: move the data to a dedicated graph DBMS}{subsection.5.3}{}}
+\citation{harris2020numpy}
+\citation{virtanen2020scipy}
+\citation{csardi2006igraph}
+\citation{rapidfuzz}
+\citation{kung1975maxima}
+\citation{bayardo2007allpairs}
+\citation{raasveldt2017hostage}
+\@writefile{toc}{\contentsline {paragraph}{Where it wins.}{10}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Where it ties.}{10}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Where it loses.}{10}{section*.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Strategy 3: export to Python and C++ libraries}{10}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:s3}{{5.4}{10}{Strategy 3: export to Python and C++ libraries}{subsection.5.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Graphs as matrices.}{10}{section*.35}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Funnels and skylines.}{10}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Fuzzy joins and the deduplication trap.}{10}{section*.37}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The two-world split tax.}{10}{section*.38}\protected@file@percent }
+\citation{windowfunnel}
+\citation{borzsonyi2001skyline}
+\citation{arrow,raasveldt2017hostage}
+\newlabel{lst:wf}{{3}{11}{ClickHouse \texttt {windowFunnel} for a 3-step funnel within 600\,s. With both mode flags it matches the total-span funnel exactly. Without \texttt {'strict\_once'} it returns \N {wf.ROB3.chdb_windowfunnel_strict_inc_only.absrel}\% fewer users and raises no error}{lstlisting.3}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {3}{\ignorespaces ClickHouse \texttt  {windowFunnel} for a 3-step funnel within 600\,s. With both mode flags it matches the total-span funnel exactly. Without \texttt  {'strict\_once'} it returns \N  {wf.ROB3.chdb_windowfunnel_strict_inc_only.absrel}\% fewer users and raises no error.}}{11}{lstlisting.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces ClickHouse \texttt  {windowFunnel(600)} against two funnel queries that count distinct users. No variant raises an error.}}{11}{table.caption.40}\protected@file@percent }
+\newlabel{tab:dialect}{{8}{11}{ClickHouse \sql {windowFunnel(600)} against two funnel queries that count distinct users. No variant raises an error}{table.caption.40}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Strategy 4: vendor dialects and approximate proxies}{11}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:s4}{{5.5}{11}{Strategy 4: vendor dialects and approximate proxies}{subsection.5.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{A dialect function with mode flags.}{11}{section*.41}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{A weighted sum instead of a skyline.}{11}{section*.44}\protected@file@percent }
+\newlabel{lst:skyline}{{4}{11}{(a) The 2D product skyline as flat SQL. (b) The weighted-sum top-$K$ substitute (NULL guards omitted). With $K$ set to the true skyline size, (b) runs in \N {wa.C6_01.weighted_sum_proxy.cmp}\ms and misses \N {px.C6_01.zloss}\% of the skyline}{lstlisting.4}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {4}{\ignorespaces (a) The 2D product skyline as flat SQL. (b) The weighted-sum top-$K$ substitute (NULL guards omitted). With $K$ set to the true skyline size, (b) runs in \N  {wa.C6_01.weighted_sum_proxy.cmp}\,ms\xspace  and misses \N  {px.C6_01.zloss}\% of the skyline.}}{11}{lstlisting.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Weighted-sum top-$K$ as a skyline proxy in DuckDB, with $K$ set to the true skyline size. ``Dominated rows returned'' are rows in the $z$-score top-$K$ that are not on the skyline.}}{11}{table.caption.43}\protected@file@percent }
+\newlabel{tab:proxy}{{9}{11}{Weighted-sum top-$K$ as a skyline proxy in DuckDB, with $K$ set to the true skyline size. ``Dominated rows returned'' are rows in the $z$-score top-$K$ that are not on the skyline}{table.caption.43}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Summary across strategies}{11}{subsection.5.6}\protected@file@percent }
+\newlabel{sec:s-summary}{{5.6}{11}{Summary across strategies}{subsection.5.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Lessons and Limitations}{11}{section.6}\protected@file@percent }
+\newlabel{sec:lessons}{{6}{11}{Lessons and Limitations}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Lessons}{11}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{For engine builders.}{11}{section*.45}\protected@file@percent }
+\citation{boncz2013tpch,dreseler2020chokepoints}
+\citation{leis2015job}
+\citation{vogelsgesang2018getreal,vanrenen2024redset}
+\citation{schmidt2025sqlstorm}
+\citation{clickbench}
+\citation{raasveldt2018fair}
+\citation{atserias2008agm,ngo2012wcoj,veldhuizen2014lftj}
+\citation{freitag2020wcoj,neumann2020umbra}
+\citation{feng2023kuzu,tenwolde2023duckpgq}
+\citation{gray1997datacube}
+\citation{fang1998iceberg,beyer1999buc,agarwal1996pipesort}
+\citation{borzsonyi2001skyline}
+\citation{kung1975maxima,bentley1980dc}
+\citation{dewitt1991nonequi,khayyat2015iejoin,allen1983intervals}
+\citation{li2011passjoin,xiao2008ppjoin,chaudhuri2006ssjoin,bayardo2007allpairs}
+\citation{myers1999bitvector}
+\citation{levenshtein1966codes,damerau1964spelling,wagner1974string,lowrance1975extension}
+\citation{olteanu2015factorised,schleich2016factorized,abokhamis2016faq}
+\citation{yannakakis1981acyclic}
+\citation{raasveldt2017hostage}
+\citation{arrow}
+\citation{raasveldt2019duckdb,chdb}
+\citation{slutz1998rags,mckeeman1998differential,rigger2020pqs}
+\@writefile{toc}{\contentsline {paragraph}{For benchmark designers.}{12}{section*.46}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{For practitioners.}{12}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Threats to validity and scope}{12}{subsection.6.2}\protected@file@percent }
+\newlabel{sec:threats}{{6.2}{12}{Threats to validity and scope}{subsection.6.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Query selection and realism.}{12}{section*.48}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Workaround selection and skill.}{12}{section*.49}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Measurement, scale and configuration.}{12}{section*.50}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Related Work}{12}{section.7}\protected@file@percent }
+\newlabel{sec:related}{{7}{12}{Related Work}{section.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Benchmarks and their blind spots.}{12}{section*.51}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The algorithms behind the classes.}{12}{section*.52}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Leaving the engine.}{12}{section*.53}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{12}{section.8}\protected@file@percent }
+\newlabel{sec:conclusion}{{8}{12}{Conclusion}{section.8}{}}
+\bibstyle{ACM-Reference-Format}
+\bibdata{references}
+\bibcite{agarwal1996pipesort}{{1}{1996}{{Agarwal et~al\mbox  {.}}}{{}}}
+\bibcite{agrawal1994apriori}{{2}{1994}{{Agrawal and Srikant}}{{}}}
+\bibcite{allen1983intervals}{{3}{1983}{{Allen}}{{}}}
+\bibcite{arrow}{{4}{2025}{{Apache Software Foundation}}{{}}}
+\bibcite{atserias2008agm}{{5}{2008}{{Atserias et~al\mbox  {.}}}{{}}}
+\bibcite{rapidfuzz}{{6}{2025}{{Bachmann}}{{}}}
+\bibcite{bayardo2007allpairs}{{7}{2007}{{Bayardo et~al\mbox  {.}}}{{}}}
+\bibcite{bentley1980dc}{{8}{1980}{{Bentley}}{{}}}
+\bibcite{beyer1999buc}{{9}{1999}{{Beyer and Ramakrishnan}}{{}}}
+\bibcite{boncz2013tpch}{{10}{2013}{{Boncz et~al\mbox  {.}}}{{}}}
+\bibcite{borzsonyi2001skyline}{{11}{2001}{{B{\"o}rzs{\"o}nyi et~al\mbox  {.}}}{{}}}
+\bibcite{chaudhuri2006ssjoin}{{12}{2006}{{Chaudhuri et~al\mbox  {.}}}{{}}}
+\bibcite{chdb}{{13}{2025}{{chDB Contributors}}{{}}}
+\bibcite{clickbench}{{14}{2022}{{ClickHouse, Inc.}}{{}}}
+\bibcite{windowfunnel}{{15}{2025}{{ClickHouse, Inc.}}{{}}}
+\bibcite{csardi2006igraph}{{16}{2006}{{Cs{\'a}rdi and Nepusz}}{{}}}
+\bibcite{publicbi}{{17}{2019}{{CWI Database Architectures Group}}{{}}}
+\bibcite{damerau1964spelling}{{18}{1964}{{Damerau}}{{}}}
+\bibcite{deutsch2022gql}{{19}{2022}{{Deutsch et~al\mbox  {.}}}{{}}}
+\bibcite{dewitt1991nonequi}{{20}{1991}{{DeWitt et~al\mbox  {.}}}{{}}}
+\bibcite{dreseler2020chokepoints}{{21}{2020}{{Dreseler et~al\mbox  {.}}}{{}}}
+\bibcite{fang1998iceberg}{{22}{1998}{{Fang et~al\mbox  {.}}}{{}}}
+\bibcite{feng2023kuzu}{{23}{2023}{{Feng et~al\mbox  {.}}}{{}}}
+\bibcite{fleming1986geomean}{{24}{1986}{{Fleming and Wallace}}{{}}}
+\bibcite{francis2018cypher}{{25}{2018}{{Francis et~al\mbox  {.}}}{{}}}
+\bibcite{freitag2020wcoj}{{26}{2020}{{Freitag et~al\mbox  {.}}}{{}}}
+\bibcite{gray1997datacube}{{27}{1997}{{Gray et~al\mbox  {.}}}{{}}}
+\bibcite{harris2020numpy}{{28}{2020}{{Harris et~al\mbox  {.}}}{{}}}
+\bibcite{abokhamis2016faq}{{29}{2016}{{Khamis et~al\mbox  {.}}}{{}}}
+\bibcite{khayyat2015iejoin}{{30}{2015}{{Khayyat et~al\mbox  {.}}}{{}}}
+\bibcite{kung1975maxima}{{31}{1975}{{Kung et~al\mbox  {.}}}{{}}}
+\bibcite{kuzurepo}{{32}{2025}{{K{\`u}zu Inc.}}{{}}}
+\bibcite{lamb2024datafusion}{{33}{2024}{{Lamb et~al\mbox  {.}}}{{}}}
+\bibcite{leis2015job}{{34}{2015}{{Leis et~al\mbox  {.}}}{{}}}
+\bibcite{snap}{{35}{2014}{{Leskovec and Krevl}}{{}}}
+\bibcite{levenshtein1966codes}{{36}{1966}{{Levenshtein}}{{}}}
+\bibcite{li2011passjoin}{{37}{2011}{{Li et~al\mbox  {.}}}{{}}}
+\bibcite{lowrance1975extension}{{38}{1975}{{Lowrance and Wagner}}{{}}}
+\bibcite{mckeeman1998differential}{{39}{1998}{{McKeeman}}{{}}}
+\bibcite{myers1999bitvector}{{40}{1999}{{Myers}}{{}}}
+\bibcite{mytkowicz2009wrongdata}{{41}{2009}{{Mytkowicz et~al\mbox  {.}}}{{}}}
+\bibcite{nambiar2006tpcds}{{42}{2006}{{Nambiar and Poess}}{{}}}
+\bibcite{neumann2020umbra}{{43}{2020}{{Neumann and Freitag}}{{}}}
+\bibcite{ngo2012wcoj}{{44}{2012}{{Ngo et~al\mbox  {.}}}{{}}}
+\bibcite{olteanu2015factorised}{{45}{2015}{{Olteanu and Z{\'a}vodn{\'y}}}{{}}}
+\bibcite{raasveldt2018fair}{{46}{2018}{{Raasveldt et~al\mbox  {.}}}{{}}}
+\bibcite{raasveldt2017hostage}{{47}{2017}{{Raasveldt and M{\"u}hleisen}}{{}}}
+\bibcite{raasveldt2019duckdb}{{48}{2019}{{Raasveldt and M{\"u}hleisen}}{{}}}
+\bibcite{rigger2020pqs}{{49}{2020}{{Rigger and Su}}{{}}}
+\bibcite{schleich2016factorized}{{50}{2016}{{Schleich et~al\mbox  {.}}}{{}}}
+\bibcite{schmidt2025sqlstorm}{{51}{2025}{{Schmidt et~al\mbox  {.}}}{{}}}
+\bibcite{schulze2024clickhouse}{{52}{2024}{{Schulze et~al\mbox  {.}}}{{}}}
+\@writefile{toc}{\contentsline {section}{References}{13}{section*.55}\protected@file@percent }
+\bibcite{slutz1998rags}{{53}{1998}{{Slutz}}{{}}}
+\bibcite{tenwolde2023duckpgq}{{54}{2023}{{ten Wolde et~al\mbox  {.}}}{{}}}
+\bibcite{tpch}{{55}{2022}{{Transaction Processing Performance Council}}{{}}}
+\bibcite{vanrenen2024redset}{{56}{2024}{{van Renen et~al\mbox  {.}}}{{}}}
+\bibcite{veldhuizen2014lftj}{{57}{2014}{{Veldhuizen}}{{}}}
+\bibcite{virtanen2020scipy}{{58}{2020}{{Virtanen et~al\mbox  {.}}}{{}}}
+\bibcite{vogelsgesang2018getreal}{{59}{2018}{{Vogelsgesang et~al\mbox  {.}}}{{}}}
+\bibcite{wagner1974string}{{60}{1974}{{Wagner and Fischer}}{{}}}
+\bibcite{xiao2008ppjoin}{{61}{2008}{{Xiao et~al\mbox  {.}}}{{}}}
+\bibcite{yannakakis1981acyclic}{{62}{1981}{{Yannakakis}}{{}}}
+\newlabel{tocindent-1}{0pt}
+\newlabel{tocindent0}{0pt}
+\newlabel{tocindent1}{8.37pt}
+\newlabel{tocindent2}{10.34999pt}
+\newlabel{tocindent3}{0pt}
+\newlabel{tocindent4}{0pt}
+\newlabel{tocindent5}{0pt}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Configuration and Measurement Details}{14}{appendix.A}\protected@file@percent }
+\newlabel{app:config}{{A}{14}{Configuration and Measurement Details}{appendix.A}{}}
+\@writefile{toc}{\contentsline {paragraph}{Storage layout and memory.}{14}{section*.56}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Paved-road result checks.}{14}{section*.57}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Sweep study.}{14}{section*.58}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Workload Catalog and Artifact IDs}{14}{appendix.B}\protected@file@percent }
+\newlabel{app:tasks}{{B}{14}{Workload Catalog and Artifact IDs}{appendix.B}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}All Workaround Evaluations}{14}{appendix.C}\protected@file@percent }
+\newlabel{app:wa}{{C}{14}{All Workaround Evaluations}{appendix.C}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces The off-road track by query group: status counts (completed / timeout / out of memory / unsupported), geometric mean in ms over completed queries (gm), penalized geometric mean with failures set to 30{,}000\,ms\xspace  (pen.), and the number of queries on which DuckDB, ClickHouse (CH) and DataFusion (DF) are the fastest. The last row covers the core queries that all three engines complete.}}{15}{table.caption.59}\protected@file@percent }
+\newlabel{tab:summary}{{10}{15}{The off-road track by query group: status counts (completed / timeout / out of memory / unsupported), geometric mean in ms over completed queries (gm), penalized geometric mean with failures set to 30{,}000\ms (pen.), and the number of queries on which DuckDB, ClickHouse (CH) and DataFusion (DF) are the fastest. The last row covers the core queries that all three engines complete}{table.caption.59}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces The core off-road queries per class: geometric mean of hot latency (ms) over the queries each engine completes, with status counts where an engine fails. TO = timeout at 30\,s, OOM = memory limit or abort, n/s = unsupported.}}{15}{table.caption.60}\protected@file@percent }
+\newlabel{tab:class}{{11}{15}{The core off-road queries per class: geometric mean of hot latency (ms) over the queries each engine completes, with status counts where an engine fails. TO = timeout at 30\,s, OOM = memory limit or abort, n/s = unsupported}{table.caption.60}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces The \N  {n.core} core off-road queries with their artifact IDs. Latency in ms.}}{16}{table.caption.61}\protected@file@percent }
+\newlabel{tab:appcore}{{12}{16}{The \N {n.core} core off-road queries with their artifact IDs. Latency in ms}{table.caption.61}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces The incumbent-strength queries (IDs CH01--CH04), negative controls (NC01--NC10) and SQL rephrasings (ROB1--ROB6) with their artifact IDs. Latency in ms.}}{16}{table.caption.62}\protected@file@percent }
+\newlabel{tab:appother}{{13}{16}{The incumbent-strength queries (IDs CH01--CH04), negative controls (NC01--NC10) and SQL rephrasings (ROB1--ROB6) with their artifact IDs. Latency in ms}{table.caption.62}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces All \N  {wa.n} workaround evaluations with the artifact ID of the query each one replaces. Latency in ms; LOC is flat statement $\rightarrow $ workaround.}}{17}{table.caption.63}\protected@file@percent }
+\newlabel{tab:appwa}{{14}{17}{All \N {wa.n} workaround evaluations with the artifact ID of the query each one replaces. Latency in ms; LOC is flat statement $\rightarrow $ workaround}{table.caption.63}{}}
+\newlabel{TotPages}{{17}{17}{}{page.17}{}}
+\gdef \@abspage@last{17}

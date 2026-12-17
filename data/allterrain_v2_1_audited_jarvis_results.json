@@ -1,0 +1,6263 @@
+{
+  "suite": "allterrain_olap_v2_1_audited",
+  "threads": 16,
+  "mem_limit": "48GiB",
+  "mem_limit_bytes": 51539607552,
+  "timeout_s": 30,
+  "engines": [
+    "duckdb_pypi",
+    "chdb",
+    "datafusion"
+  ],
+  "summary": {
+    "tracks": {
+      "core": {
+        "total_tasks": 32,
+        "engines": {
+          "duckdb_pypi": {
+            "completed": 24,
+            "counts": {
+              "OK": 24,
+              "TIMEOUT": 8,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 591.78,
+            "geomean_timeout_oom_penalized_ms": 1579.07,
+            "n_included_timeout_oom_penalized": 32
+          },
+          "chdb": {
+            "completed": 22,
+            "counts": {
+              "OK": 22,
+              "TIMEOUT": 7,
+              "OOM": 2,
+              "UNSUPPORTED": 1,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 1122.11,
+            "geomean_timeout_oom_penalized_ms": 2913.06,
+            "n_included_timeout_oom_penalized": 31
+          },
+          "datafusion": {
+            "completed": 23,
+            "counts": {
+              "OK": 23,
+              "TIMEOUT": 5,
+              "OOM": 2,
+              "UNSUPPORTED": 2,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 711.76,
+            "geomean_timeout_oom_penalized_ms": 1703.92,
+            "n_included_timeout_oom_penalized": 30
+          }
+        }
+      },
+      "challenge": {
+        "total_tasks": 4,
+        "engines": {
+          "duckdb_pypi": {
+            "completed": 4,
+            "counts": {
+              "OK": 4,
+              "TIMEOUT": 0,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 85.09,
+            "geomean_timeout_oom_penalized_ms": 85.09,
+            "n_included_timeout_oom_penalized": 4
+          },
+          "chdb": {
+            "completed": 4,
+            "counts": {
+              "OK": 4,
+              "TIMEOUT": 0,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 102.48,
+            "geomean_timeout_oom_penalized_ms": 102.48,
+            "n_included_timeout_oom_penalized": 4
+          },
+          "datafusion": {
+            "completed": 3,
+            "counts": {
+              "OK": 3,
+              "TIMEOUT": 0,
+              "OOM": 0,
+              "UNSUPPORTED": 1,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 152.55,
+            "geomean_timeout_oom_penalized_ms": 152.55,
+            "n_included_timeout_oom_penalized": 3
+          }
+        }
+      },
+      "control": {
+        "total_tasks": 5,
+        "engines": {
+          "duckdb_pypi": {
+            "completed": 5,
+            "counts": {
+              "OK": 5,
+              "TIMEOUT": 0,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 17.57,
+            "geomean_timeout_oom_penalized_ms": 17.57,
+            "n_included_timeout_oom_penalized": 5
+          },
+          "chdb": {
+            "completed": 5,
+            "counts": {
+              "OK": 5,
+              "TIMEOUT": 0,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 26.53,
+            "geomean_timeout_oom_penalized_ms": 26.53,
+            "n_included_timeout_oom_penalized": 5
+          },
+          "datafusion": {
+            "completed": 5,
+            "counts": {
+              "OK": 5,
+              "TIMEOUT": 0,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 29.14,
+            "geomean_timeout_oom_penalized_ms": 29.14,
+            "n_included_timeout_oom_penalized": 5
+          }
+        }
+      },
+      "control_heldout": {
+        "total_tasks": 5,
+        "engines": {
+          "duckdb_pypi": {
+            "completed": 5,
+            "counts": {
+              "OK": 5,
+              "TIMEOUT": 0,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 489.54,
+            "geomean_timeout_oom_penalized_ms": 489.54,
+            "n_included_timeout_oom_penalized": 5
+          },
+          "chdb": {
+            "completed": 5,
+            "counts": {
+              "OK": 5,
+              "TIMEOUT": 0,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 777.59,
+            "geomean_timeout_oom_penalized_ms": 777.59,
+            "n_included_timeout_oom_penalized": 5
+          },
+          "datafusion": {
+            "completed": 4,
+            "counts": {
+              "OK": 4,
+              "TIMEOUT": 1,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 442.46,
+            "geomean_timeout_oom_penalized_ms": 1028.32,
+            "n_included_timeout_oom_penalized": 5
+          }
+        }
+      },
+      "control_all": {
+        "total_tasks": 10,
+        "engines": {
+          "duckdb_pypi": {
+            "completed": 10,
+            "counts": {
+              "OK": 10,
+              "TIMEOUT": 0,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 92.74,
+            "geomean_timeout_oom_penalized_ms": 92.74,
+            "n_included_timeout_oom_penalized": 10
+          },
+          "chdb": {
+            "completed": 10,
+            "counts": {
+              "OK": 10,
+              "TIMEOUT": 0,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 143.62,
+            "geomean_timeout_oom_penalized_ms": 143.62,
+            "n_included_timeout_oom_penalized": 10
+          },
+          "datafusion": {
+            "completed": 9,
+            "counts": {
+              "OK": 9,
+              "TIMEOUT": 1,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 97.63,
+            "geomean_timeout_oom_penalized_ms": 173.12,
+            "n_included_timeout_oom_penalized": 10
+          }
+        }
+      },
+      "robustness": {
+        "total_tasks": 6,
+        "engines": {
+          "duckdb_pypi": {
+            "completed": 6,
+            "counts": {
+              "OK": 6,
+              "TIMEOUT": 0,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 794.23,
+            "geomean_timeout_oom_penalized_ms": 794.23,
+            "n_included_timeout_oom_penalized": 6
+          },
+          "chdb": {
+            "completed": 5,
+            "counts": {
+              "OK": 5,
+              "TIMEOUT": 1,
+              "OOM": 0,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 864.8,
+            "geomean_timeout_oom_penalized_ms": 1561.77,
+            "n_included_timeout_oom_penalized": 6
+          },
+          "datafusion": {
+            "completed": 5,
+            "counts": {
+              "OK": 5,
+              "TIMEOUT": 0,
+              "OOM": 1,
+              "UNSUPPORTED": 0,
+              "ERROR": 0,
+              "CRASH": 0
+            },
+            "geomean_completed_ms": 329.61,
+            "geomean_timeout_oom_penalized_ms": 699.07,
+            "n_included_timeout_oom_penalized": 6
+          }
+        }
+      }
+    },
+    "audit": {
+      "total_tasks": 52,
+      "verified_via_duckdb": 44,
+      "verified_via_independent_oracle": 8,
+      "unverified_tasks_count": 0,
+      "unverified_tasks": [],
+      "parity_mismatches_count": 0,
+      "parity_mismatches": [],
+      "active_certs_verified_distinct_plans_total": 45,
+      "certs_rejected_total": 0
+    }
+  },
+  "tasks": [
+    {
+      "id": "C1_01_Triangle_Epinions",
+      "track": "core",
+      "class": "1_Cyclic_Patterns",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C1_01_Triangle_Epinions",
+          "status": "OK",
+          "hot_ms": 271.36,
+          "cold_ms": 277.42,
+          "exact_row_hash": "70e964c243d47566109d7798c117ff59883e125cbf45ac5b0c7e04e098420497",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2220930.0,
+            "exact_row_hash": "70e964c243d47566109d7798c117ff59883e125cbf45ac5b0c7e04e098420497",
+            "sample": [
+              [
+                "2220930"
+              ]
+            ]
+          },
+          "vmhwm_mb": 290.41
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C1_01_Triangle_Epinions",
+          "status": "OK",
+          "hot_ms": 100.6,
+          "cold_ms": 109.89,
+          "exact_row_hash": "70e964c243d47566109d7798c117ff59883e125cbf45ac5b0c7e04e098420497",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2220930.0,
+            "exact_row_hash": "70e964c243d47566109d7798c117ff59883e125cbf45ac5b0c7e04e098420497",
+            "sample": [
+              [
+                "2220930"
+              ]
+            ]
+          },
+          "vmhwm_mb": 621.14
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C1_01_Triangle_Epinions",
+          "status": "OK",
+          "hot_ms": 65.3,
+          "cold_ms": 212.98,
+          "exact_row_hash": "70e964c243d47566109d7798c117ff59883e125cbf45ac5b0c7e04e098420497",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2220930.0,
+            "exact_row_hash": "70e964c243d47566109d7798c117ff59883e125cbf45ac5b0c7e04e098420497",
+            "sample": [
+              [
+                "2220930"
+              ]
+            ]
+          },
+          "vmhwm_mb": 392.79
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "70e964c243d47566109d7798c117ff59883e125cbf45ac5b0c7e04e098420497",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C1_02_C4_WikiVote",
+      "track": "core",
+      "class": "1_Cyclic_Patterns",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C1_02_C4_WikiVote",
+          "status": "OK",
+          "hot_ms": 208.6,
+          "cold_ms": 224.14,
+          "exact_row_hash": "521f134d16b33458ba0e35ffab7dd4b77187c0416298291ddbb40f91ca49839b",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 5078142.0,
+            "exact_row_hash": "521f134d16b33458ba0e35ffab7dd4b77187c0416298291ddbb40f91ca49839b",
+            "sample": [
+              [
+                "5078142"
+              ]
+            ]
+          },
+          "vmhwm_mb": 664.68
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C1_02_C4_WikiVote",
+          "status": "OK",
+          "hot_ms": 165.95,
+          "cold_ms": 162.53,
+          "exact_row_hash": "521f134d16b33458ba0e35ffab7dd4b77187c0416298291ddbb40f91ca49839b",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 5078142.0,
+            "exact_row_hash": "521f134d16b33458ba0e35ffab7dd4b77187c0416298291ddbb40f91ca49839b",
+            "sample": [
+              [
+                "5078142"
+              ]
+            ]
+          },
+          "vmhwm_mb": 834.8
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C1_02_C4_WikiVote",
+          "status": "OK",
+          "hot_ms": 335.05,
+          "cold_ms": 362.2,
+          "exact_row_hash": "521f134d16b33458ba0e35ffab7dd4b77187c0416298291ddbb40f91ca49839b",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 5078142.0,
+            "exact_row_hash": "521f134d16b33458ba0e35ffab7dd4b77187c0416298291ddbb40f91ca49839b",
+            "sample": [
+              [
+                "5078142"
+              ]
+            ]
+          },
+          "vmhwm_mb": 355.23
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "521f134d16b33458ba0e35ffab7dd4b77187c0416298291ddbb40f91ca49839b",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C1_03_C6_EuSub120",
+      "track": "core",
+      "class": "1_Cyclic_Patterns",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C1_03_C6_EuSub120",
+          "status": "OK",
+          "hot_ms": 517.42,
+          "cold_ms": 535.83,
+          "exact_row_hash": "4ae6c0fa35557717d65673e5642e9372d75140a8f08e28dbcbb904df5522ea2d",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 116082849.0,
+            "exact_row_hash": "4ae6c0fa35557717d65673e5642e9372d75140a8f08e28dbcbb904df5522ea2d",
+            "sample": [
+              [
+                "116082849"
+              ]
+            ]
+          },
+          "vmhwm_mb": 276.18
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C1_03_C6_EuSub120",
+          "status": "OK",
+          "hot_ms": 4653.81,
+          "cold_ms": 4639.01,
+          "exact_row_hash": "4ae6c0fa35557717d65673e5642e9372d75140a8f08e28dbcbb904df5522ea2d",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 116082849.0,
+            "exact_row_hash": "4ae6c0fa35557717d65673e5642e9372d75140a8f08e28dbcbb904df5522ea2d",
+            "sample": [
+              [
+                "116082849"
+              ]
+            ]
+          },
+          "vmhwm_mb": 300.48
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C1_03_C6_EuSub120",
+          "status": "OK",
+          "hot_ms": 861.26,
+          "cold_ms": 860.84,
+          "exact_row_hash": "4ae6c0fa35557717d65673e5642e9372d75140a8f08e28dbcbb904df5522ea2d",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 116082849.0,
+            "exact_row_hash": "4ae6c0fa35557717d65673e5642e9372d75140a8f08e28dbcbb904df5522ea2d",
+            "sample": [
+              [
+                "116082849"
+              ]
+            ]
+          },
+          "vmhwm_mb": 268.82
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "4ae6c0fa35557717d65673e5642e9372d75140a8f08e28dbcbb904df5522ea2d",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C1_04_C7_Distinct_EuSub45",
+      "track": "core",
+      "class": "1_Cyclic_Patterns",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C1_04_C7_Distinct_EuSub45",
+          "status": "OK",
+          "hot_ms": 1644.64,
+          "cold_ms": 1642.45,
+          "exact_row_hash": "abd5a1625e6ae37a9ea49935f1e633e3f739ea99a71822d616a63763e792310f",
+          "digest": {
+            "row_count": 1832,
+            "num_sum": 83571.0,
+            "exact_row_hash": "abd5a1625e6ae37a9ea49935f1e633e3f739ea99a71822d616a63763e792310f",
+            "sample": [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "10"
+              ],
+              [
+                "0",
+                "11"
+              ],
+              [
+                "0",
+                "12"
+              ],
+              [
+                "0",
+                "13"
+              ],
+              [
+                "0",
+                "14"
+              ],
+              [
+                "0",
+                "17"
+              ],
+              [
+                "0",
+                "18"
+              ],
+              [
+                "0",
+                "19"
+              ],
+              [
+                "0",
+                "2"
+              ]
+            ]
+          },
+          "vmhwm_mb": 205.6
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C1_04_C7_Distinct_EuSub45",
+          "status": "OK",
+          "hot_ms": 3154.8,
+          "cold_ms": 3156.01,
+          "exact_row_hash": "abd5a1625e6ae37a9ea49935f1e633e3f739ea99a71822d616a63763e792310f",
+          "digest": {
+            "row_count": 1832,
+            "num_sum": 83571.0,
+            "exact_row_hash": "abd5a1625e6ae37a9ea49935f1e633e3f739ea99a71822d616a63763e792310f",
+            "sample": [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "10"
+              ],
+              [
+                "0",
+                "11"
+              ],
+              [
+                "0",
+                "12"
+              ],
+              [
+                "0",
+                "13"
+              ],
+              [
+                "0",
+                "14"
+              ],
+              [
+                "0",
+                "17"
+              ],
+              [
+                "0",
+                "18"
+              ],
+              [
+                "0",
+                "19"
+              ],
+              [
+                "0",
+                "2"
+              ]
+            ]
+          },
+          "vmhwm_mb": 383.36
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C1_04_C7_Distinct_EuSub45",
+          "status": "OK",
+          "hot_ms": 4805.56,
+          "cold_ms": 4814.48,
+          "exact_row_hash": "abd5a1625e6ae37a9ea49935f1e633e3f739ea99a71822d616a63763e792310f",
+          "digest": {
+            "row_count": 1832,
+            "num_sum": 83571.0,
+            "exact_row_hash": "abd5a1625e6ae37a9ea49935f1e633e3f739ea99a71822d616a63763e792310f",
+            "sample": [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "10"
+              ],
+              [
+                "0",
+                "11"
+              ],
+              [
+                "0",
+                "12"
+              ],
+              [
+                "0",
+                "13"
+              ],
+              [
+                "0",
+                "14"
+              ],
+              [
+                "0",
+                "17"
+              ],
+              [
+                "0",
+                "18"
+              ],
+              [
+                "0",
+                "19"
+              ],
+              [
+                "0",
+                "2"
+              ]
+            ]
+          },
+          "vmhwm_mb": 241.07
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "abd5a1625e6ae37a9ea49935f1e633e3f739ea99a71822d616a63763e792310f",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C2_01_Reach128_Epinions",
+      "track": "core",
+      "class": "2_Recursive_ANSI",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C2_01_Reach128_Epinions",
+          "status": "OK",
+          "hot_ms": 970.7,
+          "cold_ms": 1019.32,
+          "exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 224300025596.0,
+            "exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+            "sample": [
+              [
+                "6102528",
+                "19181055996",
+                "205112867072"
+              ]
+            ]
+          },
+          "vmhwm_mb": 883.44
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C2_01_Reach128_Epinions",
+          "status": "UNSUPPORTED",
+          "error": "Code: 1. DB::Exception: Recursive CTE subquery  r with UNION_DISTINCT union mode is unsupported, only UNION ALL union mode is supported. (UNSUPPORTED_METHOD)"
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C2_01_Reach128_Epinions",
+          "status": "OK",
+          "hot_ms": 2317.06,
+          "cold_ms": 2275.4,
+          "exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 224300025596.0,
+            "exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+            "sample": [
+              [
+                "6102528",
+                "19181055996",
+                "205112867072"
+              ]
+            ]
+          },
+          "vmhwm_mb": 965.8
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "e4e1781c00331cde79bfa47cb3b2c31c99d62693bed3e3721c448f8531b79062",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "N/A_UNSUPPORTED",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C2_02_BlastRadius_H5_EuCore",
+      "track": "core",
+      "class": "2_Recursive_ANSI",
+      "engines": {
+        "duckdb_pypi": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C2_02_BlastRadius_H5_EuCore",
+          "status": "OOM",
+          "error": "Code: 241. DB::Exception: Query memory limit exceeded: would use 48.00 GiB (attempt to allocate chunk of 4.42 MiB), maximum: 48.00 GiB: While executing JoiningTransform: While executing RecursiveCTESource. (MEMORY_LIMIT_EXCEEDED)"
+        },
+        "datafusion": {
+          "status": "OOM",
+          "returncode": -6
+        }
+      },
+      "independent_oracle": {
+        "method": "pure_python_bellman_ford_5hop",
+        "exact_row_hash": "c0819e538f42cc0bbd2ceb36e981358645cf733435eaa04f6ccebb4fd0448b70",
+        "sample": [
+          [
+            "965",
+            "1660"
+          ]
+        ],
+        "elapsed_ms": 41.46
+      },
+      "reference_source": "independent_oracle",
+      "reference_exact_row_hash": "c0819e538f42cc0bbd2ceb36e981358645cf733435eaa04f6ccebb4fd0448b70",
+      "parity_by_engine": {
+        "duckdb_pypi": "N/A_TIMEOUT",
+        "chdb": "N/A_OOM",
+        "datafusion": "N/A_OOM"
+      }
+    },
+    {
+      "id": "C2_03_SignedNegW_H4_Bitcoin",
+      "track": "core",
+      "class": "2_Recursive_ANSI",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C2_03_SignedNegW_H4_Bitcoin",
+          "status": "OK",
+          "hot_ms": 157.69,
+          "cold_ms": 178.3,
+          "exact_row_hash": "01b0ade2308e87fbd008faa95a59d241572b6788b269f5dea378273707dcccfc",
+          "digest": {
+            "row_count": 1,
+            "num_sum": -63501.0,
+            "exact_row_hash": "01b0ade2308e87fbd008faa95a59d241572b6788b269f5dea378273707dcccfc",
+            "sample": [
+              [
+                "5835",
+                "-69336"
+              ]
+            ]
+          },
+          "vmhwm_mb": 721.4
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C2_03_SignedNegW_H4_Bitcoin",
+          "status": "OK",
+          "hot_ms": 229.6,
+          "cold_ms": 262.43,
+          "exact_row_hash": "01b0ade2308e87fbd008faa95a59d241572b6788b269f5dea378273707dcccfc",
+          "digest": {
+            "row_count": 1,
+            "num_sum": -63501.0,
+            "exact_row_hash": "01b0ade2308e87fbd008faa95a59d241572b6788b269f5dea378273707dcccfc",
+            "sample": [
+              [
+                "5835",
+                "-69336"
+              ]
+            ]
+          },
+          "vmhwm_mb": 1816.39
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C2_03_SignedNegW_H4_Bitcoin",
+          "status": "OK",
+          "hot_ms": 58.53,
+          "cold_ms": 70.98,
+          "exact_row_hash": "01b0ade2308e87fbd008faa95a59d241572b6788b269f5dea378273707dcccfc",
+          "digest": {
+            "row_count": 1,
+            "num_sum": -63501.0,
+            "exact_row_hash": "01b0ade2308e87fbd008faa95a59d241572b6788b269f5dea378273707dcccfc",
+            "sample": [
+              [
+                "5835",
+                "-69336"
+              ]
+            ]
+          },
+          "vmhwm_mb": 688.9
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "01b0ade2308e87fbd008faa95a59d241572b6788b269f5dea378273707dcccfc",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C3_01_Funnel3_Organic_10M",
+      "track": "core",
+      "class": "3_Behavioral_Funnels",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C3_01_Funnel3_Organic_10M",
+          "status": "OK",
+          "hot_ms": 16130.43,
+          "cold_ms": 15604.48,
+          "exact_row_hash": "0256241b6a2c2146818c4451e5df78602744d572248856afc6db1942b8fc47c1",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 723247514.0,
+            "exact_row_hash": "0256241b6a2c2146818c4451e5df78602744d572248856afc6db1942b8fc47c1",
+            "sample": [
+              [
+                "723247514"
+              ]
+            ]
+          },
+          "vmhwm_mb": 22181.15
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C3_01_Funnel3_Organic_10M",
+          "status": "OK",
+          "hot_ms": 1313.61,
+          "cold_ms": 1890.65,
+          "exact_row_hash": "0256241b6a2c2146818c4451e5df78602744d572248856afc6db1942b8fc47c1",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 723247514.0,
+            "exact_row_hash": "0256241b6a2c2146818c4451e5df78602744d572248856afc6db1942b8fc47c1",
+            "sample": [
+              [
+                "723247514"
+              ]
+            ]
+          },
+          "vmhwm_mb": 3931.99
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C3_01_Funnel3_Organic_10M",
+          "status": "OK",
+          "hot_ms": 26117.89,
+          "cold_ms": 21729.93,
+          "exact_row_hash": "0256241b6a2c2146818c4451e5df78602744d572248856afc6db1942b8fc47c1",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 723247514.0,
+            "exact_row_hash": "0256241b6a2c2146818c4451e5df78602744d572248856afc6db1942b8fc47c1",
+            "sample": [
+              [
+                "723247514"
+              ]
+            ]
+          },
+          "vmhwm_mb": 1626.48
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "0256241b6a2c2146818c4451e5df78602744d572248856afc6db1942b8fc47c1",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C3_02_Funnel4_Organic_10M",
+      "track": "core",
+      "class": "3_Behavioral_Funnels",
+      "engines": {
+        "duckdb_pypi": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "chdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "datafusion": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        }
+      },
+      "independent_oracle": {
+        "method": "standalone_cpp_two_pointer_int128_dp",
+        "exact_row_hash": "3fb97654841c81a8dab8e496f81c65f3128e2aa9810f810c5087223a2c0a9394",
+        "sample": [
+          [
+            "20738213814"
+          ]
+        ],
+        "elapsed_ms": 791.71
+      },
+      "reference_source": "independent_oracle",
+      "reference_exact_row_hash": "3fb97654841c81a8dab8e496f81c65f3128e2aa9810f810c5087223a2c0a9394",
+      "parity_by_engine": {
+        "duckdb_pypi": "N/A_TIMEOUT",
+        "chdb": "N/A_TIMEOUT",
+        "datafusion": "N/A_TIMEOUT"
+      }
+    },
+    {
+      "id": "C3_03_Funnel3_DistinctUsers_10M",
+      "track": "core",
+      "class": "3_Behavioral_Funnels",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C3_03_Funnel3_DistinctUsers_10M",
+          "status": "OK",
+          "hot_ms": 164.45,
+          "cold_ms": 197.0,
+          "exact_row_hash": "1e703c86f777ec796c6ca642ddb88b4cf36240157e14b0817d6c292366c4eb27",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 253357.0,
+            "exact_row_hash": "1e703c86f777ec796c6ca642ddb88b4cf36240157e14b0817d6c292366c4eb27",
+            "sample": [
+              [
+                "253357"
+              ]
+            ]
+          },
+          "vmhwm_mb": 1141.66
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C3_03_Funnel3_DistinctUsers_10M",
+          "status": "OK",
+          "hot_ms": 114.49,
+          "cold_ms": 384.58,
+          "exact_row_hash": "1e703c86f777ec796c6ca642ddb88b4cf36240157e14b0817d6c292366c4eb27",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 253357.0,
+            "exact_row_hash": "1e703c86f777ec796c6ca642ddb88b4cf36240157e14b0817d6c292366c4eb27",
+            "sample": [
+              [
+                "253357"
+              ]
+            ]
+          },
+          "vmhwm_mb": 3866.65
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C3_03_Funnel3_DistinctUsers_10M",
+          "status": "OK",
+          "hot_ms": 529.9,
+          "cold_ms": 627.04,
+          "exact_row_hash": "1e703c86f777ec796c6ca642ddb88b4cf36240157e14b0817d6c292366c4eb27",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 253357.0,
+            "exact_row_hash": "1e703c86f777ec796c6ca642ddb88b4cf36240157e14b0817d6c292366c4eb27",
+            "sample": [
+              [
+                "253357"
+              ]
+            ]
+          },
+          "vmhwm_mb": 2249.96
+        },
+        "chdb_native_windowfunnel": {
+          "engine": "chdb_native_windowfunnel",
+          "task_id": "C3_03_Funnel3_DistinctUsers_10M",
+          "status": "OK",
+          "semantic_note": "Incumbent fast-path: ClickHouse built-in windowFunnel(600) (non-strict total-span 600s window, greedy match; differs semantically from strict consecutive-gap ANSI self-join).",
+          "hot_ms": 90.61,
+          "cold_ms": 330.87,
+          "exact_row_hash": "ded921c623e036ec9705df3286ecbd5bf728e6e268ba5b20d3bb872b96eb77f8",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1013750.0,
+            "exact_row_hash": "ded921c623e036ec9705df3286ecbd5bf728e6e268ba5b20d3bb872b96eb77f8",
+            "sample": [
+              [
+                "1013750"
+              ]
+            ]
+          },
+          "vmhwm_mb": 3266.38
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "1e703c86f777ec796c6ca642ddb88b4cf36240157e14b0817d6c292366c4eb27",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C3_04_Funnel3_GroupedRegion_10M",
+      "track": "core",
+      "class": "3_Behavioral_Funnels",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C3_04_Funnel3_GroupedRegion_10M",
+          "status": "OK",
+          "hot_ms": 375.16,
+          "cold_ms": 410.26,
+          "exact_row_hash": "83a3b152d2943d5e59e64360d16cbd8263f2f9a323e866d41fd62b3adb5b6c41",
+          "digest": {
+            "row_count": 1688,
+            "num_sum": 73264591.0,
+            "exact_row_hash": "83a3b152d2943d5e59e64360d16cbd8263f2f9a323e866d41fd62b3adb5b6c41",
+            "sample": [
+              [
+                "1",
+                "245372",
+                "3396"
+              ],
+              [
+                "10",
+                "30618",
+                "643"
+              ],
+              [
+                "100",
+                "128",
+                "7"
+              ],
+              [
+                "1000",
+                "2861",
+                "122"
+              ],
+              [
+                "10002",
+                "354",
+                "15"
+              ],
+              [
+                "100234",
+                "1",
+                "1"
+              ],
+              [
+                "100248",
+                "28",
+                "1"
+              ],
+              [
+                "10031",
+                "4616",
+                "64"
+              ],
+              [
+                "10032",
+                "10",
+                "1"
+              ],
+              [
+                "10033",
+                "173",
+                "13"
+              ]
+            ]
+          },
+          "vmhwm_mb": 4058.98
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C3_04_Funnel3_GroupedRegion_10M",
+          "status": "OK",
+          "hot_ms": 130.6,
+          "cold_ms": 132.77,
+          "exact_row_hash": "83a3b152d2943d5e59e64360d16cbd8263f2f9a323e866d41fd62b3adb5b6c41",
+          "digest": {
+            "row_count": 1688,
+            "num_sum": 73264591.0,
+            "exact_row_hash": "83a3b152d2943d5e59e64360d16cbd8263f2f9a323e866d41fd62b3adb5b6c41",
+            "sample": [
+              [
+                "1",
+                "245372",
+                "3396"
+              ],
+              [
+                "10",
+                "30618",
+                "643"
+              ],
+              [
+                "100",
+                "128",
+                "7"
+              ],
+              [
+                "1000",
+                "2861",
+                "122"
+              ],
+              [
+                "10002",
+                "354",
+                "15"
+              ],
+              [
+                "100234",
+                "1",
+                "1"
+              ],
+              [
+                "100248",
+                "28",
+                "1"
+              ],
+              [
+                "10031",
+                "4616",
+                "64"
+              ],
+              [
+                "10032",
+                "10",
+                "1"
+              ],
+              [
+                "10033",
+                "173",
+                "13"
+              ]
+            ]
+          },
+          "vmhwm_mb": 3812.87
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C3_04_Funnel3_GroupedRegion_10M",
+          "status": "OK",
+          "hot_ms": 544.47,
+          "cold_ms": 639.53,
+          "exact_row_hash": "83a3b152d2943d5e59e64360d16cbd8263f2f9a323e866d41fd62b3adb5b6c41",
+          "digest": {
+            "row_count": 1688,
+            "num_sum": 73264591.0,
+            "exact_row_hash": "83a3b152d2943d5e59e64360d16cbd8263f2f9a323e866d41fd62b3adb5b6c41",
+            "sample": [
+              [
+                "1",
+                "245372",
+                "3396"
+              ],
+              [
+                "10",
+                "30618",
+                "643"
+              ],
+              [
+                "100",
+                "128",
+                "7"
+              ],
+              [
+                "1000",
+                "2861",
+                "122"
+              ],
+              [
+                "10002",
+                "354",
+                "15"
+              ],
+              [
+                "100234",
+                "1",
+                "1"
+              ],
+              [
+                "100248",
+                "28",
+                "1"
+              ],
+              [
+                "10031",
+                "4616",
+                "64"
+              ],
+              [
+                "10032",
+                "10",
+                "1"
+              ],
+              [
+                "10033",
+                "173",
+                "13"
+              ]
+            ]
+          },
+          "vmhwm_mb": 2182.35
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "83a3b152d2943d5e59e64360d16cbd8263f2f9a323e866d41fd62b3adb5b6c41",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C4_01_IcebergCube_6D_10M",
+      "track": "core",
+      "class": "4_ANSI_Cube",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C4_01_IcebergCube_6D_10M",
+          "status": "OK",
+          "hot_ms": 926.47,
+          "cold_ms": 1084.55,
+          "exact_row_hash": "4c71f145802357dba3c01e73571e2c3f57ffe9a241ea6f774582aaf4618b1862",
+          "digest": {
+            "row_count": 4527,
+            "num_sum": 286633316.0,
+            "exact_row_hash": "4c71f145802357dba3c01e73571e2c3f57ffe9a241ea6f774582aaf4618b1862",
+            "sample": [
+              [
+                "1060",
+                "1",
+                "<NULL>",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "13",
+                "5218"
+              ],
+              [
+                "1060",
+                "1",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "15",
+                "5257"
+              ],
+              [
+                "1060",
+                "2",
+                "2",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "5",
+                "6757"
+              ],
+              [
+                "1060",
+                "2",
+                "2",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "7",
+                "6816"
+              ],
+              [
+                "1060",
+                "2",
+                "44",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "5",
+                "8239"
+              ],
+              [
+                "1060",
+                "2",
+                "44",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "7",
+                "8310"
+              ],
+              [
+                "1060",
+                "2",
+                "<NULL>",
+                "0",
+                "0",
+                "<NULL>",
+                "9",
+                "10596"
+              ],
+              [
+                "1060",
+                "2",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "11",
+                "10616"
+              ],
+              [
+                "1060",
+                "2",
+                "<NULL>",
+                "2",
+                "0",
+                "<NULL>",
+                "9",
+                "5580"
+              ],
+              [
+                "1060",
+                "2",
+                "<NULL>",
+                "2",
+                "<NULL>",
+                "<NULL>",
+                "11",
+                "5580"
+              ]
+            ]
+          },
+          "vmhwm_mb": 4367.28
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C4_01_IcebergCube_6D_10M",
+          "status": "OK",
+          "hot_ms": 14073.03,
+          "cold_ms": 13545.81,
+          "exact_row_hash": "4c71f145802357dba3c01e73571e2c3f57ffe9a241ea6f774582aaf4618b1862",
+          "digest": {
+            "row_count": 4527,
+            "num_sum": 286633316.0,
+            "exact_row_hash": "4c71f145802357dba3c01e73571e2c3f57ffe9a241ea6f774582aaf4618b1862",
+            "sample": [
+              [
+                "1060",
+                "1",
+                "<NULL>",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "13",
+                "5218"
+              ],
+              [
+                "1060",
+                "1",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "15",
+                "5257"
+              ],
+              [
+                "1060",
+                "2",
+                "2",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "5",
+                "6757"
+              ],
+              [
+                "1060",
+                "2",
+                "2",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "7",
+                "6816"
+              ],
+              [
+                "1060",
+                "2",
+                "44",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "5",
+                "8239"
+              ],
+              [
+                "1060",
+                "2",
+                "44",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "7",
+                "8310"
+              ],
+              [
+                "1060",
+                "2",
+                "<NULL>",
+                "0",
+                "0",
+                "<NULL>",
+                "9",
+                "10596"
+              ],
+              [
+                "1060",
+                "2",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "11",
+                "10616"
+              ],
+              [
+                "1060",
+                "2",
+                "<NULL>",
+                "2",
+                "0",
+                "<NULL>",
+                "9",
+                "5580"
+              ],
+              [
+                "1060",
+                "2",
+                "<NULL>",
+                "2",
+                "<NULL>",
+                "<NULL>",
+                "11",
+                "5580"
+              ]
+            ]
+          },
+          "vmhwm_mb": 4376.36
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C4_01_IcebergCube_6D_10M",
+          "status": "OK",
+          "hot_ms": 2433.36,
+          "cold_ms": 2386.89,
+          "exact_row_hash": "4c71f145802357dba3c01e73571e2c3f57ffe9a241ea6f774582aaf4618b1862",
+          "digest": {
+            "row_count": 4527,
+            "num_sum": 286633316.0,
+            "exact_row_hash": "4c71f145802357dba3c01e73571e2c3f57ffe9a241ea6f774582aaf4618b1862",
+            "sample": [
+              [
+                "1060",
+                "1",
+                "<NULL>",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "13",
+                "5218"
+              ],
+              [
+                "1060",
+                "1",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "15",
+                "5257"
+              ],
+              [
+                "1060",
+                "2",
+                "2",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "5",
+                "6757"
+              ],
+              [
+                "1060",
+                "2",
+                "2",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "7",
+                "6816"
+              ],
+              [
+                "1060",
+                "2",
+                "44",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "5",
+                "8239"
+              ],
+              [
+                "1060",
+                "2",
+                "44",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "7",
+                "8310"
+              ],
+              [
+                "1060",
+                "2",
+                "<NULL>",
+                "0",
+                "0",
+                "<NULL>",
+                "9",
+                "10596"
+              ],
+              [
+                "1060",
+                "2",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "11",
+                "10616"
+              ],
+              [
+                "1060",
+                "2",
+                "<NULL>",
+                "2",
+                "0",
+                "<NULL>",
+                "9",
+                "5580"
+              ],
+              [
+                "1060",
+                "2",
+                "<NULL>",
+                "2",
+                "<NULL>",
+                "<NULL>",
+                "11",
+                "5580"
+              ]
+            ]
+          },
+          "vmhwm_mb": 8870.32
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "4c71f145802357dba3c01e73571e2c3f57ffe9a241ea6f774582aaf4618b1862",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C4_02_IcebergCube_8D_10M",
+      "track": "core",
+      "class": "4_ANSI_Cube",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C4_02_IcebergCube_8D_10M",
+          "status": "OK",
+          "hot_ms": 3525.15,
+          "cold_ms": 3435.8,
+          "exact_row_hash": "1b985e7f158235d1e7f137ba798b6e9e3890c0503b2a7e9c821a7912e7ebe62b",
+          "digest": {
+            "row_count": 6386,
+            "num_sum": 474494250.0,
+            "exact_row_hash": "1b985e7f158235d1e7f137ba798b6e9e3890c0503b2a7e9c821a7912e7ebe62b",
+            "sample": [
+              [
+                "0",
+                "1",
+                "0",
+                "2",
+                "1638",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "7",
+                "10029"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "2",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "15",
+                "20485"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "229",
+                "1638",
+                "3922",
+                "<NULL>",
+                "<NULL>",
+                "3",
+                "10035"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "229",
+                "1638",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "7",
+                "22336"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "229",
+                "<NULL>",
+                "3922",
+                "<NULL>",
+                "<NULL>",
+                "11",
+                "17815"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "229",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "15",
+                "40138"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "<NULL>",
+                "1368",
+                "3922",
+                "<NULL>",
+                "<NULL>",
+                "19",
+                "12805"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "<NULL>",
+                "1368",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "23",
+                "18981"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "<NULL>",
+                "1638",
+                "3922",
+                "<NULL>",
+                "<NULL>",
+                "19",
+                "53847"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "<NULL>",
+                "1638",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "23",
+                "88038"
+              ]
+            ]
+          },
+          "vmhwm_mb": 13854.34
+        },
+        "chdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "datafusion": {
+          "status": "OOM",
+          "returncode": -6
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "1b985e7f158235d1e7f137ba798b6e9e3890c0503b2a7e9c821a7912e7ebe62b",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "N/A_TIMEOUT",
+        "datafusion": "N/A_OOM"
+      }
+    },
+    {
+      "id": "C4_03_RootCause_Top20_6D_10M",
+      "track": "core",
+      "class": "4_ANSI_Cube",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C4_03_RootCause_Top20_6D_10M",
+          "status": "OK",
+          "hot_ms": 585.07,
+          "cold_ms": 713.37,
+          "exact_row_hash": "3f549b3f2f2cd2ad4e6dddcaa828e39d0810c37cf1dbe9249bf9d932665d48d8",
+          "digest": {
+            "row_count": 20,
+            "num_sum": 29758915.0,
+            "exact_row_hash": "3f549b3f2f2cd2ad4e6dddcaa828e39d0810c37cf1dbe9249bf9d932665d48d8",
+            "sample": [
+              [
+                "3922",
+                "<NULL>",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "27",
+                "4914313"
+              ],
+              [
+                "<NULL>",
+                "<NULL>",
+                "44",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "51",
+                "4596537"
+              ],
+              [
+                "3922",
+                "<NULL>",
+                "44",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "23",
+                "3098780"
+              ],
+              [
+                "3922",
+                "<NULL>",
+                "44",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "19",
+                "2800661"
+              ],
+              [
+                "<NULL>",
+                "<NULL>",
+                "2",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "51",
+                "2537463"
+              ],
+              [
+                "3922",
+                "<NULL>",
+                "2",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "23",
+                "1625490"
+              ],
+              [
+                "3922",
+                "<NULL>",
+                "2",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "19",
+                "1471779"
+              ],
+              [
+                "<NULL>",
+                "229",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "43",
+                "1439341"
+              ],
+              [
+                "<NULL>",
+                "229",
+                "44",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "39",
+                "934669"
+              ],
+              [
+                "<NULL>",
+                "229",
+                "44",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "35",
+                "795957"
+              ]
+            ]
+          },
+          "vmhwm_mb": 5875.16
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C4_03_RootCause_Top20_6D_10M",
+          "status": "OK",
+          "hot_ms": 16388.24,
+          "cold_ms": 16437.64,
+          "exact_row_hash": "3f549b3f2f2cd2ad4e6dddcaa828e39d0810c37cf1dbe9249bf9d932665d48d8",
+          "digest": {
+            "row_count": 20,
+            "num_sum": 29758915.0,
+            "exact_row_hash": "3f549b3f2f2cd2ad4e6dddcaa828e39d0810c37cf1dbe9249bf9d932665d48d8",
+            "sample": [
+              [
+                "3922",
+                "<NULL>",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "27",
+                "4914313"
+              ],
+              [
+                "<NULL>",
+                "<NULL>",
+                "44",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "51",
+                "4596537"
+              ],
+              [
+                "3922",
+                "<NULL>",
+                "44",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "23",
+                "3098780"
+              ],
+              [
+                "3922",
+                "<NULL>",
+                "44",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "19",
+                "2800661"
+              ],
+              [
+                "<NULL>",
+                "<NULL>",
+                "2",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "51",
+                "2537463"
+              ],
+              [
+                "3922",
+                "<NULL>",
+                "2",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "23",
+                "1625490"
+              ],
+              [
+                "3922",
+                "<NULL>",
+                "2",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "19",
+                "1471779"
+              ],
+              [
+                "<NULL>",
+                "229",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "43",
+                "1439341"
+              ],
+              [
+                "<NULL>",
+                "229",
+                "44",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "39",
+                "934669"
+              ],
+              [
+                "<NULL>",
+                "229",
+                "44",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "35",
+                "795957"
+              ]
+            ]
+          },
+          "vmhwm_mb": 4903.8
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C4_03_RootCause_Top20_6D_10M",
+          "status": "OK",
+          "hot_ms": 3283.89,
+          "cold_ms": 3320.45,
+          "exact_row_hash": "3f549b3f2f2cd2ad4e6dddcaa828e39d0810c37cf1dbe9249bf9d932665d48d8",
+          "digest": {
+            "row_count": 20,
+            "num_sum": 29758915.0,
+            "exact_row_hash": "3f549b3f2f2cd2ad4e6dddcaa828e39d0810c37cf1dbe9249bf9d932665d48d8",
+            "sample": [
+              [
+                "3922",
+                "<NULL>",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "27",
+                "4914313"
+              ],
+              [
+                "<NULL>",
+                "<NULL>",
+                "44",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "51",
+                "4596537"
+              ],
+              [
+                "3922",
+                "<NULL>",
+                "44",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "23",
+                "3098780"
+              ],
+              [
+                "3922",
+                "<NULL>",
+                "44",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "19",
+                "2800661"
+              ],
+              [
+                "<NULL>",
+                "<NULL>",
+                "2",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "51",
+                "2537463"
+              ],
+              [
+                "3922",
+                "<NULL>",
+                "2",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "23",
+                "1625490"
+              ],
+              [
+                "3922",
+                "<NULL>",
+                "2",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "19",
+                "1471779"
+              ],
+              [
+                "<NULL>",
+                "229",
+                "<NULL>",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "43",
+                "1439341"
+              ],
+              [
+                "<NULL>",
+                "229",
+                "44",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "39",
+                "934669"
+              ],
+              [
+                "<NULL>",
+                "229",
+                "44",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "35",
+                "795957"
+              ]
+            ]
+          },
+          "vmhwm_mb": 11617.13
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "3f549b3f2f2cd2ad4e6dddcaa828e39d0810c37cf1dbe9249bf9d932665d48d8",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C4_04_UnprunedCube_5D_10M",
+      "track": "core",
+      "class": "4_ANSI_Cube",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C4_04_UnprunedCube_5D_10M",
+          "status": "OK",
+          "hot_ms": 350.95,
+          "cold_ms": 364.02,
+          "exact_row_hash": "d77448663b373596f2d2cad42b7e25cc8a42f9209e12998b41541aa1aedc18aa",
+          "digest": {
+            "row_count": 1092242,
+            "num_sum": 15541492803.0,
+            "exact_row_hash": "d77448663b373596f2d2cad42b7e25cc8a42f9209e12998b41541aa1aedc18aa",
+            "sample": [
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "<NULL>",
+                "1",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "0",
+                "0",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "<NULL>",
+                "1",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "10202",
+                "1917",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "10202",
+                "<NULL>",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "102753",
+                "1917",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "102753",
+                "<NULL>",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "10344",
+                "176",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "10344",
+                "<NULL>",
+                "1",
+                "1"
+              ]
+            ]
+          },
+          "vmhwm_mb": 1350.8
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C4_04_UnprunedCube_5D_10M",
+          "status": "OK",
+          "hot_ms": 239.21,
+          "cold_ms": 278.85,
+          "exact_row_hash": "d77448663b373596f2d2cad42b7e25cc8a42f9209e12998b41541aa1aedc18aa",
+          "digest": {
+            "row_count": 1092242,
+            "num_sum": 15541492803.0,
+            "exact_row_hash": "d77448663b373596f2d2cad42b7e25cc8a42f9209e12998b41541aa1aedc18aa",
+            "sample": [
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "<NULL>",
+                "1",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "0",
+                "0",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "<NULL>",
+                "1",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "10202",
+                "1917",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "10202",
+                "<NULL>",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "102753",
+                "1917",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "102753",
+                "<NULL>",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "10344",
+                "176",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "10344",
+                "<NULL>",
+                "1",
+                "1"
+              ]
+            ]
+          },
+          "vmhwm_mb": 3751.8
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C4_04_UnprunedCube_5D_10M",
+          "status": "OK",
+          "hot_ms": 598.7,
+          "cold_ms": 613.59,
+          "exact_row_hash": "d77448663b373596f2d2cad42b7e25cc8a42f9209e12998b41541aa1aedc18aa",
+          "digest": {
+            "row_count": 1092242,
+            "num_sum": 15541492803.0,
+            "exact_row_hash": "d77448663b373596f2d2cad42b7e25cc8a42f9209e12998b41541aa1aedc18aa",
+            "sample": [
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "<NULL>",
+                "1",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "0",
+                "0",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "<NULL>",
+                "1",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "10202",
+                "1917",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "10202",
+                "<NULL>",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "102753",
+                "1917",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "102753",
+                "<NULL>",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "10344",
+                "176",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "10344",
+                "<NULL>",
+                "1",
+                "1"
+              ]
+            ]
+          },
+          "vmhwm_mb": 1267.34
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "d77448663b373596f2d2cad42b7e25cc8a42f9209e12998b41541aa1aedc18aa",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C5_01_RealCB_SessionOverlap_40k",
+      "track": "core",
+      "class": "5_Temporal_Overlap",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C5_01_RealCB_SessionOverlap_40k",
+          "status": "OK",
+          "hot_ms": 326.27,
+          "cold_ms": 335.05,
+          "exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 74085008.0,
+            "exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+            "sample": [
+              [
+                "74085008"
+              ]
+            ]
+          },
+          "vmhwm_mb": 234.03
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C5_01_RealCB_SessionOverlap_40k",
+          "status": "OK",
+          "hot_ms": 7128.87,
+          "cold_ms": 6870.98,
+          "exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 74085008.0,
+            "exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+            "sample": [
+              [
+                "74085008"
+              ]
+            ]
+          },
+          "vmhwm_mb": 318.21
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C5_01_RealCB_SessionOverlap_40k",
+          "status": "OK",
+          "hot_ms": 841.07,
+          "cold_ms": 850.57,
+          "exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 74085008.0,
+            "exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+            "sample": [
+              [
+                "74085008"
+              ]
+            ]
+          },
+          "vmhwm_mb": 251.69
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "cbc62c3c1db43b7d6bcd509c59d04eddd2233de31985544aafd8304622bc6662",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C5_02_RealCB_SessionOverlap_Grp",
+      "track": "core",
+      "class": "5_Temporal_Overlap",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C5_02_RealCB_SessionOverlap_Grp",
+          "status": "OK",
+          "hot_ms": 335.72,
+          "cold_ms": 343.62,
+          "exact_row_hash": "2de91e6d5f2c89b0cb8aa576d061d955e8b85eb10a1b1d49ee35b0b5994c6396",
+          "digest": {
+            "row_count": 345,
+            "num_sum": 6563551.0,
+            "exact_row_hash": "2de91e6d5f2c89b0cb8aa576d061d955e8b85eb10a1b1d49ee35b0b5994c6396",
+            "sample": [
+              [
+                "1",
+                "8337"
+              ],
+              [
+                "10",
+                "628"
+              ],
+              [
+                "1000",
+                "18"
+              ],
+              [
+                "10031",
+                "3"
+              ],
+              [
+                "101",
+                "1"
+              ],
+              [
+                "10114",
+                "1"
+              ],
+              [
+                "10117",
+                "5"
+              ],
+              [
+                "10137",
+                "1"
+              ],
+              [
+                "10227",
+                "1"
+              ],
+              [
+                "10278",
+                "2"
+              ]
+            ]
+          },
+          "vmhwm_mb": 182.94
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C5_02_RealCB_SessionOverlap_Grp",
+          "status": "OK",
+          "hot_ms": 374.34,
+          "cold_ms": 372.75,
+          "exact_row_hash": "2de91e6d5f2c89b0cb8aa576d061d955e8b85eb10a1b1d49ee35b0b5994c6396",
+          "digest": {
+            "row_count": 345,
+            "num_sum": 6563551.0,
+            "exact_row_hash": "2de91e6d5f2c89b0cb8aa576d061d955e8b85eb10a1b1d49ee35b0b5994c6396",
+            "sample": [
+              [
+                "1",
+                "8337"
+              ],
+              [
+                "10",
+                "628"
+              ],
+              [
+                "1000",
+                "18"
+              ],
+              [
+                "10031",
+                "3"
+              ],
+              [
+                "101",
+                "1"
+              ],
+              [
+                "10114",
+                "1"
+              ],
+              [
+                "10117",
+                "5"
+              ],
+              [
+                "10137",
+                "1"
+              ],
+              [
+                "10227",
+                "1"
+              ],
+              [
+                "10278",
+                "2"
+              ]
+            ]
+          },
+          "vmhwm_mb": 369.2
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C5_02_RealCB_SessionOverlap_Grp",
+          "status": "OK",
+          "hot_ms": 99.93,
+          "cold_ms": 105.24,
+          "exact_row_hash": "2de91e6d5f2c89b0cb8aa576d061d955e8b85eb10a1b1d49ee35b0b5994c6396",
+          "digest": {
+            "row_count": 345,
+            "num_sum": 6563551.0,
+            "exact_row_hash": "2de91e6d5f2c89b0cb8aa576d061d955e8b85eb10a1b1d49ee35b0b5994c6396",
+            "sample": [
+              [
+                "1",
+                "8337"
+              ],
+              [
+                "10",
+                "628"
+              ],
+              [
+                "1000",
+                "18"
+              ],
+              [
+                "10031",
+                "3"
+              ],
+              [
+                "101",
+                "1"
+              ],
+              [
+                "10114",
+                "1"
+              ],
+              [
+                "10117",
+                "5"
+              ],
+              [
+                "10137",
+                "1"
+              ],
+              [
+                "10227",
+                "1"
+              ],
+              [
+                "10278",
+                "2"
+              ]
+            ]
+          },
+          "vmhwm_mb": 283.3
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "2de91e6d5f2c89b0cb8aa576d061d955e8b85eb10a1b1d49ee35b0b5994c6396",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C5_03_DenseIntervalOverlap_50k",
+      "track": "core",
+      "class": "5_Temporal_Overlap",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C5_03_DenseIntervalOverlap_50k",
+          "status": "OK",
+          "hot_ms": 93.09,
+          "cold_ms": 102.85,
+          "exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 39840000.0,
+            "exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+            "sample": [
+              [
+                "39840000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 206.03
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C5_03_DenseIntervalOverlap_50k",
+          "status": "OK",
+          "hot_ms": 8677.42,
+          "cold_ms": 8835.24,
+          "exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 39840000.0,
+            "exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+            "sample": [
+              [
+                "39840000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 306.68
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C5_03_DenseIntervalOverlap_50k",
+          "status": "OK",
+          "hot_ms": 802.71,
+          "cold_ms": 802.81,
+          "exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 39840000.0,
+            "exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+            "sample": [
+              [
+                "39840000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 188.64
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "2205cd35867409d136ade2ce7e2e2d424914abcd82b18d6fb2fbdff2c5d8148f",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C6_01_Pareto2D_Skyline_Count_30k",
+      "track": "core",
+      "class": "6_Pareto_Spatial",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C6_01_Pareto2D_Skyline_Count_30k",
+          "status": "OK",
+          "hot_ms": 2454.64,
+          "cold_ms": 2479.77,
+          "exact_row_hash": "a39b63a670fe4e1dd967a6d4848c8c687aad0b13cb81aef303d839287b03e56f",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 549.0,
+            "exact_row_hash": "a39b63a670fe4e1dd967a6d4848c8c687aad0b13cb81aef303d839287b03e56f",
+            "sample": [
+              [
+                "549"
+              ]
+            ]
+          },
+          "vmhwm_mb": 3501.92
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C6_01_Pareto2D_Skyline_Count_30k",
+          "status": "OK",
+          "hot_ms": 4945.92,
+          "cold_ms": 5476.98,
+          "exact_row_hash": "a39b63a670fe4e1dd967a6d4848c8c687aad0b13cb81aef303d839287b03e56f",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 549.0,
+            "exact_row_hash": "a39b63a670fe4e1dd967a6d4848c8c687aad0b13cb81aef303d839287b03e56f",
+            "sample": [
+              [
+                "549"
+              ]
+            ]
+          },
+          "vmhwm_mb": 422.8
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C6_01_Pareto2D_Skyline_Count_30k",
+          "status": "OK",
+          "hot_ms": 734.07,
+          "cold_ms": 911.06,
+          "exact_row_hash": "a39b63a670fe4e1dd967a6d4848c8c687aad0b13cb81aef303d839287b03e56f",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 549.0,
+            "exact_row_hash": "a39b63a670fe4e1dd967a6d4848c8c687aad0b13cb81aef303d839287b03e56f",
+            "sample": [
+              [
+                "549"
+              ]
+            ]
+          },
+          "vmhwm_mb": 202.29
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "a39b63a670fe4e1dd967a6d4848c8c687aad0b13cb81aef303d839287b03e56f",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C6_02_RealCB_Pareto2D_Skyline_Count",
+      "track": "core",
+      "class": "6_Pareto_Spatial",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C6_02_RealCB_Pareto2D_Skyline_Count",
+          "status": "OK",
+          "hot_ms": 31.85,
+          "cold_ms": 43.91,
+          "exact_row_hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 3.0,
+            "exact_row_hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+            "sample": [
+              [
+                "3"
+              ]
+            ]
+          },
+          "vmhwm_mb": 229.1
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C6_02_RealCB_Pareto2D_Skyline_Count",
+          "status": "OK",
+          "hot_ms": 92.72,
+          "cold_ms": 147.15,
+          "exact_row_hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 3.0,
+            "exact_row_hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+            "sample": [
+              [
+                "3"
+              ]
+            ]
+          },
+          "vmhwm_mb": 437.5
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C6_02_RealCB_Pareto2D_Skyline_Count",
+          "status": "OK",
+          "hot_ms": 1063.77,
+          "cold_ms": 1058.61,
+          "exact_row_hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 3.0,
+            "exact_row_hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+            "sample": [
+              [
+                "3"
+              ]
+            ]
+          },
+          "vmhwm_mb": 205.91
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C6_03_RealCB_Pareto2D_Skyline_Rows",
+      "track": "core",
+      "class": "6_Pareto_Spatial",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C6_03_RealCB_Pareto2D_Skyline_Rows",
+          "status": "OK",
+          "hot_ms": 34.29,
+          "cold_ms": 41.7,
+          "exact_row_hash": "9716e5657ee1e4eb4e939b0404dda82e63bd6e4ce07a64f117b7aa20bd1befba",
+          "digest": {
+            "row_count": 3,
+            "num_sum": -1.988329128282199e+19,
+            "exact_row_hash": "9716e5657ee1e4eb4e939b0404dda82e63bd6e4ce07a64f117b7aa20bd1befba",
+            "sample": [
+              [
+                "-9124554963213450857",
+                "578",
+                "152"
+              ],
+              [
+                "-5492308954195652922",
+                "622",
+                "129"
+              ],
+              [
+                "-5266427365412883097",
+                "405",
+                "197"
+              ]
+            ]
+          },
+          "vmhwm_mb": 349.55
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C6_03_RealCB_Pareto2D_Skyline_Rows",
+          "status": "OK",
+          "hot_ms": 92.11,
+          "cold_ms": 199.17,
+          "exact_row_hash": "9716e5657ee1e4eb4e939b0404dda82e63bd6e4ce07a64f117b7aa20bd1befba",
+          "digest": {
+            "row_count": 3,
+            "num_sum": -1.988329128282199e+19,
+            "exact_row_hash": "9716e5657ee1e4eb4e939b0404dda82e63bd6e4ce07a64f117b7aa20bd1befba",
+            "sample": [
+              [
+                "-9124554963213450857",
+                "578",
+                "152"
+              ],
+              [
+                "-5492308954195652922",
+                "622",
+                "129"
+              ],
+              [
+                "-5266427365412883097",
+                "405",
+                "197"
+              ]
+            ]
+          },
+          "vmhwm_mb": 449.55
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C6_03_RealCB_Pareto2D_Skyline_Rows",
+          "status": "OK",
+          "hot_ms": 998.97,
+          "cold_ms": 998.57,
+          "exact_row_hash": "9716e5657ee1e4eb4e939b0404dda82e63bd6e4ce07a64f117b7aa20bd1befba",
+          "digest": {
+            "row_count": 3,
+            "num_sum": -1.988329128282199e+19,
+            "exact_row_hash": "9716e5657ee1e4eb4e939b0404dda82e63bd6e4ce07a64f117b7aa20bd1befba",
+            "sample": [
+              [
+                "-9124554963213450857",
+                "578",
+                "152"
+              ],
+              [
+                "-5492308954195652922",
+                "622",
+                "129"
+              ],
+              [
+                "-5266427365412883097",
+                "405",
+                "197"
+              ]
+            ]
+          },
+          "vmhwm_mb": 204.62
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "9716e5657ee1e4eb4e939b0404dda82e63bd6e4ce07a64f117b7aa20bd1befba",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C6_04_Pareto3D_Skyline_Count_25k",
+      "track": "core",
+      "class": "6_Pareto_Spatial",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C6_04_Pareto3D_Skyline_Count_25k",
+          "status": "OK",
+          "hot_ms": 3315.35,
+          "cold_ms": 3291.76,
+          "exact_row_hash": "89e56b272669de11431602f3c77e560ecf6c61512fa8db5ac0006606e88d5282",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 68.0,
+            "exact_row_hash": "89e56b272669de11431602f3c77e560ecf6c61512fa8db5ac0006606e88d5282",
+            "sample": [
+              [
+                "68"
+              ]
+            ]
+          },
+          "vmhwm_mb": 4732.25
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C6_04_Pareto3D_Skyline_Count_25k",
+          "status": "OK",
+          "hot_ms": 6731.72,
+          "cold_ms": 6930.7,
+          "exact_row_hash": "89e56b272669de11431602f3c77e560ecf6c61512fa8db5ac0006606e88d5282",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 68.0,
+            "exact_row_hash": "89e56b272669de11431602f3c77e560ecf6c61512fa8db5ac0006606e88d5282",
+            "sample": [
+              [
+                "68"
+              ]
+            ]
+          },
+          "vmhwm_mb": 385.61
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C6_04_Pareto3D_Skyline_Count_25k",
+          "status": "OK",
+          "hot_ms": 1337.2,
+          "cold_ms": 1350.44,
+          "exact_row_hash": "89e56b272669de11431602f3c77e560ecf6c61512fa8db5ac0006606e88d5282",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 68.0,
+            "exact_row_hash": "89e56b272669de11431602f3c77e560ecf6c61512fa8db5ac0006606e88d5282",
+            "sample": [
+              [
+                "68"
+              ]
+            ]
+          },
+          "vmhwm_mb": 214.48
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "89e56b272669de11431602f3c77e560ecf6c61512fa8db5ac0006606e88d5282",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C6_05_SpatialBand2D_Count_50k",
+      "track": "core",
+      "class": "6_Pareto_Spatial",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C6_05_SpatialBand2D_Count_50k",
+          "status": "OK",
+          "hot_ms": 2922.51,
+          "cold_ms": 2946.66,
+          "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2610.0,
+            "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+            "sample": [
+              [
+                "2610"
+              ]
+            ]
+          },
+          "vmhwm_mb": 139.9
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C6_05_SpatialBand2D_Count_50k",
+          "status": "OK",
+          "hot_ms": 8700.64,
+          "cold_ms": 9376.51,
+          "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2610.0,
+            "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+            "sample": [
+              [
+                "2610"
+              ]
+            ]
+          },
+          "vmhwm_mb": 330.37
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C6_05_SpatialBand2D_Count_50k",
+          "status": "OK",
+          "hot_ms": 1025.91,
+          "cold_ms": 1177.23,
+          "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2610.0,
+            "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+            "sample": [
+              [
+                "2610"
+              ]
+            ]
+          },
+          "vmhwm_mb": 185.48
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C6_06_Dominance3D_Count_25k",
+      "track": "core",
+      "class": "6_Pareto_Spatial",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C6_06_Dominance3D_Count_25k",
+          "status": "OK",
+          "hot_ms": 483.19,
+          "cold_ms": 484.11,
+          "exact_row_hash": "b28106e039e40a1dae7b960910f409eaa8c204e433a025ae54c7fab6fb5654c9",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 78430475.0,
+            "exact_row_hash": "b28106e039e40a1dae7b960910f409eaa8c204e433a025ae54c7fab6fb5654c9",
+            "sample": [
+              [
+                "78430475"
+              ]
+            ]
+          },
+          "vmhwm_mb": 211.28
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C6_06_Dominance3D_Count_25k",
+          "status": "OK",
+          "hot_ms": 3870.61,
+          "cold_ms": 4355.05,
+          "exact_row_hash": "b28106e039e40a1dae7b960910f409eaa8c204e433a025ae54c7fab6fb5654c9",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 78430475.0,
+            "exact_row_hash": "b28106e039e40a1dae7b960910f409eaa8c204e433a025ae54c7fab6fb5654c9",
+            "sample": [
+              [
+                "78430475"
+              ]
+            ]
+          },
+          "vmhwm_mb": 320.12
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C6_06_Dominance3D_Count_25k",
+          "status": "OK",
+          "hot_ms": 689.25,
+          "cold_ms": 683.99,
+          "exact_row_hash": "b28106e039e40a1dae7b960910f409eaa8c204e433a025ae54c7fab6fb5654c9",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 78430475.0,
+            "exact_row_hash": "b28106e039e40a1dae7b960910f409eaa8c204e433a025ae54c7fab6fb5654c9",
+            "sample": [
+              [
+                "78430475"
+              ]
+            ]
+          },
+          "vmhwm_mb": 235.09
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "b28106e039e40a1dae7b960910f409eaa8c204e433a025ae54c7fab6fb5654c9",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C7_01_BI_Fanout_GroupedDistinct_3Way",
+      "track": "core",
+      "class": "7_Factorized_BI",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C7_01_BI_Fanout_GroupedDistinct_3Way",
+          "status": "OK",
+          "hot_ms": 483.42,
+          "cold_ms": 539.24,
+          "exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+          "digest": {
+            "row_count": 50,
+            "num_sum": 1725.0,
+            "exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+            "sample": [
+              [
+                "0",
+                "10"
+              ],
+              [
+                "1",
+                "10"
+              ],
+              [
+                "10",
+                "10"
+              ],
+              [
+                "11",
+                "10"
+              ],
+              [
+                "12",
+                "10"
+              ],
+              [
+                "13",
+                "10"
+              ],
+              [
+                "14",
+                "10"
+              ],
+              [
+                "15",
+                "10"
+              ],
+              [
+                "16",
+                "10"
+              ],
+              [
+                "17",
+                "10"
+              ]
+            ]
+          },
+          "vmhwm_mb": 207.28
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C7_01_BI_Fanout_GroupedDistinct_3Way",
+          "status": "OK",
+          "hot_ms": 95.38,
+          "cold_ms": 158.82,
+          "exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+          "digest": {
+            "row_count": 50,
+            "num_sum": 1725.0,
+            "exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+            "sample": [
+              [
+                "0",
+                "10"
+              ],
+              [
+                "1",
+                "10"
+              ],
+              [
+                "10",
+                "10"
+              ],
+              [
+                "11",
+                "10"
+              ],
+              [
+                "12",
+                "10"
+              ],
+              [
+                "13",
+                "10"
+              ],
+              [
+                "14",
+                "10"
+              ],
+              [
+                "15",
+                "10"
+              ],
+              [
+                "16",
+                "10"
+              ],
+              [
+                "17",
+                "10"
+              ]
+            ]
+          },
+          "vmhwm_mb": 483.66
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C7_01_BI_Fanout_GroupedDistinct_3Way",
+          "status": "OK",
+          "hot_ms": 22.36,
+          "cold_ms": 80.23,
+          "exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+          "digest": {
+            "row_count": 50,
+            "num_sum": 1725.0,
+            "exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+            "sample": [
+              [
+                "0",
+                "10"
+              ],
+              [
+                "1",
+                "10"
+              ],
+              [
+                "10",
+                "10"
+              ],
+              [
+                "11",
+                "10"
+              ],
+              [
+                "12",
+                "10"
+              ],
+              [
+                "13",
+                "10"
+              ],
+              [
+                "14",
+                "10"
+              ],
+              [
+                "15",
+                "10"
+              ],
+              [
+                "16",
+                "10"
+              ],
+              [
+                "17",
+                "10"
+              ]
+            ]
+          },
+          "vmhwm_mb": 246.27
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "795b14bc43bf26b16d89823c0c2a0bc7015743ddb00345452f0f46beea5c0ee3",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C7_02_BI_Fanout_DistinctTree_4Way",
+      "track": "core",
+      "class": "7_Factorized_BI",
+      "engines": {
+        "duckdb_pypi": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C7_02_BI_Fanout_DistinctTree_4Way",
+          "status": "OOM",
+          "error": "Code: 241. DB::Exception: Query memory limit exceeded: would use 48.05 GiB (attempt to allocate chunk of 131.30 MiB), maximum: 48.00 GiB: While executing FillingRightJoinSide. (MEMORY_LIMIT_EXCEEDED)"
+        },
+        "datafusion": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        }
+      },
+      "independent_oracle": {
+        "method": "pure_python_hashset_semijoin",
+        "exact_row_hash": "8e5bd89ee3a51259844cc42b59976132de775fd2beb8a906262af9076edbf3db",
+        "sample": [
+          [
+            "100000",
+            "6249937500.000000"
+          ]
+        ],
+        "elapsed_ms": 93.6
+      },
+      "reference_source": "independent_oracle",
+      "reference_exact_row_hash": "8e5bd89ee3a51259844cc42b59976132de775fd2beb8a906262af9076edbf3db",
+      "parity_by_engine": {
+        "duckdb_pypi": "N/A_TIMEOUT",
+        "chdb": "N/A_OOM",
+        "datafusion": "N/A_TIMEOUT"
+      }
+    },
+    {
+      "id": "C7_03_FactorizedCovar_3Table",
+      "track": "core",
+      "class": "7_Factorized_BI",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "C7_03_FactorizedCovar_3Table",
+          "status": "OK",
+          "hot_ms": 11178.15,
+          "cold_ms": 11225.72,
+          "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 39957526053.375,
+            "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+            "sample": [
+              [
+                "1920000000",
+                "5759827200.000000",
+                "2399880000.000000",
+                "4319820000.000000",
+                "7199425080.000000",
+                "5399502600.000000",
+                "12959071173.375000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 157.83
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "C7_03_FactorizedCovar_3Table",
+          "status": "OK",
+          "hot_ms": 9777.77,
+          "cold_ms": 11237.48,
+          "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 39957526053.375,
+            "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+            "sample": [
+              [
+                "1920000000",
+                "5759827200.000000",
+                "2399880000.000000",
+                "4319820000.000000",
+                "7199425080.000000",
+                "5399502600.000000",
+                "12959071173.375000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 1053.38
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C7_03_FactorizedCovar_3Table",
+          "status": "OK",
+          "hot_ms": 814.95,
+          "cold_ms": 967.01,
+          "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 39957526053.375,
+            "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+            "sample": [
+              [
+                "1920000000",
+                "5759827200.000000",
+                "2399880000.000000",
+                "4319820000.000000",
+                "7199425080.000000",
+                "5399502600.000000",
+                "12959071173.375000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 269.99
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "C8_01_FuzzyURL_Lev2_10k",
+      "track": "core",
+      "class": "8_Fuzzy_Text",
+      "engines": {
+        "duckdb_pypi": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "chdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "datafusion": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        }
+      },
+      "independent_oracle": {
+        "method": "standalone_cpp_openmp_bruteforce_lev",
+        "exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+        "sample": [
+          [
+            "18"
+          ]
+        ],
+        "elapsed_ms": 1807.06
+      },
+      "reference_source": "independent_oracle",
+      "reference_exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+      "parity_by_engine": {
+        "duckdb_pypi": "N/A_TIMEOUT",
+        "chdb": "N/A_TIMEOUT",
+        "datafusion": "N/A_TIMEOUT"
+      }
+    },
+    {
+      "id": "C8_02_FuzzyPhrase_UTF8_Lev2_15k",
+      "track": "core",
+      "class": "8_Fuzzy_Text",
+      "engines": {
+        "duckdb_pypi": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "chdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "datafusion": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        }
+      },
+      "independent_oracle": {
+        "method": "standalone_cpp_openmp_bruteforce_lev",
+        "exact_row_hash": "1430000d87b180fcdb97c0acac41e8994725f8bb93005ec6e673e47525c1270c",
+        "sample": [
+          [
+            "253"
+          ]
+        ],
+        "elapsed_ms": 685.12
+      },
+      "reference_source": "independent_oracle",
+      "reference_exact_row_hash": "1430000d87b180fcdb97c0acac41e8994725f8bb93005ec6e673e47525c1270c",
+      "parity_by_engine": {
+        "duckdb_pypi": "N/A_TIMEOUT",
+        "chdb": "N/A_TIMEOUT",
+        "datafusion": "N/A_TIMEOUT"
+      }
+    },
+    {
+      "id": "C8_03_FuzzyURL_Damerau2_10k",
+      "track": "core",
+      "class": "8_Fuzzy_Text",
+      "engines": {
+        "duckdb_pypi": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "chdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C8_03_FuzzyURL_Damerau2_10k",
+          "status": "UNSUPPORTED",
+          "error": "DataFusion lacks damerau_levenshtein"
+        }
+      },
+      "independent_oracle": {
+        "method": "standalone_cpp_openmp_bruteforce_damerau",
+        "exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+        "sample": [
+          [
+            "18"
+          ]
+        ],
+        "elapsed_ms": 4009.06
+      },
+      "reference_source": "independent_oracle",
+      "reference_exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+      "parity_by_engine": {
+        "duckdb_pypi": "N/A_TIMEOUT",
+        "chdb": "N/A_TIMEOUT",
+        "datafusion": "N/A_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "C8_04_FuzzyPhrase_Jaccard085_15k",
+      "track": "core",
+      "class": "8_Fuzzy_Text",
+      "engines": {
+        "duckdb_pypi": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "chdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "C8_04_FuzzyPhrase_Jaccard085_15k",
+          "status": "UNSUPPORTED",
+          "error": "DataFusion lacks string jaccard"
+        }
+      },
+      "independent_oracle": {
+        "method": "standalone_cpp_openmp_bruteforce_jaccard",
+        "exact_row_hash": "5f658f57a221256a1a2113ca074b765b9dc9431cab5046afba8b8efc3b11c9fc",
+        "sample": [
+          [
+            "36567"
+          ]
+        ],
+        "elapsed_ms": 396.78
+      },
+      "reference_source": "independent_oracle",
+      "reference_exact_row_hash": "5f658f57a221256a1a2113ca074b765b9dc9431cab5046afba8b8efc3b11c9fc",
+      "parity_by_engine": {
+        "duckdb_pypi": "N/A_TIMEOUT",
+        "chdb": "N/A_TIMEOUT",
+        "datafusion": "N/A_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "C8_05_FuzzySkew_Cross_Lev1_50k",
+      "track": "core",
+      "class": "8_Fuzzy_Text",
+      "engines": {
+        "duckdb_pypi": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "chdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "datafusion": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        }
+      },
+      "independent_oracle": {
+        "method": "standalone_cpp_openmp_bruteforce_lev",
+        "exact_row_hash": "2b85c567a4264abeedb241b6ac3ba177364e97dfe72fe39aa17802f1fbd8e4a7",
+        "sample": [
+          [
+            "163454"
+          ]
+        ],
+        "elapsed_ms": 2353.54
+      },
+      "reference_source": "independent_oracle",
+      "reference_exact_row_hash": "2b85c567a4264abeedb241b6ac3ba177364e97dfe72fe39aa17802f1fbd8e4a7",
+      "parity_by_engine": {
+        "duckdb_pypi": "N/A_TIMEOUT",
+        "chdb": "N/A_TIMEOUT",
+        "datafusion": "N/A_TIMEOUT"
+      }
+    },
+    {
+      "id": "CH01_ExactSlidingMedian_1M",
+      "track": "challenge",
+      "class": "CH_Open_Frontier",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "CH01_ExactSlidingMedian_1M",
+          "status": "OK",
+          "hot_ms": 41.97,
+          "cold_ms": 129.73,
+          "exact_row_hash": "e09a50ba0bb9f316a171a866ca2552bf94f155ef6d4b039b381a4c553c82b43a",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1573925961.5,
+            "exact_row_hash": "e09a50ba0bb9f316a171a866ca2552bf94f155ef6d4b039b381a4c553c82b43a",
+            "sample": [
+              [
+                "1000000",
+                "1572925961.500000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 355.21
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "CH01_ExactSlidingMedian_1M",
+          "status": "OK",
+          "hot_ms": 307.6,
+          "cold_ms": 623.14,
+          "exact_row_hash": "e09a50ba0bb9f316a171a866ca2552bf94f155ef6d4b039b381a4c553c82b43a",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1573925961.5,
+            "exact_row_hash": "e09a50ba0bb9f316a171a866ca2552bf94f155ef6d4b039b381a4c553c82b43a",
+            "sample": [
+              [
+                "1000000",
+                "1572925961.500000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 543.71
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "CH01_ExactSlidingMedian_1M",
+          "status": "OK",
+          "hot_ms": 155.57,
+          "cold_ms": 221.78,
+          "exact_row_hash": "e09a50ba0bb9f316a171a866ca2552bf94f155ef6d4b039b381a4c553c82b43a",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1573925961.5,
+            "exact_row_hash": "e09a50ba0bb9f316a171a866ca2552bf94f155ef6d4b039b381a4c553c82b43a",
+            "sample": [
+              [
+                "1000000",
+                "1572925961.500000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 463.71
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "e09a50ba0bb9f316a171a866ca2552bf94f155ef6d4b039b381a4c553c82b43a",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "CH02_SingleKey_ASOF_1Mx1M",
+      "track": "challenge",
+      "class": "CH_Open_Frontier",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "CH02_SingleKey_ASOF_1Mx1M",
+          "status": "OK",
+          "hot_ms": 28.77,
+          "cold_ms": 52.54,
+          "exact_row_hash": "4633722ad54e24ee95bc7222d7b23e3e8ede18d5b1ddea81b1fdd42b082ffb88",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1145553991.0,
+            "exact_row_hash": "4633722ad54e24ee95bc7222d7b23e3e8ede18d5b1ddea81b1fdd42b082ffb88",
+            "sample": [
+              [
+                "750595",
+                "1144803396"
+              ]
+            ]
+          },
+          "vmhwm_mb": 426.14
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "CH02_SingleKey_ASOF_1Mx1M",
+          "status": "OK",
+          "hot_ms": 73.53,
+          "cold_ms": 146.37,
+          "exact_row_hash": "4633722ad54e24ee95bc7222d7b23e3e8ede18d5b1ddea81b1fdd42b082ffb88",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1145553991.0,
+            "exact_row_hash": "4633722ad54e24ee95bc7222d7b23e3e8ede18d5b1ddea81b1fdd42b082ffb88",
+            "sample": [
+              [
+                "750595",
+                "1144803396"
+              ]
+            ]
+          },
+          "vmhwm_mb": 740.05
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "CH02_SingleKey_ASOF_1Mx1M",
+          "status": "UNSUPPORTED",
+          "error": "This feature is not implemented: Unsupported JOIN operator AsOf { match_condition: BinaryOp { left: CompoundIdentifier([Ident { value: \"c\", quote_style: None, span: Span(Location(5,35)..Location(5,36)) }, Ident { value: \"eventtime\", quote_style: None, span: Span(Location(5,37)..Location(5,46)) }]), "
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "4633722ad54e24ee95bc7222d7b23e3e8ede18d5b1ddea81b1fdd42b082ffb88",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "N/A_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "CH03_JSON_NestedUnnestJoin",
+      "track": "challenge",
+      "class": "CH_Open_Frontier",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "CH03_JSON_NestedUnnestJoin",
+          "status": "OK",
+          "hot_ms": 59.87,
+          "cold_ms": 66.24,
+          "exact_row_hash": "154fbb1e8e398eeee8488da35adec547e01b1c8492efabfb996d97b2f7165424",
+          "digest": {
+            "row_count": 25,
+            "num_sum": 8766400.0,
+            "exact_row_hash": "154fbb1e8e398eeee8488da35adec547e01b1c8492efabfb996d97b2f7165424",
+            "sample": [
+              [
+                "cat_0",
+                "32000",
+                "310400"
+              ],
+              [
+                "cat_1",
+                "32000",
+                "312000"
+              ],
+              [
+                "cat_10",
+                "32000",
+                "326400"
+              ],
+              [
+                "cat_11",
+                "32000",
+                "328000"
+              ],
+              [
+                "cat_12",
+                "32000",
+                "329600"
+              ],
+              [
+                "cat_13",
+                "32000",
+                "316000"
+              ],
+              [
+                "cat_14",
+                "32000",
+                "317600"
+              ],
+              [
+                "cat_15",
+                "32000",
+                "319200"
+              ],
+              [
+                "cat_16",
+                "32000",
+                "320800"
+              ],
+              [
+                "cat_17",
+                "32000",
+                "322400"
+              ]
+            ]
+          },
+          "vmhwm_mb": 176.34
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "CH03_JSON_NestedUnnestJoin",
+          "status": "OK",
+          "hot_ms": 16.3,
+          "cold_ms": 170.24,
+          "exact_row_hash": "154fbb1e8e398eeee8488da35adec547e01b1c8492efabfb996d97b2f7165424",
+          "digest": {
+            "row_count": 25,
+            "num_sum": 8766400.0,
+            "exact_row_hash": "154fbb1e8e398eeee8488da35adec547e01b1c8492efabfb996d97b2f7165424",
+            "sample": [
+              [
+                "cat_0",
+                "32000",
+                "310400"
+              ],
+              [
+                "cat_1",
+                "32000",
+                "312000"
+              ],
+              [
+                "cat_10",
+                "32000",
+                "326400"
+              ],
+              [
+                "cat_11",
+                "32000",
+                "328000"
+              ],
+              [
+                "cat_12",
+                "32000",
+                "329600"
+              ],
+              [
+                "cat_13",
+                "32000",
+                "316000"
+              ],
+              [
+                "cat_14",
+                "32000",
+                "317600"
+              ],
+              [
+                "cat_15",
+                "32000",
+                "319200"
+              ],
+              [
+                "cat_16",
+                "32000",
+                "320800"
+              ],
+              [
+                "cat_17",
+                "32000",
+                "322400"
+              ]
+            ]
+          },
+          "vmhwm_mb": 441.71
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "CH03_JSON_NestedUnnestJoin",
+          "status": "OK",
+          "hot_ms": 55.8,
+          "cold_ms": 109.18,
+          "exact_row_hash": "154fbb1e8e398eeee8488da35adec547e01b1c8492efabfb996d97b2f7165424",
+          "digest": {
+            "row_count": 25,
+            "num_sum": 8766400.0,
+            "exact_row_hash": "154fbb1e8e398eeee8488da35adec547e01b1c8492efabfb996d97b2f7165424",
+            "sample": [
+              [
+                "cat_0",
+                "32000",
+                "310400"
+              ],
+              [
+                "cat_1",
+                "32000",
+                "312000"
+              ],
+              [
+                "cat_10",
+                "32000",
+                "326400"
+              ],
+              [
+                "cat_11",
+                "32000",
+                "328000"
+              ],
+              [
+                "cat_12",
+                "32000",
+                "329600"
+              ],
+              [
+                "cat_13",
+                "32000",
+                "316000"
+              ],
+              [
+                "cat_14",
+                "32000",
+                "317600"
+              ],
+              [
+                "cat_15",
+                "32000",
+                "319200"
+              ],
+              [
+                "cat_16",
+                "32000",
+                "320800"
+              ],
+              [
+                "cat_17",
+                "32000",
+                "322400"
+              ]
+            ]
+          },
+          "vmhwm_mb": 225.92
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "154fbb1e8e398eeee8488da35adec547e01b1c8492efabfb996d97b2f7165424",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "CH04_MultiStep_RegexpSequence_10M",
+      "track": "challenge",
+      "class": "CH_Open_Frontier",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "CH04_MultiStep_RegexpSequence_10M",
+          "status": "OK",
+          "hot_ms": 725.25,
+          "cold_ms": 754.71,
+          "exact_row_hash": "5c06701bef7ec6d36f00debfcb8795f1a6990ac022d6ffa84ff7cb304da0114c",
+          "digest": {
+            "row_count": 5,
+            "num_sum": 11669101.0,
+            "exact_row_hash": "5c06701bef7ec6d36f00debfcb8795f1a6990ac022d6ffa84ff7cb304da0114c",
+            "sample": [
+              [
+                "commerce",
+                "462446",
+                "137243"
+              ],
+              [
+                "editorial",
+                "53707",
+                "23937"
+              ],
+              [
+                "other",
+                "9441428",
+                "1490186"
+              ],
+              [
+                "search",
+                "37465",
+                "15903"
+              ],
+              [
+                "static_asset",
+                "4310",
+                "2476"
+              ]
+            ]
+          },
+          "vmhwm_mb": 669.16
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "CH04_MultiStep_RegexpSequence_10M",
+          "status": "OK",
+          "hot_ms": 299.22,
+          "cold_ms": 426.36,
+          "exact_row_hash": "5c06701bef7ec6d36f00debfcb8795f1a6990ac022d6ffa84ff7cb304da0114c",
+          "digest": {
+            "row_count": 5,
+            "num_sum": 11669101.0,
+            "exact_row_hash": "5c06701bef7ec6d36f00debfcb8795f1a6990ac022d6ffa84ff7cb304da0114c",
+            "sample": [
+              [
+                "commerce",
+                "462446",
+                "137243"
+              ],
+              [
+                "editorial",
+                "53707",
+                "23937"
+              ],
+              [
+                "other",
+                "9441428",
+                "1490186"
+              ],
+              [
+                "search",
+                "37465",
+                "15903"
+              ],
+              [
+                "static_asset",
+                "4310",
+                "2476"
+              ]
+            ]
+          },
+          "vmhwm_mb": 3804.49
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "CH04_MultiStep_RegexpSequence_10M",
+          "status": "OK",
+          "hot_ms": 408.93,
+          "cold_ms": 399.49,
+          "exact_row_hash": "5c06701bef7ec6d36f00debfcb8795f1a6990ac022d6ffa84ff7cb304da0114c",
+          "digest": {
+            "row_count": 5,
+            "num_sum": 11669101.0,
+            "exact_row_hash": "5c06701bef7ec6d36f00debfcb8795f1a6990ac022d6ffa84ff7cb304da0114c",
+            "sample": [
+              [
+                "commerce",
+                "462446",
+                "137243"
+              ],
+              [
+                "editorial",
+                "53707",
+                "23937"
+              ],
+              [
+                "other",
+                "9441428",
+                "1490186"
+              ],
+              [
+                "search",
+                "37465",
+                "15903"
+              ],
+              [
+                "static_asset",
+                "4310",
+                "2476"
+              ]
+            ]
+          },
+          "vmhwm_mb": 1793.19
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "5c06701bef7ec6d36f00debfcb8795f1a6990ac022d6ffa84ff7cb304da0114c",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "NC01_Fuzzy_ShortHighK_2k",
+      "track": "control",
+      "class": "NC_Original",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "NC01_Fuzzy_ShortHighK_2k",
+          "status": "OK",
+          "hot_ms": 137.33,
+          "cold_ms": 140.61,
+          "exact_row_hash": "7150f7d9ac4632c285e24c16e09e89fc88fd8e563aa81970353513de8c269368",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 605499.0,
+            "exact_row_hash": "7150f7d9ac4632c285e24c16e09e89fc88fd8e563aa81970353513de8c269368",
+            "sample": [
+              [
+                "605499"
+              ]
+            ]
+          },
+          "vmhwm_mb": 91.72
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC01_Fuzzy_ShortHighK_2k",
+          "status": "OK",
+          "hot_ms": 443.33,
+          "cold_ms": 442.66,
+          "exact_row_hash": "7150f7d9ac4632c285e24c16e09e89fc88fd8e563aa81970353513de8c269368",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 605499.0,
+            "exact_row_hash": "7150f7d9ac4632c285e24c16e09e89fc88fd8e563aa81970353513de8c269368",
+            "sample": [
+              [
+                "605499"
+              ]
+            ]
+          },
+          "vmhwm_mb": 336.14
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC01_Fuzzy_ShortHighK_2k",
+          "status": "OK",
+          "hot_ms": 86.08,
+          "cold_ms": 90.97,
+          "exact_row_hash": "7150f7d9ac4632c285e24c16e09e89fc88fd8e563aa81970353513de8c269368",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 605499.0,
+            "exact_row_hash": "7150f7d9ac4632c285e24c16e09e89fc88fd8e563aa81970353513de8c269368",
+            "sample": [
+              [
+                "605499"
+              ]
+            ]
+          },
+          "vmhwm_mb": 205.19
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "7150f7d9ac4632c285e24c16e09e89fc88fd8e563aa81970353513de8c269368",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "NC02_Cube_LowThreshold_10M",
+      "track": "control",
+      "class": "NC_Original",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "NC02_Cube_LowThreshold_10M",
+          "status": "OK",
+          "hot_ms": 53.28,
+          "cold_ms": 83.64,
+          "exact_row_hash": "17d2810d4a4ecbcfa9ee96e12896752227b1bbb085dce60cb9cab3521321f0ff",
+          "digest": {
+            "row_count": 139644,
+            "num_sum": 2738639712.0,
+            "exact_row_hash": "17d2810d4a4ecbcfa9ee96e12896752227b1bbb085dce60cb9cab3521321f0ff",
+            "sample": [
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "0",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "105673",
+                "0",
+                "4"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "107",
+                "0",
+                "27"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "109",
+                "0",
+                "55"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "11076",
+                "0",
+                "18"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "115",
+                "0",
+                "2"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "11699",
+                "0",
+                "11"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "118",
+                "0",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "11828",
+                "0",
+                "3"
+              ]
+            ]
+          },
+          "vmhwm_mb": 717.44
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC02_Cube_LowThreshold_10M",
+          "status": "OK",
+          "hot_ms": 45.87,
+          "cold_ms": 47.35,
+          "exact_row_hash": "17d2810d4a4ecbcfa9ee96e12896752227b1bbb085dce60cb9cab3521321f0ff",
+          "digest": {
+            "row_count": 139644,
+            "num_sum": 2738639712.0,
+            "exact_row_hash": "17d2810d4a4ecbcfa9ee96e12896752227b1bbb085dce60cb9cab3521321f0ff",
+            "sample": [
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "0",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "105673",
+                "0",
+                "4"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "107",
+                "0",
+                "27"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "109",
+                "0",
+                "55"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "11076",
+                "0",
+                "18"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "115",
+                "0",
+                "2"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "11699",
+                "0",
+                "11"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "118",
+                "0",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "11828",
+                "0",
+                "3"
+              ]
+            ]
+          },
+          "vmhwm_mb": 3350.05
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC02_Cube_LowThreshold_10M",
+          "status": "OK",
+          "hot_ms": 248.67,
+          "cold_ms": 289.11,
+          "exact_row_hash": "17d2810d4a4ecbcfa9ee96e12896752227b1bbb085dce60cb9cab3521321f0ff",
+          "digest": {
+            "row_count": 139644,
+            "num_sum": 2738639712.0,
+            "exact_row_hash": "17d2810d4a4ecbcfa9ee96e12896752227b1bbb085dce60cb9cab3521321f0ff",
+            "sample": [
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "0",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "105673",
+                "0",
+                "4"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "107",
+                "0",
+                "27"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "109",
+                "0",
+                "55"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "11076",
+                "0",
+                "18"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "115",
+                "0",
+                "2"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "11699",
+                "0",
+                "11"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "118",
+                "0",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "11828",
+                "0",
+                "3"
+              ]
+            ]
+          },
+          "vmhwm_mb": 473.3
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "17d2810d4a4ecbcfa9ee96e12896752227b1bbb085dce60cb9cab3521321f0ff",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "NC03_RLE_HighCard_Abstain",
+      "track": "control",
+      "class": "NC_Original",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "NC03_RLE_HighCard_Abstain",
+          "status": "OK",
+          "hot_ms": 1.27,
+          "cold_ms": 3.31,
+          "exact_row_hash": "82462405c6075cd274889290e60278973a446c2d972e5217af4c0b3a533d827d",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1200070001.0,
+            "exact_row_hash": "82462405c6075cd274889290e60278973a446c2d972e5217af4c0b3a533d827d",
+            "sample": [
+              [
+                "40001",
+                "1200030000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 85.16
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC03_RLE_HighCard_Abstain",
+          "status": "OK",
+          "hot_ms": 1.94,
+          "cold_ms": 3.2,
+          "exact_row_hash": "82462405c6075cd274889290e60278973a446c2d972e5217af4c0b3a533d827d",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1200070001.0,
+            "exact_row_hash": "82462405c6075cd274889290e60278973a446c2d972e5217af4c0b3a533d827d",
+            "sample": [
+              [
+                "40001",
+                "1200030000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 305.67
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC03_RLE_HighCard_Abstain",
+          "status": "OK",
+          "hot_ms": 2.37,
+          "cold_ms": 7.35,
+          "exact_row_hash": "82462405c6075cd274889290e60278973a446c2d972e5217af4c0b3a533d827d",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1200070001.0,
+            "exact_row_hash": "82462405c6075cd274889290e60278973a446c2d972e5217af4c0b3a533d827d",
+            "sample": [
+              [
+                "40001",
+                "1200030000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 197.69
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "82462405c6075cd274889290e60278973a446c2d972e5217af4c0b3a533d827d",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "NC04_Funnel_SparseRare_10M",
+      "track": "control",
+      "class": "NC_Original",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "NC04_Funnel_SparseRare_10M",
+          "status": "OK",
+          "hot_ms": 44.94,
+          "cold_ms": 76.04,
+          "exact_row_hash": "f63a299713c36382fb84e25cabba9cf5dce2822ca435f4e967ca9a8287eb156e",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 218496.0,
+            "exact_row_hash": "f63a299713c36382fb84e25cabba9cf5dce2822ca435f4e967ca9a8287eb156e",
+            "sample": [
+              [
+                "218496"
+              ]
+            ]
+          },
+          "vmhwm_mb": 414.53
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC04_Funnel_SparseRare_10M",
+          "status": "OK",
+          "hot_ms": 33.62,
+          "cold_ms": 62.09,
+          "exact_row_hash": "f63a299713c36382fb84e25cabba9cf5dce2822ca435f4e967ca9a8287eb156e",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 218496.0,
+            "exact_row_hash": "f63a299713c36382fb84e25cabba9cf5dce2822ca435f4e967ca9a8287eb156e",
+            "sample": [
+              [
+                "218496"
+              ]
+            ]
+          },
+          "vmhwm_mb": 3354.73
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC04_Funnel_SparseRare_10M",
+          "status": "OK",
+          "hot_ms": 74.02,
+          "cold_ms": 77.39,
+          "exact_row_hash": "f63a299713c36382fb84e25cabba9cf5dce2822ca435f4e967ca9a8287eb156e",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 218496.0,
+            "exact_row_hash": "f63a299713c36382fb84e25cabba9cf5dce2822ca435f4e967ca9a8287eb156e",
+            "sample": [
+              [
+                "218496"
+              ]
+            ]
+          },
+          "vmhwm_mb": 1430.14
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "f63a299713c36382fb84e25cabba9cf5dce2822ca435f4e967ca9a8287eb156e",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "NC05_Recursive_2Hop_Easy",
+      "track": "control",
+      "class": "NC_Original",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "NC05_Recursive_2Hop_Easy",
+          "status": "OK",
+          "hot_ms": 4.01,
+          "cold_ms": 10.7,
+          "exact_row_hash": "28293a3aa12440ccd8a99e48fe10ff71abfc99901689b980553b46bfb2af2111",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2374.0,
+            "exact_row_hash": "28293a3aa12440ccd8a99e48fe10ff71abfc99901689b980553b46bfb2af2111",
+            "sample": [
+              [
+                "903",
+                "1471"
+              ]
+            ]
+          },
+          "vmhwm_mb": 167.54
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC05_Recursive_2Hop_Easy",
+          "status": "OK",
+          "hot_ms": 9.9,
+          "cold_ms": 21.18,
+          "exact_row_hash": "28293a3aa12440ccd8a99e48fe10ff71abfc99901689b980553b46bfb2af2111",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2374.0,
+            "exact_row_hash": "28293a3aa12440ccd8a99e48fe10ff71abfc99901689b980553b46bfb2af2111",
+            "sample": [
+              [
+                "903",
+                "1471"
+              ]
+            ]
+          },
+          "vmhwm_mb": 365.13
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC05_Recursive_2Hop_Easy",
+          "status": "OK",
+          "hot_ms": 5.6,
+          "cold_ms": 11.23,
+          "exact_row_hash": "28293a3aa12440ccd8a99e48fe10ff71abfc99901689b980553b46bfb2af2111",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2374.0,
+            "exact_row_hash": "28293a3aa12440ccd8a99e48fe10ff71abfc99901689b980553b46bfb2af2111",
+            "sample": [
+              [
+                "903",
+                "1471"
+              ]
+            ]
+          },
+          "vmhwm_mb": 240.96
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "28293a3aa12440ccd8a99e48fe10ff71abfc99901689b980553b46bfb2af2111",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "NC06_Cube_5D_Thr20",
+      "track": "control_heldout",
+      "class": "NC_HeldOut",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "NC06_Cube_5D_Thr20",
+          "status": "OK",
+          "hot_ms": 100.75,
+          "cold_ms": 157.17,
+          "exact_row_hash": "c93da8ac91f9883af54c1fdc3885e292913e38c3813a02f9d2e6b270994d4cb3",
+          "digest": {
+            "row_count": 204754,
+            "num_sum": 2162392896.0,
+            "exact_row_hash": "c93da8ac91f9883af54c1fdc3885e292913e38c3813a02f9d2e6b270994d4cb3",
+            "sample": [
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "<NULL>",
+                "1",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "107",
+                "<NULL>",
+                "1",
+                "27"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "109",
+                "1011",
+                "0",
+                "49"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "109",
+                "<NULL>",
+                "1",
+                "55"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "120",
+                "1996",
+                "0",
+                "39"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "120",
+                "<NULL>",
+                "1",
+                "39"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "13",
+                "1638",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "13",
+                "<NULL>",
+                "1",
+                "33"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "139",
+                "1638",
+                "0",
+                "23"
+              ]
+            ]
+          },
+          "vmhwm_mb": 1232.58
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC06_Cube_5D_Thr20",
+          "status": "OK",
+          "hot_ms": 235.0,
+          "cold_ms": 236.37,
+          "exact_row_hash": "c93da8ac91f9883af54c1fdc3885e292913e38c3813a02f9d2e6b270994d4cb3",
+          "digest": {
+            "row_count": 204754,
+            "num_sum": 2162392896.0,
+            "exact_row_hash": "c93da8ac91f9883af54c1fdc3885e292913e38c3813a02f9d2e6b270994d4cb3",
+            "sample": [
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "<NULL>",
+                "1",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "107",
+                "<NULL>",
+                "1",
+                "27"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "109",
+                "1011",
+                "0",
+                "49"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "109",
+                "<NULL>",
+                "1",
+                "55"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "120",
+                "1996",
+                "0",
+                "39"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "120",
+                "<NULL>",
+                "1",
+                "39"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "13",
+                "1638",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "13",
+                "<NULL>",
+                "1",
+                "33"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "139",
+                "1638",
+                "0",
+                "23"
+              ]
+            ]
+          },
+          "vmhwm_mb": 3283.33
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC06_Cube_5D_Thr20",
+          "status": "OK",
+          "hot_ms": 586.89,
+          "cold_ms": 578.62,
+          "exact_row_hash": "c93da8ac91f9883af54c1fdc3885e292913e38c3813a02f9d2e6b270994d4cb3",
+          "digest": {
+            "row_count": 204754,
+            "num_sum": 2162392896.0,
+            "exact_row_hash": "c93da8ac91f9883af54c1fdc3885e292913e38c3813a02f9d2e6b270994d4cb3",
+            "sample": [
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "<NULL>",
+                "1",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "107",
+                "<NULL>",
+                "1",
+                "27"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "109",
+                "1011",
+                "0",
+                "49"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "109",
+                "<NULL>",
+                "1",
+                "55"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "120",
+                "1996",
+                "0",
+                "39"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "120",
+                "<NULL>",
+                "1",
+                "39"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "13",
+                "1638",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "13",
+                "<NULL>",
+                "1",
+                "33"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "139",
+                "1638",
+                "0",
+                "23"
+              ]
+            ]
+          },
+          "vmhwm_mb": 836.08
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "c93da8ac91f9883af54c1fdc3885e292913e38c3813a02f9d2e6b270994d4cb3",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "NC07_Cube_6D_Thr1",
+      "track": "control_heldout",
+      "class": "NC_HeldOut",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "NC07_Cube_6D_Thr1",
+          "status": "OK",
+          "hot_ms": 647.22,
+          "cold_ms": 647.83,
+          "exact_row_hash": "5d618bdd54058b25fa5d67d78601611733e0f2449831df0257893c00e3ed5101",
+          "digest": {
+            "row_count": 1539677,
+            "num_sum": 19522867217.0,
+            "exact_row_hash": "5d618bdd54058b25fa5d67d78601611733e0f2449831df0257893c00e3ed5101",
+            "sample": [
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "<NULL>",
+                "1",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "<NULL>",
+                "0",
+                "2",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "<NULL>",
+                "<NULL>",
+                "3",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "0",
+                "0",
+                "0",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "0",
+                "<NULL>",
+                "1",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "<NULL>",
+                "0",
+                "2",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "<NULL>",
+                "<NULL>",
+                "3",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "105673",
+                "0",
+                "0",
+                "0",
+                "4"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "105673",
+                "0",
+                "<NULL>",
+                "1",
+                "4"
+              ]
+            ]
+          },
+          "vmhwm_mb": 1809.26
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC07_Cube_6D_Thr1",
+          "status": "OK",
+          "hot_ms": 520.82,
+          "cold_ms": 521.77,
+          "exact_row_hash": "5d618bdd54058b25fa5d67d78601611733e0f2449831df0257893c00e3ed5101",
+          "digest": {
+            "row_count": 1539677,
+            "num_sum": 19522867217.0,
+            "exact_row_hash": "5d618bdd54058b25fa5d67d78601611733e0f2449831df0257893c00e3ed5101",
+            "sample": [
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "<NULL>",
+                "1",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "<NULL>",
+                "0",
+                "2",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "<NULL>",
+                "<NULL>",
+                "3",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "0",
+                "0",
+                "0",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "0",
+                "<NULL>",
+                "1",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "<NULL>",
+                "0",
+                "2",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "<NULL>",
+                "<NULL>",
+                "3",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "105673",
+                "0",
+                "0",
+                "0",
+                "4"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "105673",
+                "0",
+                "<NULL>",
+                "1",
+                "4"
+              ]
+            ]
+          },
+          "vmhwm_mb": 3590.26
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC07_Cube_6D_Thr1",
+          "status": "OK",
+          "hot_ms": 1366.54,
+          "cold_ms": 1353.82,
+          "exact_row_hash": "5d618bdd54058b25fa5d67d78601611733e0f2449831df0257893c00e3ed5101",
+          "digest": {
+            "row_count": 1539677,
+            "num_sum": 19522867217.0,
+            "exact_row_hash": "5d618bdd54058b25fa5d67d78601611733e0f2449831df0257893c00e3ed5101",
+            "sample": [
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "<NULL>",
+                "1",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "<NULL>",
+                "0",
+                "2",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "<NULL>",
+                "<NULL>",
+                "3",
+                "21"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "0",
+                "0",
+                "0",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "0",
+                "<NULL>",
+                "1",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "<NULL>",
+                "0",
+                "2",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "101",
+                "<NULL>",
+                "<NULL>",
+                "3",
+                "8"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "105673",
+                "0",
+                "0",
+                "0",
+                "4"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "105673",
+                "0",
+                "<NULL>",
+                "1",
+                "4"
+              ]
+            ]
+          },
+          "vmhwm_mb": 1757.71
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "5d618bdd54058b25fa5d67d78601611733e0f2449831df0257893c00e3ed5101",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "NC08_Skyline_HighFrontier_5k",
+      "track": "control_heldout",
+      "class": "NC_HeldOut",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "NC08_Skyline_HighFrontier_5k",
+          "status": "OK",
+          "hot_ms": 49.03,
+          "cold_ms": 55.8,
+          "exact_row_hash": "6277eb84c9a9fb29bcd3eec6138697588d1f63c92f002cdd370f0a6ec06e8fb2",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2501.0,
+            "exact_row_hash": "6277eb84c9a9fb29bcd3eec6138697588d1f63c92f002cdd370f0a6ec06e8fb2",
+            "sample": [
+              [
+                "2501"
+              ]
+            ]
+          },
+          "vmhwm_mb": 149.27
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC08_Skyline_HighFrontier_5k",
+          "status": "OK",
+          "hot_ms": 122.84,
+          "cold_ms": 120.03,
+          "exact_row_hash": "6277eb84c9a9fb29bcd3eec6138697588d1f63c92f002cdd370f0a6ec06e8fb2",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2501.0,
+            "exact_row_hash": "6277eb84c9a9fb29bcd3eec6138697588d1f63c92f002cdd370f0a6ec06e8fb2",
+            "sample": [
+              [
+                "2501"
+              ]
+            ]
+          },
+          "vmhwm_mb": 398.8
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC08_Skyline_HighFrontier_5k",
+          "status": "OK",
+          "hot_ms": 57.29,
+          "cold_ms": 62.98,
+          "exact_row_hash": "6277eb84c9a9fb29bcd3eec6138697588d1f63c92f002cdd370f0a6ec06e8fb2",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2501.0,
+            "exact_row_hash": "6277eb84c9a9fb29bcd3eec6138697588d1f63c92f002cdd370f0a6ec06e8fb2",
+            "sample": [
+              [
+                "2501"
+              ]
+            ]
+          },
+          "vmhwm_mb": 186.14
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "6277eb84c9a9fb29bcd3eec6138697588d1f63c92f002cdd370f0a6ec06e8fb2",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "NC09_Fuzzy_HighMatch_2k",
+      "track": "control_heldout",
+      "class": "NC_HeldOut",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "NC09_Fuzzy_HighMatch_2k",
+          "status": "OK",
+          "hot_ms": 1240.34,
+          "cold_ms": 1245.11,
+          "exact_row_hash": "9aff43e2843ea9dd8c45f335c3be3608bb402f9b26814f477e73eaf004b45e6e",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 3044808.0,
+            "exact_row_hash": "9aff43e2843ea9dd8c45f335c3be3608bb402f9b26814f477e73eaf004b45e6e",
+            "sample": [
+              [
+                "3044808"
+              ]
+            ]
+          },
+          "vmhwm_mb": 143.11
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC09_Fuzzy_HighMatch_2k",
+          "status": "OK",
+          "hot_ms": 1224.35,
+          "cold_ms": 1221.54,
+          "exact_row_hash": "9aff43e2843ea9dd8c45f335c3be3608bb402f9b26814f477e73eaf004b45e6e",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 3044808.0,
+            "exact_row_hash": "9aff43e2843ea9dd8c45f335c3be3608bb402f9b26814f477e73eaf004b45e6e",
+            "sample": [
+              [
+                "3044808"
+              ]
+            ]
+          },
+          "vmhwm_mb": 342.55
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "NC09_Fuzzy_HighMatch_2k",
+          "status": "OK",
+          "hot_ms": 834.17,
+          "cold_ms": 838.44,
+          "exact_row_hash": "9aff43e2843ea9dd8c45f335c3be3608bb402f9b26814f477e73eaf004b45e6e",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 3044808.0,
+            "exact_row_hash": "9aff43e2843ea9dd8c45f335c3be3608bb402f9b26814f477e73eaf004b45e6e",
+            "sample": [
+              [
+                "3044808"
+              ]
+            ]
+          },
+          "vmhwm_mb": 195.62
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "9aff43e2843ea9dd8c45f335c3be3608bb402f9b26814f477e73eaf004b45e6e",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "NC10_Funnel_HotKeySkew_1M",
+      "track": "control_heldout",
+      "class": "NC_HeldOut",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "NC10_Funnel_HotKeySkew_1M",
+          "status": "OK",
+          "hot_ms": 7090.22,
+          "cold_ms": 7090.63,
+          "exact_row_hash": "3046651489cec6c37d1399ab81f7bfc1868733993cd80e989c3c90488483e6f4",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1333268.0,
+            "exact_row_hash": "3046651489cec6c37d1399ab81f7bfc1868733993cd80e989c3c90488483e6f4",
+            "sample": [
+              [
+                "1333268"
+              ]
+            ]
+          },
+          "vmhwm_mb": 274.31
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "NC10_Funnel_HotKeySkew_1M",
+          "status": "OK",
+          "hot_ms": 15444.17,
+          "cold_ms": 15322.9,
+          "exact_row_hash": "3046651489cec6c37d1399ab81f7bfc1868733993cd80e989c3c90488483e6f4",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 1333268.0,
+            "exact_row_hash": "3046651489cec6c37d1399ab81f7bfc1868733993cd80e989c3c90488483e6f4",
+            "sample": [
+              [
+                "1333268"
+              ]
+            ]
+          },
+          "vmhwm_mb": 32788.73
+        },
+        "datafusion": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "3046651489cec6c37d1399ab81f7bfc1868733993cd80e989c3c90488483e6f4",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "N/A_TIMEOUT"
+      }
+    },
+    {
+      "id": "ROB1_BandBetween",
+      "track": "robustness",
+      "class": "ROB_Rephrasing",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "ROB1_BandBetween",
+          "status": "OK",
+          "hot_ms": 1932.36,
+          "cold_ms": 1916.84,
+          "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2610.0,
+            "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+            "sample": [
+              [
+                "2610"
+              ]
+            ]
+          },
+          "vmhwm_mb": 231.46
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "ROB1_BandBetween",
+          "status": "OK",
+          "hot_ms": 12286.21,
+          "cold_ms": 12385.72,
+          "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2610.0,
+            "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+            "sample": [
+              [
+                "2610"
+              ]
+            ]
+          },
+          "vmhwm_mb": 335.75
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "ROB1_BandBetween",
+          "status": "OK",
+          "hot_ms": 1049.64,
+          "cold_ms": 1115.02,
+          "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2610.0,
+            "exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+            "sample": [
+              [
+                "2610"
+              ]
+            ]
+          },
+          "vmhwm_mb": 197.32
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "df8664cf309701b7ec84fca8bb2005824526efd94110b48eba2a9bf02a92d5ef",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "ROB2_TimeOrderedCycle",
+      "track": "robustness",
+      "class": "ROB_Rephrasing",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "ROB2_TimeOrderedCycle",
+          "status": "OK",
+          "hot_ms": 25.87,
+          "cold_ms": 30.18,
+          "exact_row_hash": "65f5567d6afcea2becca74e7625e2dd8f03cd18237cd8b16eec7c152e1928925",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 66261.0,
+            "exact_row_hash": "65f5567d6afcea2becca74e7625e2dd8f03cd18237cd8b16eec7c152e1928925",
+            "sample": [
+              [
+                "66261"
+              ]
+            ]
+          },
+          "vmhwm_mb": 123.38
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "ROB2_TimeOrderedCycle",
+          "status": "OK",
+          "hot_ms": 29.92,
+          "cold_ms": 31.93,
+          "exact_row_hash": "65f5567d6afcea2becca74e7625e2dd8f03cd18237cd8b16eec7c152e1928925",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 66261.0,
+            "exact_row_hash": "65f5567d6afcea2becca74e7625e2dd8f03cd18237cd8b16eec7c152e1928925",
+            "sample": [
+              [
+                "66261"
+              ]
+            ]
+          },
+          "vmhwm_mb": 320.68
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "ROB2_TimeOrderedCycle",
+          "status": "OK",
+          "hot_ms": 11.51,
+          "cold_ms": 17.98,
+          "exact_row_hash": "65f5567d6afcea2becca74e7625e2dd8f03cd18237cd8b16eec7c152e1928925",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 66261.0,
+            "exact_row_hash": "65f5567d6afcea2becca74e7625e2dd8f03cd18237cd8b16eec7c152e1928925",
+            "sample": [
+              [
+                "66261"
+              ]
+            ]
+          },
+          "vmhwm_mb": 239.31
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "65f5567d6afcea2becca74e7625e2dd8f03cd18237cd8b16eec7c152e1928925",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "ROB3_TotalWindowFunnel",
+      "track": "robustness",
+      "class": "ROB_Rephrasing",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "ROB3_TotalWindowFunnel",
+          "status": "OK",
+          "hot_ms": 160.15,
+          "cold_ms": 188.67,
+          "exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 249511.0,
+            "exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+            "sample": [
+              [
+                "249511"
+              ]
+            ]
+          },
+          "vmhwm_mb": 1435.7
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "ROB3_TotalWindowFunnel",
+          "status": "OK",
+          "hot_ms": 221.93,
+          "cold_ms": 216.47,
+          "exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 249511.0,
+            "exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+            "sample": [
+              [
+                "249511"
+              ]
+            ]
+          },
+          "vmhwm_mb": 4085.52
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "ROB3_TotalWindowFunnel",
+          "status": "OK",
+          "hot_ms": 2111.45,
+          "cold_ms": 2089.64,
+          "exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 249511.0,
+            "exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+            "sample": [
+              [
+                "249511"
+              ]
+            ]
+          },
+          "vmhwm_mb": 2021.76
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "62c5b38362069149321ead7a9edfe7f2dbb673449aedd5c750acf8965c8aceb0",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "ROB4_GroupedSkyline",
+      "track": "robustness",
+      "class": "ROB_Rephrasing",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "ROB4_GroupedSkyline",
+          "status": "OK",
+          "hot_ms": 379.06,
+          "cold_ms": 399.15,
+          "exact_row_hash": "45f78f5469186afe46de8f0bf55d026271619c7159850d0cd3838a7021974943",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2351.0,
+            "exact_row_hash": "45f78f5469186afe46de8f0bf55d026271619c7159850d0cd3838a7021974943",
+            "sample": [
+              [
+                "2351"
+              ]
+            ]
+          },
+          "vmhwm_mb": 571.63
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "ROB4_GroupedSkyline",
+          "status": "OK",
+          "hot_ms": 651.61,
+          "cold_ms": 426.26,
+          "exact_row_hash": "45f78f5469186afe46de8f0bf55d026271619c7159850d0cd3838a7021974943",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2351.0,
+            "exact_row_hash": "45f78f5469186afe46de8f0bf55d026271619c7159850d0cd3838a7021974943",
+            "sample": [
+              [
+                "2351"
+              ]
+            ]
+          },
+          "vmhwm_mb": 504.43
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "ROB4_GroupedSkyline",
+          "status": "OK",
+          "hot_ms": 175.71,
+          "cold_ms": 246.67,
+          "exact_row_hash": "45f78f5469186afe46de8f0bf55d026271619c7159850d0cd3838a7021974943",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 2351.0,
+            "exact_row_hash": "45f78f5469186afe46de8f0bf55d026271619c7159850d0cd3838a7021974943",
+            "sample": [
+              [
+                "2351"
+              ]
+            ]
+          },
+          "vmhwm_mb": 212.24
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "45f78f5469186afe46de8f0bf55d026271619c7159850d0cd3838a7021974943",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    },
+    {
+      "id": "ROB5_TextCube",
+      "track": "robustness",
+      "class": "ROB_Rephrasing",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "ROB5_TextCube",
+          "status": "OK",
+          "hot_ms": 7334.92,
+          "cold_ms": 7303.78,
+          "exact_row_hash": "0fa0f0914017d05eeebba2dbfe0237f196e5688aa0bb4435b97cfaba470a4b4e",
+          "digest": {
+            "row_count": 3933,
+            "num_sum": 288015388.0,
+            "exact_row_hash": "0fa0f0914017d05eeebba2dbfe0237f196e5688aa0bb4435b97cfaba470a4b4e",
+            "sample": [
+              [
+                "0",
+                "1",
+                "0",
+                "2",
+                "<NULL>",
+                "",
+                "2",
+                "20485"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "2",
+                "<NULL>",
+                "<NULL>",
+                "3",
+                "20485"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "208",
+                "<NULL>",
+                "",
+                "2",
+                "6862"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "208",
+                "<NULL>",
+                "<NULL>",
+                "3",
+                "6862"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "229",
+                "<NULL>",
+                "",
+                "2",
+                "40138"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "229",
+                "<NULL>",
+                "<NULL>",
+                "3",
+                "40138"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "",
+                "6",
+                "164435"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "7",
+                "164435"
+              ],
+              [
+                "0",
+                "1",
+                "2",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "7",
+                "17675"
+              ],
+              [
+                "0",
+                "1",
+                "3",
+                "<NULL>",
+                "<NULL>",
+                "<NULL>",
+                "7",
+                "5723"
+              ]
+            ]
+          },
+          "vmhwm_mb": 30269.43
+        },
+        "chdb": {
+          "status": "TIMEOUT",
+          "hot_ms": 30000.0
+        },
+        "datafusion": {
+          "status": "OOM",
+          "returncode": -6
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "0fa0f0914017d05eeebba2dbfe0237f196e5688aa0bb4435b97cfaba470a4b4e",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "N/A_TIMEOUT",
+        "datafusion": "N/A_OOM"
+      }
+    },
+    {
+      "id": "ROB6_MultiAgg3Table",
+      "track": "robustness",
+      "class": "ROB_Rephrasing",
+      "engines": {
+        "duckdb_pypi": {
+          "engine": "duckdb_pypi",
+          "task_id": "ROB6_MultiAgg3Table",
+          "status": "OK",
+          "hot_ms": 11276.44,
+          "cold_ms": 11334.77,
+          "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 39957526053.375,
+            "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+            "sample": [
+              [
+                "1920000000",
+                "5759827200.000000",
+                "2399880000.000000",
+                "4319820000.000000",
+                "7199425080.000000",
+                "5399502600.000000",
+                "12959071173.375000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 158.74
+        },
+        "chdb": {
+          "engine": "chdb",
+          "task_id": "ROB6_MultiAgg3Table",
+          "status": "OK",
+          "hot_ms": 9099.23,
+          "cold_ms": 10774.93,
+          "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 39957526053.375,
+            "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+            "sample": [
+              [
+                "1920000000",
+                "5759827200.000000",
+                "2399880000.000000",
+                "4319820000.000000",
+                "7199425080.000000",
+                "5399502600.000000",
+                "12959071173.375000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 1108.39
+        },
+        "datafusion": {
+          "engine": "datafusion",
+          "task_id": "ROB6_MultiAgg3Table",
+          "status": "OK",
+          "hot_ms": 868.0,
+          "cold_ms": 985.16,
+          "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+          "digest": {
+            "row_count": 1,
+            "num_sum": 39957526053.375,
+            "exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+            "sample": [
+              [
+                "1920000000",
+                "5759827200.000000",
+                "2399880000.000000",
+                "4319820000.000000",
+                "7199425080.000000",
+                "5399502600.000000",
+                "12959071173.375000"
+              ]
+            ]
+          },
+          "vmhwm_mb": 282.95
+        }
+      },
+      "reference_source": "duckdb_pypi",
+      "reference_exact_row_hash": "b591c16f9a92fc960de205d59ce0d90d4366b322628f11cd1318f39b173be35d",
+      "parity_by_engine": {
+        "duckdb_pypi": "EXACT",
+        "chdb": "EXACT",
+        "datafusion": "EXACT"
+      }
+    }
+  ]
+}

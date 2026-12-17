@@ -1,0 +1,483 @@
+{
+  "threads": 16,
+  "timeout_s": 60,
+  "suites": {
+    "tpch": {
+      "suite": "tpch",
+      "engine": "chdb_mergetree",
+      "load_ms": 22820.6,
+      "vmhwm_mb": 12486.77,
+      "completed": 22,
+      "total_queries": 22,
+      "total_hot_ms": 4870.67,
+      "queries": [
+        {
+          "q": "Q1",
+          "status": "OK",
+          "hot_ms": 276.0,
+          "cold_ms": 507.69,
+          "row_count": 4
+        },
+        {
+          "q": "Q2",
+          "status": "OK",
+          "hot_ms": 172.82,
+          "cold_ms": 285.62,
+          "row_count": 100
+        },
+        {
+          "q": "Q3",
+          "status": "OK",
+          "hot_ms": 208.09,
+          "cold_ms": 238.81,
+          "row_count": 10
+        },
+        {
+          "q": "Q4",
+          "status": "OK",
+          "hot_ms": 118.72,
+          "cold_ms": 113.17,
+          "row_count": 5
+        },
+        {
+          "q": "Q5",
+          "status": "OK",
+          "hot_ms": 296.19,
+          "cold_ms": 328.98,
+          "row_count": 5
+        },
+        {
+          "q": "Q6",
+          "status": "OK",
+          "hot_ms": 78.04,
+          "cold_ms": 203.12,
+          "row_count": 1
+        },
+        {
+          "q": "Q7",
+          "status": "OK",
+          "hot_ms": 254.55,
+          "cold_ms": 265.66,
+          "row_count": 4
+        },
+        {
+          "q": "Q8",
+          "status": "OK",
+          "hot_ms": 330.45,
+          "cold_ms": 353.91,
+          "row_count": 2
+        },
+        {
+          "q": "Q9",
+          "status": "OK",
+          "hot_ms": 717.01,
+          "cold_ms": 733.83,
+          "row_count": 175
+        },
+        {
+          "q": "Q10",
+          "status": "OK",
+          "hot_ms": 182.7,
+          "cold_ms": 195.97,
+          "row_count": 20
+        },
+        {
+          "q": "Q11",
+          "status": "OK",
+          "hot_ms": 101.51,
+          "cold_ms": 107.18,
+          "row_count": 0
+        },
+        {
+          "q": "Q12",
+          "status": "OK",
+          "hot_ms": 152.71,
+          "cold_ms": 197.3,
+          "row_count": 2
+        },
+        {
+          "q": "Q13",
+          "status": "OK",
+          "hot_ms": 186.74,
+          "cold_ms": 214.49,
+          "row_count": 45
+        },
+        {
+          "q": "Q14",
+          "status": "OK",
+          "hot_ms": 76.45,
+          "cold_ms": 79.87,
+          "row_count": 1
+        },
+        {
+          "q": "Q15",
+          "status": "OK",
+          "hot_ms": 158.81,
+          "cold_ms": 185.16,
+          "row_count": 1
+        },
+        {
+          "q": "Q16",
+          "status": "OK",
+          "hot_ms": 58.65,
+          "cold_ms": 60.73,
+          "row_count": 27840
+        },
+        {
+          "q": "Q17",
+          "status": "OK",
+          "hot_ms": 244.8,
+          "cold_ms": 229.84,
+          "row_count": 1
+        },
+        {
+          "q": "Q18",
+          "status": "OK",
+          "hot_ms": 209.81,
+          "cold_ms": 209.43,
+          "row_count": 100
+        },
+        {
+          "q": "Q19",
+          "status": "OK",
+          "hot_ms": 180.16,
+          "cold_ms": 182.59,
+          "row_count": 1
+        },
+        {
+          "q": "Q20",
+          "status": "OK",
+          "hot_ms": 114.28,
+          "cold_ms": 186.35,
+          "row_count": 1804
+        },
+        {
+          "q": "Q21",
+          "status": "OK",
+          "hot_ms": 704.19,
+          "cold_ms": 715.09,
+          "row_count": 100
+        },
+        {
+          "q": "Q22",
+          "status": "OK",
+          "hot_ms": 47.99,
+          "cold_ms": 94.58,
+          "row_count": 7
+        }
+      ]
+    },
+    "clickbench": {
+      "suite": "clickbench",
+      "engine": "chdb_mergetree",
+      "load_ms": 11007.9,
+      "vmhwm_mb": 8347.21,
+      "completed": 43,
+      "total_queries": 43,
+      "total_hot_ms": 1300.43,
+      "queries": [
+        {
+          "q": "Q0",
+          "status": "OK",
+          "hot_ms": 1.18,
+          "cold_ms": 2.88,
+          "row_count": 1
+        },
+        {
+          "q": "Q1",
+          "status": "OK",
+          "hot_ms": 4.55,
+          "cold_ms": 13.78,
+          "row_count": 1
+        },
+        {
+          "q": "Q2",
+          "status": "OK",
+          "hot_ms": 5.79,
+          "cold_ms": 72.15,
+          "row_count": 1
+        },
+        {
+          "q": "Q3",
+          "status": "OK",
+          "hot_ms": 4.53,
+          "cold_ms": 5.2,
+          "row_count": 1
+        },
+        {
+          "q": "Q4",
+          "status": "OK",
+          "hot_ms": 7.37,
+          "cold_ms": 11.04,
+          "row_count": 1
+        },
+        {
+          "q": "Q5",
+          "status": "OK",
+          "hot_ms": 16.24,
+          "cold_ms": 21.02,
+          "row_count": 1
+        },
+        {
+          "q": "Q6",
+          "status": "OK",
+          "hot_ms": 5.89,
+          "cold_ms": 33.56,
+          "row_count": 1
+        },
+        {
+          "q": "Q7",
+          "status": "OK",
+          "hot_ms": 5.47,
+          "cold_ms": 10.94,
+          "row_count": 8
+        },
+        {
+          "q": "Q8",
+          "status": "OK",
+          "hot_ms": 29.33,
+          "cold_ms": 28.28,
+          "row_count": 10
+        },
+        {
+          "q": "Q9",
+          "status": "OK",
+          "hot_ms": 38.83,
+          "cold_ms": 35.48,
+          "row_count": 10
+        },
+        {
+          "q": "Q10",
+          "status": "OK",
+          "hot_ms": 11.74,
+          "cold_ms": 13.76,
+          "row_count": 10
+        },
+        {
+          "q": "Q11",
+          "status": "OK",
+          "hot_ms": 13.01,
+          "cold_ms": 15.62,
+          "row_count": 10
+        },
+        {
+          "q": "Q12",
+          "status": "OK",
+          "hot_ms": 38.27,
+          "cold_ms": 45.47,
+          "row_count": 10
+        },
+        {
+          "q": "Q13",
+          "status": "OK",
+          "hot_ms": 48.89,
+          "cold_ms": 52.21,
+          "row_count": 10
+        },
+        {
+          "q": "Q14",
+          "status": "OK",
+          "hot_ms": 40.43,
+          "cold_ms": 40.73,
+          "row_count": 10
+        },
+        {
+          "q": "Q15",
+          "status": "OK",
+          "hot_ms": 24.56,
+          "cold_ms": 25.93,
+          "row_count": 10
+        },
+        {
+          "q": "Q16",
+          "status": "OK",
+          "hot_ms": 61.23,
+          "cold_ms": 61.36,
+          "row_count": 10
+        },
+        {
+          "q": "Q17",
+          "status": "OK",
+          "hot_ms": 5.74,
+          "cold_ms": 9.81,
+          "row_count": 10
+        },
+        {
+          "q": "Q18",
+          "status": "OK",
+          "hot_ms": 102.49,
+          "cold_ms": 100.83,
+          "row_count": 10
+        },
+        {
+          "q": "Q19",
+          "status": "OK",
+          "hot_ms": 1.64,
+          "cold_ms": 6.07,
+          "row_count": 0
+        },
+        {
+          "q": "Q20",
+          "status": "OK",
+          "hot_ms": 12.86,
+          "cold_ms": 37.23,
+          "row_count": 1
+        },
+        {
+          "q": "Q21",
+          "status": "OK",
+          "hot_ms": 11.27,
+          "cold_ms": 46.83,
+          "row_count": 10
+        },
+        {
+          "q": "Q22",
+          "status": "OK",
+          "hot_ms": 63.68,
+          "cold_ms": 104.49,
+          "row_count": 10
+        },
+        {
+          "q": "Q23",
+          "status": "OK",
+          "hot_ms": 38.97,
+          "cold_ms": 100.57,
+          "row_count": 10
+        },
+        {
+          "q": "Q24",
+          "status": "OK",
+          "hot_ms": 5.84,
+          "cold_ms": 14.23,
+          "row_count": 10
+        },
+        {
+          "q": "Q25",
+          "status": "OK",
+          "hot_ms": 7.22,
+          "cold_ms": 17.72,
+          "row_count": 10
+        },
+        {
+          "q": "Q26",
+          "status": "OK",
+          "hot_ms": 5.82,
+          "cold_ms": 14.15,
+          "row_count": 10
+        },
+        {
+          "q": "Q27",
+          "status": "OK",
+          "hot_ms": 49.98,
+          "cold_ms": 76.82,
+          "row_count": 12
+        },
+        {
+          "q": "Q28",
+          "status": "OK",
+          "hot_ms": 116.0,
+          "cold_ms": 219.96,
+          "row_count": 15
+        },
+        {
+          "q": "Q29",
+          "status": "OK",
+          "hot_ms": 17.51,
+          "cold_ms": 24.92,
+          "row_count": 1
+        },
+        {
+          "q": "Q30",
+          "status": "OK",
+          "hot_ms": 30.48,
+          "cold_ms": 30.0,
+          "row_count": 10
+        },
+        {
+          "q": "Q31",
+          "status": "OK",
+          "hot_ms": 31.65,
+          "cold_ms": 32.39,
+          "row_count": 10
+        },
+        {
+          "q": "Q32",
+          "status": "OK",
+          "hot_ms": 78.44,
+          "cold_ms": 71.13,
+          "row_count": 10
+        },
+        {
+          "q": "Q33",
+          "status": "OK",
+          "hot_ms": 114.03,
+          "cold_ms": 120.08,
+          "row_count": 10
+        },
+        {
+          "q": "Q34",
+          "status": "OK",
+          "hot_ms": 113.43,
+          "cold_ms": 112.35,
+          "row_count": 10
+        },
+        {
+          "q": "Q35",
+          "status": "OK",
+          "hot_ms": 18.53,
+          "cold_ms": 25.18,
+          "row_count": 10
+        },
+        {
+          "q": "Q36",
+          "status": "OK",
+          "hot_ms": 20.81,
+          "cold_ms": 53.8,
+          "row_count": 10
+        },
+        {
+          "q": "Q37",
+          "status": "OK",
+          "hot_ms": 12.73,
+          "cold_ms": 27.1,
+          "row_count": 10
+        },
+        {
+          "q": "Q38",
+          "status": "OK",
+          "hot_ms": 11.77,
+          "cold_ms": 26.42,
+          "row_count": 10
+        },
+        {
+          "q": "Q39",
+          "status": "OK",
+          "hot_ms": 45.35,
+          "cold_ms": 96.13,
+          "row_count": 10
+        },
+        {
+          "q": "Q40",
+          "status": "OK",
+          "hot_ms": 9.95,
+          "cold_ms": 17.01,
+          "row_count": 10
+        },
+        {
+          "q": "Q41",
+          "status": "OK",
+          "hot_ms": 9.0,
+          "cold_ms": 13.78,
+          "row_count": 0
+        },
+        {
+          "q": "Q42",
+          "status": "OK",
+          "hot_ms": 7.93,
+          "cold_ms": 13.56,
+          "row_count": 10
+        }
+      ]
+    }
+  }
+}

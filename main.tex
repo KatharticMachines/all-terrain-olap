@@ -1,0 +1,1234 @@
+%% All-Terrain OLAP -- VLDB Experiments, Analysis & Benchmarks paper.
+%% Every measured number in this file is a \N{key} macro from generated/numbers.tex,
+%% which scripts/generate_tables.py writes from the raw JSON files. Do not type results by hand.
+%% Workloads are named in plain English everywhere before \appendix; the raw artifact IDs
+%% appear only in the appendix tables. scripts/verify_numbers.py enforces both rules.
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xspace}
+\usepackage{enumitem}
+\usepackage{listings}
+
+\input{generated/numbers.tex}
+
+\newcommand{\x}{$\times$\xspace}
+\newcommand{\ms}{\,ms\xspace}
+\newcommand{\duck}{DuckDB\xspace}
+\newcommand{\ch}{ClickHouse\xspace}
+\newcommand{\df}{DataFusion\xspace}
+\newcommand{\kuzu}{K\`uzu\xspace}
+\newcommand{\sql}[1]{\texttt{#1}}
+\newcommand{\bigO}{\mathcal{O}}
+\setlist[itemize]{leftmargin=*,topsep=2pt,itemsep=1pt}
+\setlist[enumerate]{leftmargin=*,topsep=2pt,itemsep=1pt}
+\graphicspath{{figures/}}
+\settopmatter{printfolios=true}
+\setlength{\emergencystretch}{3em}
+
+\lstdefinestyle{atsql}{
+  language=SQL,
+  basicstyle=\ttfamily\fontsize{7.2}{8.7}\selectfont,
+  keywordstyle=\bfseries,
+  morekeywords={WITH,RECURSIVE,LIMIT,OVER,CUBE,BIGINT,ASC},
+  commentstyle=\rmfamily\itshape\fontsize{7.6}{8.7}\selectfont,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  upquote=true,
+  frame=lines,
+  framesep=3pt,
+  aboveskip=5pt,
+  belowskip=3pt,
+  xleftmargin=1pt,
+  xrightmargin=1pt,
+  captionpos=b,
+}
+\lstset{style=atsql}
+
+\begin{document}
+
+\title{Beyond the Paved Road: Algorithmic Cliffs, Escape Hatches, and the Two-World Split Tax in Analytical SQL}
+
+\author{Anonymous Author(s)}
+\affiliation{\institution{Submission to the Experiments, Analysis \& Benchmarks track}\city{}\country{}}
+
+\begin{abstract}
+Single-node analytical engines look like a solved problem on TPC-H and ClickBench. Yet standard SQL also
+expresses graph traversals, behavioral funnels, iceberg cubes, interval joins, Pareto skylines, fan-out
+joins and fuzzy string matching, and public benchmarks rarely ask for them. Across \N{freq.parsed}
+parsed statements from six public SQL corpora, \N{freq.offroad.zero5} of \N{freq.offroad.n} such
+primitives occur in 0.0\% of the five human-written and standard corpora.
+
+We introduce All-Terrain OLAP, a benchmark of \N{n.grand} queries that covers this \emph{off-road} SQL
+next to the \emph{paved road}, and run it on DuckDB, ClickHouse and Apache DataFusion. All three
+complete every paved-road query. Off the road they fall off sharp cliffs. Of \N{n.core} core off-road
+queries, \N{core.allfail} defeat every engine at a 30\,s limit, although standalone brute-force programs
+answer each of them in \N{gt.min.ms}\ms to \N{gt.max.s}\,s.
+
+We then measure what practitioners do at the cliff: \N{wa.n} workarounds in four strategies, each
+checked against a SHA-256 reference result. A hand-written SQL rewrite runs in
+\N{wa.C7_02.factorized_cte_duckdb.cmp}--\N{wa.C7_02.factorized_cte_chdb.cmp}\ms on the same three
+engines that fail on the original query, so the cliffs are optimizer and operator blind spots and
+hardware is not the limit. Leaving the engine for a graph DBMS or a Python library costs a
+\emph{two-world split tax}: when the external computation takes under \N{tax.lightms}\ms, moving the
+data takes \N{tax.light.min}\%--\N{tax.light.max}\% of wall-clock time. The cheapest shortcuts fail
+silently. A weighted-sum top-$K$ proxy misses \N{px.C6_01.zloss}\% of a Pareto frontier, and
+ClickHouse's \sql{windowFunnel} drops \N{wf.ROB3.chdb_windowfunnel_strict_inc_only.absrel}\% of
+converting users when one mode flag is omitted.
+\end{abstract}
+
+\maketitle
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Analytical query processing on a single machine has the feel of a solved problem. On
+TPC-H~\cite{tpch} and ClickBench~\cite{clickbench}, the open-source vectorized engines
+DuckDB~\cite{raasveldt2019duckdb}, ClickHouse~\cite{schulze2024clickhouse} and Apache
+DataFusion~\cite{lamb2024datafusion} finish every query in under a second and differ from one another
+by small factors. Two decades of work on vectorized execution, join ordering and columnar
+storage have been tuned against a handful of benchmarks~\cite{tpch,nambiar2006tpcds,leis2015job,clickbench},
+and it shows.
+
+\begin{table}[t]
+\caption{The paved road and off-road analytical SQL at a glance. Engines are DuckDB, ClickHouse and
+DataFusion; all numbers are measured in this paper.}
+\label{tab:overview}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.5cm}p{2.25cm}p{3.3cm}@{}}
+\toprule
+ & \textbf{Paved road} & \textbf{Off-road} \\
+(Section) & TPC-H, ClickBench & \N{n.core} core queries, \N{wa.n} workarounds \\
+\midrule
+\multicolumn{3}{@{}l}{\textsc{Engines on the query as written}} \\
+Share of public SQL (\ref{sec:gap}) & \N{freq.op_agg_any.macro5}\% of statements aggregate &
+  \N{freq.offroad.zero5} of \N{freq.offroad.n} primitives in 0.0\% \\
+Queries completed (\ref{sec:paved}, \ref{sec:core}) & \N{p1.n} of \N{p1.n}, every engine &
+  \N{ok.core.duck}, \N{ok.core.ch} and \N{ok.core.df} of \N{n.core} \\
+No engine completes (\ref{sec:oracle}) & 0 &
+  \N{core.allfail}; brute force: \N{gt.min.ms}\ms to \N{gt.max.s}\,s \\
+Fastest engine (\ref{sec:wins}) & DuckDB on \N{p1.tpch.duck.win}/\N{p1.tpch.n} and
+  \N{p1.cb.duck.win}/\N{p1.cb.n} & DuckDB \N{win.core.duck}, DataFusion \N{win.core.df},
+  ClickHouse \N{win.core.ch} \\
+Slowest vs.\ fastest (\ref{sec:core}) & \N{p1x.cb.ch}--\N{p1x.tpch.df}\x (geomean) &
+  median \N{core.spread.med}\x, up to \N{core.spread.max}\x \\
+\midrule
+\multicolumn{3}{@{}l}{\textsc{Escape hatches at the cliff}} \\
+Hand rewrite (\ref{sec:s1}) & not needed &
+  \N{wa.C7_02.factorized_cte_duckdb.cmp}--\N{wa.C7_02.factorized_cte_chdb.cmp}\ms where the query fails \\
+Time moving data (\ref{sec:s3}) & none &
+  \N{tax.light.min}--\N{tax.light.max}\% if compute is under \N{tax.lightms}\ms \\
+Code size (\ref{sec:overview}) & 1\x &
+  \N{wa.all.locx}\x; \N{cat.python_export_rapidfuzz.locx}\x for fuzzy libraries \\
+Silent wrong answers (\ref{sec:s4}) & no shortcut taken &
+  \N{wf.ROB3.chdb_windowfunnel_strict_inc_only.absrel}\% of users dropped;
+  \N{px.C6_01.zloss}\% of a skyline missed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The same engines accept far more SQL than those benchmarks ask for. Listing~\ref{lst:fanout}a asks
+which rows of a table have at least one partner through a chain of three equi-joins, over four tables
+of 100k, 60k, 40k and 30k rows. Nothing in it is exotic: four tables, three join keys, one
+\sql{DISTINCT}. DuckDB and DataFusion do not finish it in 30 seconds, and ClickHouse exhausts
+\N{cfg.memgib}\,GiB of memory, because each engine builds the join result, 576 billion rows, before
+it removes duplicates. Listing~\ref{lst:fanout}b is the same query after a person has pushed the
+\sql{DISTINCT} below the joins. It returns the same result, hash for hash, in
+\N{wa.C7_02.factorized_cte_duckdb.cmp}\ms in DuckDB, \N{wa.C7_02.factorized_cte_chdb.cmp}\ms in
+ClickHouse and \N{wa.C7_02.factorized_cte_datafusion.cmp}\ms in DataFusion.
+
+\begin{lstlisting}[float=t, label={lst:fanout},
+  caption={The 4-table fan-out distinct join of the benchmark. Form (a) fails in all three engines at
+  30\,s. Form (b) runs in \N{wa.C7_02.factorized_cte_duckdb.cmp}--\N{wa.C7_02.factorized_cte_chdb.cmp}\ms
+  in the same engines and returns the identical result.}]
+-- (a) As an analyst writes it: two timeouts, one out of memory
+SELECT COUNT(*), SUM(val)
+FROM (SELECT DISTINCT r.pk, r.val
+      FROM dr r
+      JOIN dm m ON r.k1 = m.k1
+      JOIN dl l ON m.k2 = l.k2
+      JOIN dn n ON l.k3 = n.k3) AS u;
+-- (b) Hand-written semijoin rewrite: milliseconds
+WITH
+  vk3 AS (SELECT DISTINCT k3 FROM dn),
+  vk2 AS (SELECT DISTINCT l.k2
+          FROM dl l JOIN vk3 n ON l.k3 = n.k3),
+  vk1 AS (SELECT DISTINCT m.k1
+          FROM dm m JOIN vk2 l ON m.k2 = l.k2),
+  u   AS (SELECT DISTINCT r.pk, r.val
+          FROM dr r JOIN vk1 m ON r.k1 = m.k1)
+SELECT COUNT(*), SUM(val) FROM u;
+\end{lstlisting}
+
+We call the constructs that the public benchmarks exercise the \emph{paved road}: scans, filters,
+equi-joins, grouped aggregation and top-$k$. We call standard SQL outside that set \emph{off-road}, and
+the point at which an off-road query's plan stops scaling an \emph{algorithmic cliff}: an answer on a
+small table, a timeout on a slightly larger one.
+
+A team that reaches a cliff does not wait for the next engine release. It rewrites the query by hand,
+moves the data to a graph database, exports it to Python, or swaps in a vendor function or an
+approximation. The last three choices create a \emph{two-world stack}: the analytical engine holds one
+copy of the data, a specialist tool computes on a second copy, and a pipeline connects them. Each
+escape hatch has a price in latency, code and correctness, and no public benchmark reports it.
+
+This paper measures both sides of the cliff. It asks whether public benchmarks cover off-road SQL
+(Section~\ref{sec:gap}), where mainstream engines fall off and why
+(Sections~\ref{sec:design} and~\ref{sec:results}), and what each escape hatch costs in time, code
+and correctness (Section~\ref{sec:escape}). Table~\ref{tab:overview} summarizes the answers. Our
+main findings are the following.
+
+\begin{enumerate}
+\item \textbf{Public benchmarks do not look off the road.} Of \N{freq.offroad.n} off-road primitives,
+\N{freq.offroad.zero5} never occur in the five human-written and standard corpora we audit.
+\item \textbf{The paved road is safe and the off-road is not.} Every engine completes all \N{p1.n}
+TPC-H and ClickBench queries. Of \N{n.core} core off-road queries the engines complete
+\N{ok.core.duck}, \N{ok.core.ch} and \N{ok.core.df} within 30\,s, and \N{core.allfail}
+(\N{core.allfail.pct}\%) defeat all three.
+\item \textbf{The cliffs are optimizer and operator blind spots.} Brute-force programs answer those
+\N{core.allfail} queries in \N{gt.min.ms}\ms to \N{gt.max.s}\,s, and hand rewrites recover
+millisecond latency on the same engines.
+\item \textbf{No engine dominates.} Of the \N{n.total} off-road queries, DuckDB is fastest on
+\N{win.all.duck}, DataFusion on \N{win.all.df} and ClickHouse on \N{win.all.ch}. DataFusion is last on
+both paved-road suites and first on \N{win.core.df} core off-road queries.
+\item \textbf{Leaving the engine incurs a two-world split tax.} When the specialist computes in under
+\N{tax.lightms}\ms, export and ingest take \N{tax.light.min}\%--\N{tax.light.max}\% of the pipeline's
+time, and the workarounds need \N{wa.all.locx}\x the code of the plain queries.
+\item \textbf{Specialists have cliffs of their own.} The graph DBMS is slower than every SQL engine on
+cycle counting and rejects negative edge weights. A bucketed interval join with a badly chosen bucket
+width times out on a query that plain SQL answers in under a second.
+\item \textbf{Cheap shortcuts fail silently.} A vendor funnel function and a ranking proxy return
+plausible numbers in milliseconds, with no error, that are wrong by
+\N{wf.ROB3.chdb_windowfunnel_strict_inc_only.absrel}\% and \N{px.C6_01.zloss}\%.
+\end{enumerate}
+
+\paragraph{Contributions.} (1) A coverage audit of six public SQL corpora and one telemetry dataset.
+(2) All-Terrain OLAP, a benchmark of \N{n.grand} queries with hash-verified results, standalone
+oracles, negative controls and SQL rephrasings, and its results for three engines. (3) A measurement
+study of \N{wa.n} practitioner workarounds, each decomposed into data movement, compute, code size and
+result parity. A script generates every number in this paper from the result files in the artifact.
+
+% =============================================================================
+\section{Why Existing Benchmarks Miss the Cliffs}
+\label{sec:gap}
+
+Engines are tuned against benchmarks. A construct that no benchmark exercises gets no optimizer rule
+and no operator. This section asks how much of standard SQL the public corpora leave unexercised.
+
+\subsection{Corpora and method}
+
+We collected six public SQL corpora from their official repositories (Table~\ref{tab:corpora}): the
+Public BI benchmark derived from Tableau Public workbooks~\cite{publicbi,vogelsgesang2018getreal}, the
+43 ClickBench queries~\cite{clickbench}, the 22 TPC-H and 99 TPC-DS queries as shipped by DuckDB's
+\sql{tpch} and \sql{tpcds} extensions~\cite{tpch,nambiar2006tpcds}, the Join Order
+Benchmark~\cite{leis2015job}, and SQLStorm~\cite{schmidt2025sqlstorm}. We parse each statement with
+DuckDB's \sql{json\_serialize\_sql} and classify it by a structural walk of the syntax tree;
+\N{freq.parsed} of \N{freq.total} statements parse. Detection is syntactic: a construct counts when
+its tree shape is present, so a funnel written through three views would be missed.
+
+\begin{table}[t]
+\caption{SQL corpora in the coverage audit. A language model wrote the SQLStorm statements, so we
+keep that corpus out of all averages over the five human-written and standard corpora.}
+\label{tab:corpora}
+\small
+\input{generated/tab_corpora.tex}
+\end{table}
+
+Two properties of the corpora bound the audit. A large language model generated
+SQLStorm~\cite{schmidt2025sqlstorm}, so we report it in its own column and never pool it with the
+other five. And Redset~\cite{vanrenen2024redset} publishes execution metadata without SQL text: it
+can show how many statements join or aggregate, and it cannot show whether a join is a similarity
+join. We use it as a structural control (Figure~\ref{fig:coverage}b).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_coverage_gap.pdf}
+\Description{Heat map of construct frequency per SQL corpus and a bar chart of Redset SELECT structure.}
+\caption{Coverage audit. (a) Share of parsed statements per corpus that use each construct; the
+vertical rule separates the five human-written and standard corpora from SQLStorm, whose statements
+are model-generated. (b) Structure of sampled \sql{SELECT} executions in Redset; the dataset has no SQL
+text, so off-road primitives cannot be detected in it.}
+\label{fig:coverage}
+\end{figure*}
+
+\subsection{What the corpora contain}
+
+Figure~\ref{fig:coverage}a shows the share of parsed statements that use each construct. The top block
+is the paved road. Averaged with equal weight over the five human-written and standard corpora,
+\N{freq.op_agg_any.macro5}\% of statements aggregate, \N{freq.op_filter_where.macro5}\% filter,
+\N{freq.op_group_by.macro5}\% group, \N{freq.op_join_equi.macro5}\% contain an equi-join and
+\N{freq.op_topk_order_limit.macro5}\% are top-$k$.
+
+The bottom block lists nine off-road primitives. In the five human-written and standard corpora,
+\N{freq.offroad.zero5} of the nine occur in 0.0\% of statements: recursive reachability, funnels and
+sequence matching, aggregates of products over joins, interval overlap, skyline dominance, and
+similarity joins. The similarity-join detector matches no statement in any of the six corpora.
+\sql{CUBE}, \sql{ROLLUP} and \sql{GROUPING SETS} appear only in TPC-DS
+(\N{freq.offroad_cube_rootcause.tpcds}\%), and so do cyclic multi-way joins
+(\N{freq.offroad_cyclic_join.tpcds}\%). A naive table-pair cycle test flags most of JOB as cyclic, but
+JOB repeats transitive equalities on a single join variable, and a hypergraph test over tables and
+variables classifies \N{freq.offroad_cyclic_join.job_imdb}\% of JOB as cyclic. Thresholded \sql{HAVING}
+is the one off-road primitive with real presence (\N{freq.offroad_having_threshold.macro5}\%).
+SQLStorm differs in one respect: \N{freq.offroad_recursive_reachability.sqlstorm}\% of its statements
+use \sql{WITH RECURSIVE}, against 0.0\% in every other corpus.
+
+Redset samples executions from provisioned and serverless Redshift
+instances~\cite{vanrenen2024redset}. In our sample of \N{redset.provisioned.n} provisioned executions,
+\N{redset.provisioned.selpct}\% are \sql{SELECT}; of those, \N{redset.provisioned.agg}\% aggregate,
+\N{redset.provisioned.join}\% join and \N{redset.provisioned.join3}\% have three or more joins. The
+median \sql{SELECT} takes \N{redset.provisioned.p50}\ms and the 99th percentile
+\N{redset.provisioned.p99s}\,s. The serverless sample (\N{redset.serverless.n} executions) is more
+join-heavy (\N{redset.serverless.join}\% of \sql{SELECT}s). Redset shows a long latency tail and cannot say which statements populate it.
+
+\subsection{Implication: a self-reinforcing blind spot}
+
+The audit supports one claim: the public corpora that engines are tuned against do not exercise these
+primitives. Coverage is not demand, and the audit cannot separate absent demand from demand that is
+suppressed because the queries time out. Two observations justify measuring the primitives anyway.
+They are standard: \sql{CUBE}, recursive common table expressions and correlated \sql{NOT EXISTS} are
+in the SQL standard, and the string-distance functions ship in DuckDB and ClickHouse. And vendors
+already ship partial answers: ClickHouse's \sql{windowFunnel} aggregate~\cite{windowfunnel}, the
+inequality join in DuckDB~\cite{khayyat2015iejoin}, graph extensions and graph systems over relational
+data~\cite{tenwolde2023duckpgq,feng2023kuzu}, and graph pattern matching in the SQL
+standard~\cite{deutsch2022gql}.
+
+The gap can sustain itself. A primitive that is missing from the benchmarks receives no optimizer
+work, queries that use it are slow, analysts move them to other tools, and the next workload trace,
+and the benchmark derived from it, omit the primitive again. Measuring off-road SQL directly breaks
+the loop.
+
+% =============================================================================
+\section{The All-Terrain OLAP Benchmark}
+\label{sec:design}
+
+All-Terrain OLAP has \N{n.grand} queries in two tracks. The \emph{paved-road track} is the 22 TPC-H
+queries at scale factor 10 and the 43 ClickBench queries on a 10M-row subset of the \sql{hits} table.
+The \emph{off-road track} has \N{n.total} queries in four groups: \N{n.core} core off-road queries,
+\N{n.reph} SQL rephrasings, \N{n.ctrl} negative controls and \N{n.chal} incumbent-strength queries.
+Appendix~\ref{app:tasks} lists every query.
+
+\subsection{Design principles}
+
+\begin{itemize}
+\item \textbf{Two tracks, one protocol.} Both tracks run with the same thread count and timing
+protocol, so an engine cannot buy off-road speed with paved-road speed unnoticed.
+\item \textbf{SQL in, rows out.} Every query is one SQL statement with no hints, indexes, sort keys or
+custom API. We call this the \emph{flat SQL} form.
+\item \textbf{Each engine speaks its own dialect.} Function names and join syntax are translated per
+engine (for example \sql{editDistanceUTF8} and \sql{WITH CUBE} in ClickHouse); semantics are not.
+\item \textbf{Vendor fast paths are workarounds.} A function such as \sql{windowFunnel} exists in
+one engine and has its own semantics. Section~\ref{sec:escape} measures it against the reference; it
+never replaces flat SQL in the engine results.
+\item \textbf{Exact parity and standalone oracles.} Off-road results are compared by a canonical
+SHA-256 hash over the result rows. When no engine completes a query, a separate program that uses no
+database engine supplies the reference (Section~\ref{sec:correctness}).
+\item \textbf{Unsupported is not slow.} A query that an engine cannot express is counted and excluded
+from that engine's averages. It is never scored as a timeout.
+\end{itemize}
+
+\subsection{The eight off-road classes}
+\label{sec:classes}
+
+The \N{n.core} core queries fall into eight classes. Each is an analytical question that practitioners
+ask, written the way SQL lets them ask it.
+
+\emph{Cyclic joins} count directed triangles and cycles of length four to seven with multi-way
+self-joins over SNAP graphs~\cite{snap}; fraud-ring analyses have this shape. \emph{Recursive
+traversal} computes reachability from 128 seed nodes and the hop-bounded minimum distance from one
+node (the ``blast radius'' of a compromised account) with \sql{WITH RECURSIVE}. \emph{Behavioral
+funnels} count the users or event paths that complete three or four steps in order, each within ten
+minutes of the previous one, as self-joins on the user key over 10M click events. \emph{Iceberg
+cubes} run \sql{GROUP BY CUBE} over five to eight columns, as root-cause dashboards do; two keep only
+the groups above a count threshold. \emph{Interval joins}
+count overlapping pairs of sessions. \emph{Skylines and dominance} select the rows that no other row
+beats on every dimension, with \sql{NOT EXISTS}, and include a two-dimensional band join and a
+three-dimensional dominance count. \emph{Fan-out joins} compute distinct counts and sums of products
+over joins that multiply rows, as in Listing~\ref{lst:fanout}; BI semantic layers and covariance
+computations over normalized data generate them. \emph{Fuzzy joins} match strings under Levenshtein
+distance, Damerau--Levenshtein distance and character-set Jaccard similarity, the core of
+deduplication.
+
+For each class an algorithm with a better asymptotic bound than the textbook plan is known
+(Section~\ref{sec:related}). That is the selection criterion, and it is a bias
+(Section~\ref{sec:threats}).
+
+\subsection{Rephrasings, negative controls and incumbent-strength queries}
+
+\paragraph{SQL rephrasings (\N{n.reph} queries).} The same question can be written in more than one
+SQL shape: a band with \sql{BETWEEN} instead of \sql{ABS}, a triangle with a temporal order on its
+edges, a funnel with a total-span window instead of adjacent-step gaps, a per-category skyline, a cube
+over string columns, and a three-table join with seven aggregates. The last one repeats the 3-table
+covariance join of the core group on the same tables. The two never enter the same average, and we
+use the pair as a repeatability check.
+
+\paragraph{Negative controls (\N{n.ctrl} queries).} Each control moves the parameter that drives the
+cost of a core primitive to an easy extreme, where flat SQL should stay fast: strings of length four
+under a distance bound of two, cube thresholds that prune almost nothing, a two-hop recursion, a
+funnel on a rare event type, a plain range filter, a skyline with \N{ans.NC08.pct}\% of the points on
+the frontier, a fuzzy join in which \N{ans.NC09.pct}\% of the pairs match, and a funnel in which ten
+user keys hold a million events.
+
+\paragraph{Incumbent-strength queries (\N{n.chal} queries).} An exact sliding median, an \sql{ASOF}
+join, a JSON unnest-and-join and a multi-pattern regular-expression classification over 10M rows are
+demanding statements for which the engines already ship dedicated operators or functions. They check
+that the benchmark is not built only from queries that engines handle badly.
+
+\subsection{Data, hardware and engines}
+\label{sec:hardware}
+
+Real data are the 10M-row ClickBench \sql{hits} subset, tables derived from it (session intervals,
+per-user profiles, distinct URLs and search phrases), and four SNAP graphs~\cite{snap}
+(\textit{soc-Epinions1}, \textit{wiki-Vote}, \textit{email-Eu-core}, \textit{soc-sign-bitcoin-otc}).
+Synthetic data are the product catalogs and point sets of the skyline class, the dense interval
+lattice, all tables of the fan-out class, and most controls. Closed-form expressions over
+\sql{range()} generate them, so they are reproducible and also regular. Samples are taken with a
+total order, so every run selects the same rows.
+
+All runs use Intel Xeon Gold 6444Y nodes of one academic cluster, with \N{cfg.threads} threads and
+64\,GB of memory per job, and one process per (engine, query) pair or workaround. The engine runs and
+the workaround runs executed on two nodes with the same CPU model and cache hierarchy. We run
+official release binaries only: the \texttt{duckdb} \N{pkg.duckdb} wheel from PyPI,
+chDB~\N{pkg.chdb}~\cite{chdb}, which embeds ClickHouse 26.11 in-process, and the \texttt{datafusion}
+\N{pkg.datafusion} wheel.
+
+Each engine reads the default layout that a Parquet export gives it, with no sort key and no tuning,
+and \duck and \ch run under a \N{cfg.memgib}\,GiB memory limit off-road. Appendix~\ref{app:config}
+gives the layouts and limits.
+
+\subsection{Timing and aggregation}
+\label{sec:timing}
+
+Each process opens the database, executes the statement once and then three more times; we report
+the \emph{hot} time, the median of the three. When the first run exceeds 3\,s off-road (5\,s on the
+paved road) a single hot run is taken. A run that exceeds the timeout (\N{cfg.timeout}\,s off-road,
+\N{p1.timeout}\,s on the paved road) is a \emph{timeout}; a memory-limit error or an abort is
+\emph{out of memory}; a statement the engine rejects is \emph{unsupported}. There is one measurement
+per (engine, query) pair, and we do not report variance. One pair indicates its size: the 3-table
+covariance join and its repeat run differ by \N{rep.duck.pct}\% for \duck, \N{rep.ch.pct}\% for \ch
+and \N{rep.df.pct}\% for \df. Differences of a few percent are not
+significant~\cite{mytkowicz2009wrongdata,raasveldt2018fair}; the effects reported here are large
+factors and status changes.
+
+Latencies are summarized by geometric means~\cite{fleming1986geomean}. A single mean cannot represent
+a group on which engines fail, so we report three and print the status counts next to them. The
+\emph{completed} mean covers the queries one engine completes; it is not comparable across engines,
+because each engine drops a different set of hard queries. The \emph{common} mean covers exactly the
+queries all three engines complete. The \emph{penalized} mean sets each timeout and out-of-memory
+failure to 30{,}000\ms and excludes unsupported queries; its value depends on the timeout.
+
+\subsection{Correctness}
+\label{sec:correctness}
+
+\paragraph{Exact result hashing.} For every off-road query and every engine, the result rows are
+rendered to a canonical text form (integers verbatim, floating-point values with six decimals,
+\sql{NULL} as a distinct token), sorted unless the statement has a total \sql{ORDER BY}, and hashed
+with SHA-256. The reference hash is the one from \duck when it completes (\N{audit.viaduckdb}
+queries), and every other engine that completes a query must match it. Of \N{parity.cells} (query,
+engine) cells, \N{parity.completed} complete and all \N{parity.exact} match; the rest are
+\N{parity.to} timeouts, \N{parity.oom} out-of-memory failures and \N{parity.uns} unsupported
+statements.
+
+\paragraph{Standalone oracles.} No engine completes \N{gt.n} of the core queries, so differential
+testing~\cite{mckeeman1998differential,slutz1998rags} has no reference for them. For these we wrote
+separate programs that use no database engine: all-pairs dynamic programming in C++17 with OpenMP for
+the five fuzzy joins, a two-pointer count for the four-step funnel, and short Python programs for the
+bounded shortest-path and semijoin queries (Table~\ref{tab:zero}). The oracle hash is the reference
+for these \N{audit.viaoracle} queries. The oracles are not timed competitors: each is a loop over one
+query's data and parses no SQL.
+
+\paragraph{The paved road is checked more weakly.} The paved-road track stores a row count and a sum
+of numeric cells per query, so we report its latencies without a claim of verified result
+equivalence. Section~\ref{sec:paved} states where the digests differ.
+
+% =============================================================================
+\section{Paved Road vs.\ Off-Road Performance}
+\label{sec:results}
+
+This section first confirms the conventional picture on the paved road. It then leaves the road, shows
+where each engine falls off, and isolates the cause.
+
+\subsection{On the paved road, every engine finishes}
+\label{sec:paved}
+
+\begin{table}[t]
+\caption{The paved road: hot latency on TPC-H (scale factor 10) and ClickBench (10M rows). ``Done''
+counts completed queries; ``Fastest on'' counts queries on which the engine has the lowest latency.}
+\label{tab:track1}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_track1.tex}
+\end{table}
+
+All three engines complete all \N{p1.n} queries (Table~\ref{tab:track1}, Figure~\ref{fig:cliffs}a).
+\duck leads both suites, with a geometric mean of \N{p1.tpch.duck.gm}\ms on TPC-H and
+\N{p1.cb.duck.gm}\ms on ClickBench. \ch on MergeTree has geometric means of \N{p1.tpch.ch.gm}\ms and
+\N{p1.cb.ch.gm}\ms, and \df on Parquet \N{p1.tpch.df.gm}\ms and \N{p1.cb.df.gm}\ms. By geometric mean
+\ch is \N{p1x.tpch.ch}\x and \df \N{p1x.tpch.df}\x slower than \duck on TPC-H, and \N{p1x.cb.ch}\x and
+\N{p1x.cb.df}\x on ClickBench. \duck is the fastest engine on all \N{p1.tpch.duck.win} TPC-H queries
+and on \N{p1.cb.duck.win} ClickBench queries; \ch is fastest on the other \N{p1.cb.ch.win}. The ratios
+include the layout choices of Section~\ref{sec:hardware}, in particular the absence of a ClickHouse
+sort key and the Parquet decoding in \df. Two disclosures apply. The \duck and \df digests agree on
+all \N{p1.tpch.df.agree} TPC-H queries and on \N{p1.cb.df.agree} of \N{p1.cb.n} ClickBench queries;
+the other \N{p1.cb.df.ndiff} apply \sql{LIMIT} to tied or unordered rows or differ in the sixth
+significant digit. \ch row counts match \duck on all ClickBench queries and on
+\N{p1.tpch.ch.rowmatch} of \N{p1.tpch.n} TPC-H queries; the exception is \N{p1.tpch.ch.rowdiff}
+rows (Appendix~\ref{app:config}).
+
+The ranking is stable, the factors are single digits, and nothing fails. This is the picture that
+makes single-node analytics look solved.
+
+\subsection{Off the road, the engines fall off cliffs}
+\label{sec:core}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_incumbent_cliffs.pdf}
+\Description{Bar charts of paved-road geometric means, off-road geometric means per class with failure counts, and the share of queries on which each engine is fastest.}
+\caption{The three engines on and off the paved road. (a) Paved-road geometric means; every query
+completes. (b) The \N{n.core} core off-road queries: geometric mean over the completed queries of each
+class. Labels count timeouts and out-of-memory failures (F) and unsupported statements (U); a dashed
+outline means the engine completes no query of the class. (c) Queries on which each engine is the
+fastest, per query group.}
+\label{fig:cliffs}
+\end{figure*}
+
+Figure~\ref{fig:cliffs}b shows the off-road results, and Tables~\ref{tab:summary}
+and~\ref{tab:class} in the appendix give them by query group and by class.
+
+\paragraph{Completion.} Under a 30\,s limit \duck completes \N{ok.core.duck} of the \N{n.core} core
+queries (\N{to.core.duck} timeouts). \ch completes \N{ok.core.ch} (\N{to.core.ch} timeouts,
+\N{oom.core.ch} out of memory, \N{uns.core.ch} unsupported). \df completes \N{ok.core.df}
+(\N{to.core.df} timeouts, \N{oom.core.df} out of memory, \N{uns.core.df} unsupported). The unsupported
+statements are the recursive CTE with \sql{UNION} deduplication in \ch, which accepts only
+\sql{UNION ALL}, and the Damerau--Levenshtein and string-Jaccard functions in \df. At least one engine
+fails on \N{core.anyfail} of the \N{n.core} queries, and all three fail on \N{core.allfail}.
+
+\paragraph{Latency and spread.} The completed geometric means are \N{gm.core.duck}\ms for \duck,
+\N{gm.core.ch}\ms for \ch and \N{gm.core.df}\ms for \df, each over a different query set. On the
+\N{common.core.n} queries all three complete they are \N{common.core.duck.gm}, \N{common.core.ch.gm}
+and \N{common.core.df.gm}\ms. With failures penalized at 30\,s they are \N{pen.core.duck},
+\N{pen.core.ch} and \N{pen.core.df}\ms. The paved-road order (\duck, \ch, \df) does not carry over: \df
+is ahead of \ch on all three measures. The choice of engine, a small factor on the paved road, is an
+order of magnitude here. On the \N{common.core.n} commonly completed queries the ratio of slowest to
+fastest engine has a median of \N{core.spread.med}, is at least 10 on \N{core.spread.ge10} queries and
+reaches \N{core.spread.max} on the dense interval-overlap join, where \duck takes
+\N{ms.C5_03.duck}\ms and \ch \N{ms.C5_03.ch}\ms.
+
+\paragraph{Classes.} The cliffs differ by class (Figure~\ref{fig:cliffs}b). Fuzzy joins are a wall:
+no engine completes any of the five. The query
+\begin{lstlisting}[frame=none, aboveskip=3pt, belowskip=3pt]
+SELECT COUNT(*) FROM urls a JOIN urls b
+  ON a.id < b.id AND levenshtein(a.s, b.s) <= 2;
+\end{lstlisting}
+times out on 10,000 distinct URLs in every engine, because each plan evaluates the distance function
+on every pair of a nested-loop join. Funnels are where \ch is strongest (\N{class.3.ch.gm}\ms against
+\N{class.3.duck.gm} and \N{class.3.df.gm}\ms on the three funnels that complete), yet no engine
+completes the four-step funnel, whose answer is \N{ans.C3_02} paths. Iceberg cubes and interval joins
+are where \duck is strongest; it is the only engine to finish the 8-column iceberg cube
+(\N{ms.C4_02.duck}\ms). Fan-out joins are where \df is strongest (\N{class.7.df.gm}\ms against
+\N{class.7.duck.gm} and \N{class.7.ch.gm}\ms on the two queries that complete). Recursive traversal
+fails once for every engine, on the 5-hop blast radius of Listing~\ref{lst:blast}.
+
+\subsection{Eight queries defeat every engine, and hardware is not the reason}
+\label{sec:oracle}
+
+\begin{table*}[t]
+\caption{The \N{gt.n} core queries that no engine completes within 30\,s (TO = timeout, OOM = out of
+memory, n/s = unsupported), the standalone oracle that supplies the reference result, and the fastest
+workaround of Section~\ref{sec:escape} whose result has the same SHA-256 hash. The fuzzy-join oracles
+compare all pairs. Oracle times are single wall-clock measurements of query-specific programs.}
+\label{tab:zero}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_zero.tex}
+\end{table*}
+
+Table~\ref{tab:zero} lists the \N{core.allfail} queries without a finisher. If they were too large
+for the machine, no program could answer them quickly. Each one has a short exact computation: the
+oracles take between \N{gt.min.ms}\ms and \N{gt.max.s}\,s, and \N{gt.sub1s} of the \N{gt.n} finish in
+under a second on the same cluster.
+
+\begin{lstlisting}[float=t, label={lst:blast},
+  caption={The 5-hop blast radius: minimum distance from one node to every node within five hops.
+  All three engines fail; a Python oracle answers in \N{gt.C2_02.ms}\ms.}]
+WITH RECURSIVE r(v, d, hop) AS (
+  SELECT CAST(160 AS BIGINT) AS v, CAST(0 AS BIGINT) AS d,
+         CAST(0 AS INTEGER) AS hop
+  UNION ALL
+  SELECT e.dst, r.d + e.w, r.hop + 1
+  FROM r JOIN snap_eucore e ON r.v = e.src
+  WHERE r.hop < 5)
+SELECT COUNT(*), SUM(md)
+FROM (SELECT v, MIN(d) AS md FROM r GROUP BY v) AS sub;
+\end{lstlisting}
+
+The recursive CTE of Listing~\ref{lst:blast} uses \sql{UNION ALL}, the form that carries a distance
+column, so it holds one row per walk, and the number of walks grows geometrically with the hop bound.
+A five-round Bellman--Ford relaxation in interpreted Python keeps one distance per node and finishes
+in \N{gt.C2_02.ms}\ms. The oracle for the four-step funnel counts \N{ans.C3_02} paths in
+\N{gt.C3_02.ms}\ms with a two-pointer dynamic program, without enumerating them. The oracle for the
+4-table fan-out distinct join is a hash-set semijoin in interpreted Python (\N{gt.C7_02.ms}\ms). The
+fuzzy-join oracles are brute force over all pairs; they finish because the inner loop is compiled and
+runs on 16 threads.
+
+The 30\,s timeouts are therefore a property of the plans the engines choose and the operators they
+have. The machine allows an answer in seconds or less, and Section~\ref{sec:s1} shows that for the
+fan-out join the engine's own operators suffice once a person chooses the plan.
+
+\subsection{No engine dominates}
+\label{sec:wins}
+
+Figure~\ref{fig:cliffs}c counts the fastest engine per query. Over all \N{n.total} off-road queries
+\duck is fastest on \N{win.all.duck}, \df on \N{win.all.df} and \ch on \N{win.all.ch};
+\N{win.all.none} have no finisher. \ch is fastest on the unpruned
+5-column cube (\N{ms.C4_04.ch}\ms), the JSON unnest-and-join (\N{ms.CH03.ch}\ms), the
+regular-expression classification over 10M rows (\N{ms.CH04.ch}\ms), two low-threshold cubes among the
+controls, and three of the four core funnels. \duck is fastest on the sliding median
+(\N{ms.CH01.duck}\ms), the \sql{ASOF} join (\N{ms.CH02.duck}\ms), the 6-column, 8-column and
+root-cause cubes, and one cube control. \df is fastest on the triangle count (\N{ms.C1_01.df}\ms), the
+4-hop signed shortest path (\N{ms.C2_03.df}\ms), the keyed session-overlap join
+(\N{ms.C5_02.df}\ms), the 2D product skyline (\N{ms.C6_01.df}\ms), the 3-table grouped distinct count
+(\N{ms.C7_01.df}\ms), the 3-table covariance join (\N{ms.C7_03.df}\ms), and four of the six
+rephrasings. An engine choice made on the paved road does not predict the off-road: \df is last on
+both paved-road suites and fastest on \N{win.core.df} core off-road queries.
+
+\subsection{How the cliffs scale}
+\label{sec:sweeps}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_scaling_cliffs.pdf}
+\Description{Five log-scale panels of latency against input size for three engines: 6-cycle count, blast radius by hop bound, 3-step funnel, 8-column cube, and fuzzy self-join.}
+\caption{Scaling curves of the three engines on five off-road query shapes, from a separate sweep
+study (Section~\ref{sec:sweeps}). A cross is a measured timeout or memory failure; a plus is a point
+not run because a smaller point of the same curve had failed.}
+\label{fig:scaling}
+\end{figure*}
+
+The benchmark measures each query at one size. Figure~\ref{fig:scaling} plots \N{sw.points} points on
+\N{sw.curves} curves from a separate sweep study on the same hardware. Its rows must not be mixed with the tables above: the study used a different memory limit and
+a tolerance-based result check (Appendix~\ref{app:config}), and \N{sw.skipped} of the \N{sw.cells}
+engine-points were not run because a smaller point of the same curve had failed.
+
+The curves show three behaviors. \emph{Geometric growth:} with the hop bound $H$ from 2 to 4 the
+blast-radius recursion goes from \N{sw.Blast_H2.duck} to \N{sw.Blast_H4.duck}\ms in \duck, and at
+$H=5$ \duck times out and \ch and \df exceed memory. One more hop separates an interactive answer
+from none. \emph{Quadratic growth:} on the fuzzy self-join, quadrupling the input from 500 to 2,000
+strings multiplies latency by \N{sw.fuzzy.duck.growth} in \duck and \N{sw.fuzzy.df.growth} in \df; both
+time out at 5,000 strings and \ch at 10,000. \emph{Linear growth with different limits:} on the
+8-column iceberg cube \duck scales to 10M rows (\N{sw.Cube8D_hits.duck}\ms), \df aborts at 10M and \ch
+times out at 3M; on the 3-step funnel all three reach 10M rows, with \ch an order of magnitude below
+the other two.
+
+\subsection{Rephrasings, negative controls and incumbent-strength queries}
+\label{sec:controls}
+
+\paragraph{The same question in a different SQL shape changes the outcome.} \duck completes all
+\N{n.reph} rephrasings, \ch and \df \N{ok.reph.ch} each. Writing the 2D band join with \sql{BETWEEN}
+instead of \sql{ABS} speeds \duck up from \N{ms.C6_05.duck} to \N{ms.ROB1.duck}\ms and slows \ch down
+from \N{ms.C6_05.ch} to \N{ms.ROB1.ch}\ms. Replacing two adjacent-step windows in the 3-step funnel
+by one total-span window takes \df from \N{ms.C3_03.df} to \N{ms.ROB3.df}\ms while \duck stays at
+\N{ms.ROB3.duck}\ms. The iceberg cube over string keys completes only in \duck
+(\N{ms.ROB5.duck}\ms). An analyst would consider each of these edits cosmetic.
+
+\paragraph{Negative controls stay fast, with two exceptions.} \duck and \ch complete all \N{n.ctrl}
+controls and \df completes \N{ok.ctrl.df}. Moving the cost parameter removes most cliffs: the fuzzy
+join on 2,000 short strings takes \N{ms.NC01.df}--\N{ms.NC01.ch}\ms and the 2-hop blast radius
+\N{ms.NC05.duck}--\N{ms.NC05.ch}\ms. Two controls show a cliff that moved. The fuzzy join in which
+\N{ans.NC09.pct}\% of pairs match takes \N{ms.NC09.df}--\N{ms.NC09.duck}\ms on 2,000 by 2,000
+strings. The hot-key funnel takes \N{ms.NC10.duck}\ms in \duck and \N{ms.NC10.ch}\ms in \ch and times
+out in \df on one million events: the events per key set its cost, and the table is small.
+
+\paragraph{Where an operator exists, unusual SQL is fast.} On the \N{n.chal} incumbent-strength
+queries the engines are close: completed geometric means of \N{gm.chal.duck}, \N{gm.chal.ch} and
+\N{gm.chal.df}\ms, with one unsupported statement (\df rejects the \sql{ASOF} join syntax). These
+statements are unusual by paved-road standards, and all are answered in tens to hundreds of
+milliseconds.
+Off-road therefore does not mean unusual syntax. It means that the operator or the rewrite is absent,
+and a paved-road number does not reveal where.
+
+% =============================================================================
+\section{What Practitioners Do at the Cliff}
+\label{sec:escape}
+
+A team that reaches a cliff has four options that do not involve changing the engine: rewrite the SQL
+by hand, move the data to a graph DBMS, export it to Python and C++ libraries, or accept a vendor
+dialect function or an approximation. We implemented each option where it applies and measured
+\N{wa.n} workarounds over \N{wa.tasks} queries in all \N{wa.classes} classes.
+
+\subsection{Protocol and overview}
+\label{sec:overview}
+
+Each workaround starts from the same DuckDB database file or Parquet export as the flat-SQL runs,
+uses the same thread count and limits, and is measured in four dimensions. \emph{Export and ingest}
+is the wall-clock time from opening the source database to the point at which the specialist can
+start computing: Parquet export, schema definition and \sql{COPY} for the graph DBMS; transfer of
+columns to NumPy arrays or Python strings and construction of a sparse matrix or graph object for the
+libraries. It is measured once, and it is zero for a rewrite that stays in the engine. \emph{Compute}
+is the specialist's work, timed with the same cold-then-three-hot protocol as flat SQL; the 30\,s
+limit applies to each phase. \emph{End to end} is export and ingest plus hot compute, which a pipeline
+pays on every run unless it maintains a second copy of the data. \emph{Lines
+of code} counts the non-blank, non-comment lines of the workaround (SQL, Cypher with schema and load
+statements, or Python) against the same count for the flat statement; library code is not counted.
+
+Every workaround result is hashed with the canonical procedure of Section~\ref{sec:correctness} and
+compared with the reference hash of its query. Before the run, each workaround was assigned one of
+three expectations: \emph{exact}, \emph{expected divergence} (a dialect function whose documented
+semantics differ from the query) or \emph{proxy} (an approximation, audited for recall).
+
+\begin{table*}[t]
+\caption{The \N{wa.n} workaround evaluations by strategy. ``Diverges'' are dialect-function variants
+with different documented semantics; ``Proxy'' are approximations. The last three columns compare the
+end-to-end time of each exact workaround (export, ingest and compute) with the fastest engine on the
+flat statement; ``only finisher'' means no engine completes the flat statement.}
+\label{tab:strategy}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_strategy.tex}
+\end{table*}
+
+Of the \N{wa.n} workarounds, \N{wa.ok} complete, \N{wa.to} time out and the specialist system rejects
+\N{wa.uns}. Of the \N{wa.ok} completed, \N{wa.exact} match the reference hash, \N{wa.div} are
+dialect variants whose divergence we expected and quantify, and \N{wa.proxy} are approximations. No
+workaround expected to be exact mismatches (Table~\ref{tab:strategy}; Appendix~\ref{app:wa} lists
+every evaluation).
+
+An escape hatch is not reliably an improvement: of the \N{wa.exact} exact workarounds, \N{wa.all.faster} are faster end to end than the fastest engine on the flat
+statement, \N{wa.all.slower} are slower, and \N{wa.all.only} are the only route to an answer. And
+the cliffs of Section~\ref{sec:oracle} are passable: of the \N{core.allfail} queries no engine
+completes, \N{zero.solved} have an exact workaround, with end-to-end times from \N{zero.best.min}\ms
+to \N{zero.best.max}\ms (Table~\ref{tab:zero}). The four-step funnel has none in our suite, because
+the dialect function cannot express a path count and we did not port the NumPy funnel program to four
+steps.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_escape_hatches.pdf}
+\Description{Top: dot plot of flat SQL latency per engine against workaround end-to-end latency for 29 workarounds in eight classes, with a stacked bar of export versus compute share and lines of code. Bottom: bar charts of proxy recall, windowFunnel count ratios, bucket width sensitivity and lines-of-code ratios.}
+\caption{Escape hatches. Top: \N{fig3.rows} exact workarounds across the eight classes. (a) Hot
+latency of the flat statement in each engine (hollow markers on the dotted line are timeouts or
+out-of-memory failures; an unsupported statement has no marker) and end-to-end latency of the
+workaround (black dot). (b) Share of the workaround's time spent on export and ingest. (c) Lines of
+code, flat statement $\rightarrow$ workaround. Bottom: quantified traps. (d) Recall of the true
+skyline by a weighted-sum top-$K$ proxy. (e) Users returned by \sql{windowFunnel} relative to the
+true count. (f) Bucket and grid rewrites against the width parameter; dashed lines are the flat
+statement of the same color, crosses are timeouts. (g) Workaround code size relative to the flat
+statement, by tool.}
+\label{fig:hatches}
+\end{figure*}
+
+\subsection{Strategy 1: rewrite the SQL by hand inside the same engine}
+\label{sec:s1}
+
+The first strategy keeps the data where it is and changes the statement. It has no export cost, and
+it isolates one question: can the engine's existing operators answer the query quickly if a person
+chooses the plan? Of \N{st.S1.n} evaluations, \N{st.S1.exact} are exact and \N{st.S1.to} time out.
+
+\begin{table}[t]
+\caption{Manual rewrites inside the same engine: hot latency of the flat statement and of the
+rewrite. A factor with $>$ is a lower bound from the 30\,s limit. LOC is lines of code, flat
+$\rightarrow$ rewrite.}
+\label{tab:rewrite}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_rewrite.tex}
+\end{table}
+
+\paragraph{Semijoin and pre-aggregation rewrites.} The flat plan of a fan-out join builds the join
+result and then deduplicates or sums it. The rewrite does the algebra first
+(Table~\ref{tab:rewrite}). For the 4-table fan-out distinct join it is the chain of
+\sql{SELECT DISTINCT} semijoin CTEs in Listing~\ref{lst:fanout}b, linear in the input
+tables~\cite{yannakakis1981acyclic}. For the 3-table covariance join, which sums products of columns
+from three tables, each table is first aggregated to counts and sums per join
+key~\cite{olteanu2015factorised,schleich2016factorized}. The effect is the largest in the study, in
+all three engines. On the 4-table fan-out distinct join the flat statement times out in \duck and
+\df and exhausts memory in \ch; the rewrite runs in \N{wa.C7_02.factorized_cte_duckdb.cmp},
+\N{wa.C7_02.factorized_cte_chdb.cmp} and \N{wa.C7_02.factorized_cte_datafusion.cmp}\ms, in
+\N{wa.C7_02.factorized_cte_duckdb.loc} lines against \N{wa.C7_02.factorized_cte_duckdb.locflat} as
+formatted in the artifact. On the 3-table covariance join the rewrite runs in
+\N{wa.C7_03.factorized_cte_duckdb.cmp}, \N{wa.C7_03.factorized_cte_chdb.cmp} and
+\N{wa.C7_03.factorized_cte_datafusion.cmp}\ms, between \N{c7.C7_03.x.min}\x and
+\N{c7.C7_03.x.max}\x faster than the flat statement in the same engine.
+
+No operator is missing here. Each engine has the hash joins and aggregates that the rewrite needs,
+and none derives the rewrite. This is the clearest evidence in the study that these cliffs are an
+optimizer gap: same engine, same data, same result, identical hardware, and a latency that differs
+by more than \N{wa.C7_02.factorized_cte_chdb.xlower}\x on the distinct join.
+
+\paragraph{Apriori cubes.} An iceberg cube keeps only the groups above a count threshold. A value that
+is infrequent on its own cannot appear in a frequent group~\cite{agrawal1994apriori,beyer1999buc}, so a
+two-pass statement first finds the frequent values of every column, replaces all other values by a
+sentinel, cubes the reduced table and removes the sentinel groups. In \duck the rewrite is
+\N{apriori.x.min}\x to \N{apriori.x.max}\x faster on the 10M-row cubes:
+\N{wa.C4_01.apriori_sql_duckdb.selfflat} to \N{wa.C4_01.apriori_sql_duckdb.cmp}\ms on the 6-column
+cube, \N{wa.C4_02.apriori_sql_duckdb.selfflat} to \N{wa.C4_02.apriori_sql_duckdb.cmp}\ms on the
+8-column cube and \N{wa.ROB5.apriori_sql_duckdb.selfflat} to \N{wa.ROB5.apriori_sql_duckdb.cmp}\ms on
+the string-key cube. It costs \N{apriori.loc.min} to \N{apriori.loc.max} lines against
+\N{wa.C4_01.apriori_sql_duckdb.locflat} and one hand-chosen sentinel literal per column. If a real
+value ever equals a sentinel, the result is wrong without an error.
+
+\begin{table}[t]
+\caption{Bucket and grid rewrites in DuckDB against the flat statement in DuckDB. Interval joins use
+time buckets of width $B$; the band join (radius 25) uses a grid of cell width $G$.}
+\label{tab:bucket}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_bucket.tex}
+\end{table}
+
+\paragraph{Buckets and grids: the bucket-width cliff.} The standard manual treatment of an overlap or
+band join is to hash both sides into buckets and join on the bucket~\cite{dewitt1991nonequi}. It has
+one free parameter, and Table~\ref{tab:bucket} and Figure~\ref{fig:hatches}f show what that parameter
+does. On the 2D band join a grid with the cell width equal to the band radius replaces a comparison of
+all pairs by a comparison within nine neighboring cells: \N{ms.ROB1.duck}\ms becomes
+\N{wa.ROB1.grid2d_sql_tuned_25.cmp}\ms (\N{wa.ROB1.grid2d_sql_tuned_25.xself}\x on 50k by 50k points).
+With a cell width 100 times too large the same statement takes
+\N{wa.ROB1.grid2d_sql_too_large.cmp}\ms, \N{grid.ROB1.degrade}\x slower than tuned.
+
+On the interval-overlap joins the rewrite does not help at any width we tried. \duck already answers
+the flat session-overlap and dense interval-overlap joins in \N{ms.C5_01.duck} and
+\N{ms.C5_03.duck}\ms. The tuned bucket rewrite takes \N{wa.C5_01.bucket_sql_tuned_3600.cmp} and
+\N{wa.C5_03.bucket_sql_tuned.cmp}\ms, \N{wa.C5_01.bucket_sql_tuned_3600.slowself}\x and
+\N{wa.C5_03.bucket_sql_tuned.slowself}\x slower, because every interval is replicated into each bucket
+it spans. A bucket that is too large takes \N{wa.C5_01.bucket_sql_too_large_1M.cmp} and
+\N{wa.C5_03.bucket_sql_too_large.cmp}\ms. A bucket that is too small replicates each long interval
+into many rows, and both statements time out at 30\,s. A rewrite that is a large win on one query is
+a timeout on a neighboring one, and the right width depends on the data distribution, which changes.
+
+\subsection{Strategy 2: move the data to a dedicated graph DBMS}
+\label{sec:s2}
+
+We use \kuzu~\N{pkg.kuzu}~\cite{feng2023kuzu}, an embedded columnar graph DBMS with a Cypher
+front end~\cite{francis2018cypher}, with 16 threads and a 4\,GiB buffer pool. This is the final
+release of the project, whose repository was archived in October 2025~\cite{kuzurepo}; we use it as a
+representative embedded graph DBMS. A workaround exports node and edge tables from
+DuckDB to Parquet, declares a node and a relationship table, loads them with \sql{COPY}, and runs one
+Cypher statement. Of \N{st.S2.n} evaluations, \N{st.S2.exact} are exact, \N{st.S2.to} times out and
+\N{st.S2.uns} is rejected.
+
+\paragraph{Where it wins.} On the 5-hop blast radius, where all three SQL engines fail, a
+\sql{SHORTEST 1..5} path pattern computes the answer in \N{wa.C2_02.kuzu.cmp}\ms. Export and ingest
+take \N{wa.C2_02.kuzu.exp}\ms, so the end-to-end time is \N{wa.C2_02.kuzu.tot}\ms, of which
+\N{wa.C2_02.kuzu.share}\% is data movement. The graph engine tracks one distance per node where the
+recursive CTE tracks one row per walk. The rewrite is valid only because every edge of this graph has
+weight one, and the source node at distance zero has to be added by hand.
+
+\paragraph{Where it ties.} On the 128-seed reachability query the end-to-end time is
+\N{wa.C2_01.kuzu.tot}\ms against \N{ms.C2_01.duck}\ms for the flat statement in \duck. \kuzu bounds a
+recursive pattern at 30 hops, so a deeper graph would be truncated without an error.
+
+\paragraph{Where it loses.} On cycle counting the graph DBMS is slower than every SQL engine. The
+triangle count computes in \N{wa.C1_01.kuzu.cmp}\ms against \N{ms.C1_01.df}--\N{ms.C1_01.duck}\ms for
+flat SQL; the 4-cycle count in \N{wa.C1_02.kuzu.cmp}\ms; the 6-cycle count in
+\N{wa.C1_03.kuzu.cmp}\ms, just inside the limit; and the 7-cycle query times out. The time-ordered
+triangle takes \N{wa.ROB2.kuzu.tot}\ms end to end against \N{wa.ROB2.kuzu.bestflat}\ms for the fastest
+flat statement. This pattern is consistent with a plan that enumerates every match before it counts;
+we did not inspect the plans. On the 4-hop signed shortest path the weighted shortest-path pattern
+stops with a runtime error on a negative edge weight, while all three SQL engines complete the flat
+statement in \N{ms.C2_03.df}--\N{ms.C2_03.ch}\ms.
+
+The graph DBMS is the right tool for path-shaped questions under its own assumptions (non-negative
+weights, bounded depth). It does not replace cyclic joins in SQL. Its code is short
+(\N{st.S2.locflat} lines of flat SQL against \N{st.S2.locwa} of Cypher and loading statements); its
+cost is the second system.
+
+\subsection{Strategy 3: export to Python and C++ libraries}
+\label{sec:s3}
+
+The third strategy pulls columns out of the engine into NumPy arrays~\cite{harris2020numpy} or Python
+strings and calls a library: SciPy sparse matrices and graph routines~\cite{virtanen2020scipy},
+igraph~\cite{csardi2006igraph}, hand-written NumPy sweeps, and RapidFuzz~\cite{rapidfuzz}, a C++
+string-distance library with SIMD kernels. All \N{st.S3.n} evaluations complete and all are exact.
+
+\paragraph{Graphs as matrices.} The number of closed walks of length $k$ is the trace of $A^k$ for the
+adjacency matrix $A$, so cycle counts become sparse matrix products. The 6-cycle count computes in
+\N{wa.C1_03.scipy.cmp}\ms and the 7-cycle query in \N{wa.C1_04.scipy.cmp}\ms, against
+\N{ms.C1_03.duck}\ms and \N{ms.C1_04.duck}\ms for the fastest flat statements. The 5-hop blast radius
+computes in \N{wa.C2_02.scipy.cmp}\ms with a bounded Dijkstra search. The price is a bespoke
+reformulation per query: the 7-cycle query asks for distinct endpoint pairs and needs boolean matrix
+powers, and the signed shortest path has negative weights and a hop bound, which SciPy's
+Bellman--Ford routine does not support, so the workaround is a hand-written four-round relaxation.
+The matrix route is also not always faster: on the larger graph of the triangle count it takes
+\N{wa.C1_01.scipy.tot}\ms end to end against \N{wa.C1_01.scipy.bestflat}\ms for flat SQL in \df.
+
+\paragraph{Funnels and skylines.} A NumPy program sorts the exported events by user and time and
+counts funnel completions with binary searches (\N{wa.C3_01.numpy_export.loc} lines). It is exact on
+all three funnels we ported and slower than the fastest flat statement on all three:
+\N{wa.C3_01.numpy_export.tot}\ms against \N{wa.C3_01.numpy_export.bestflat}\ms on the 3-step path
+count and \N{wa.C3_03.numpy_export.tot}\ms against \N{wa.C3_03.numpy_export.bestflat}\ms on the
+adjacent-step funnel. Exporting ten million rows takes \N{wa.C3_01.numpy_export.exp}\ms; the compute
+is the slow part. When one engine already has an adequate plan (here \ch), the export route loses.
+For skylines, a sort followed by a running minimum (Kung's sweep~\cite{kung1975maxima}) needs
+$\bigO(n \log n)$ time where the \sql{NOT EXISTS} anti-join compares pairs. On the 30k-row 2D product
+skyline the sweep computes in \N{wa.C6_01.numpy_kung_sweep.cmp}\ms against
+\N{wa.C6_01.numpy_kung_sweep.bestflat}\ms for the fastest flat statement, at
+\N{wa.C6_01.numpy_kung_sweep.loc} lines against \N{wa.C6_01.numpy_kung_sweep.locflat}.
+
+\paragraph{Fuzzy joins and the deduplication trap.} RapidFuzz computes all-pairs distance matrices
+with a score cutoff on 16 worker threads. It answers all five core fuzzy joins, none of which an
+engine completes, in \N{rf.core.min.s}\,s to \N{rf.core.max.s}\,s end to end. It is still quadratic
+in the number of distinct strings; its kernel is bit-parallel and compiled. RapidFuzz has no
+character-set Jaccard, so the Jaccard query needs a hand-written
+prefix filter~\cite{bayardo2007allpairs} with exact verification
+(\N{wa.C8_04.python_jaccard_prefix.loc} lines, \N{wa.C8_04.python_jaccard_prefix.tots}\,s). The
+phrase cross-match joins two raw columns of \N{rf.C8_05.raw} strings with duplicates. A practitioner
+who first reduces them to \N{rf.C8_05.ua} and \N{rf.C8_05.ub} distinct strings and weights the matches
+by multiplicity gets the answer in \N{wa.C8_05.rapidfuzz_dedup.tots}\,s. One who passes the raw
+columns gets the same exact answer in \N{wa.C8_05.rapidfuzz_naive_nodedup.tots}\,s,
+\N{rf.C8_05.penalty}\x longer. The flat statement is \N{wa.C8_05.rapidfuzz_dedup.locflat} line; the
+workarounds are \N{wa.C8_05.rapidfuzz_naive_nodedup.loc} to \N{wa.C8_04.python_jaccard_prefix.loc}
+lines, the largest code inflation in the study (\N{cat.python_export_rapidfuzz.locx}\x in total). The
+library is also not the performance ceiling: on \N{zero.oraclefaster} of the five fuzzy joins the
+brute-force C++ oracle of Table~\ref{tab:zero} is faster than the fastest workaround.
+
+\paragraph{The two-world split tax.} Every workaround in Strategies~2 and~3 pays to move data between
+two systems~\cite{raasveldt2017hostage}. Over the \N{tax.n} completed workarounds that leave the
+engine, export and ingest take \N{tax.exp.min}\ms to \N{tax.exp.max}\ms (median \N{tax.exp.med}\ms).
+What that means depends on the compute phase (Figure~\ref{fig:hatches}b). On the \N{tax.heavy.n}
+workarounds that compute for \N{tax.lightms}\ms or more, the median export share is
+\N{tax.heavy.med}\% and the tax is secondary. On the \N{tax.light.n} that compute in under
+\N{tax.lightms}\ms, the share is between \N{tax.light.min}\% and \N{tax.light.max}\% with a median of
+\N{tax.light.med}\%, and \N{tax.light.ge95} of them spend at least 95\% of their time on data
+movement. The SciPy workaround for the 5-hop blast radius exports for \N{wa.C2_02.scipy.exp}\ms and
+computes for \N{wa.C2_02.scipy.cmp}\ms (\N{wa.C2_02.scipy.share}\%). The sweep for the 2D product
+skyline exports for \N{wa.C6_01.numpy_kung_sweep.exp}\ms and computes for
+\N{wa.C6_01.numpy_kung_sweep.cmp}\ms (\N{wa.C6_01.numpy_kung_sweep.share}\%). On the two fuzzy
+negative controls, where deduplication leaves \N{rf.NC01.u} and \N{rf.NC09.u} distinct strings,
+export is \N{wa.NC01.rapidfuzz_dedup.share}\% and \N{wa.NC09.rapidfuzz_dedup.share}\% of the total.
+On the 7-cycle query the SciPy computation is \N{wa.C1_04.scipy.xcmp}\x faster than the fastest
+flat statement and the pipeline is \N{wa.C1_04.scipy.x}\x faster; the difference is the export. The tax is tens to hundreds of milliseconds here, invisible in a batch
+job and decisive in an interactive one. It grows with the data exported, and the largest export in
+this study is ten million rows of five columns.
+
+\subsection{Strategy 4: vendor dialects and approximate proxies}
+\label{sec:s4}
+
+The fourth strategy changes the question. It is the cheapest in code (\N{st.S4.locx}\x) and the
+fastest to run, and \N{st.S4.exact} of its \N{st.S4.n} evaluations is exact.
+
+\begin{lstlisting}[float=t, label={lst:wf},
+  caption={ClickHouse \texttt{windowFunnel} for a 3-step funnel within 600\,s. With both mode flags it
+  matches the total-span funnel exactly. Without \texttt{'strict\_once'} it returns
+  \N{wf.ROB3.chdb_windowfunnel_strict_inc_only.absrel}\% fewer users and raises no error.}]
+SELECT countIf(lvl = 3) FROM (
+  SELECT UserID,
+    windowFunnel(600, 'strict_increase', 'strict_once')(
+      toUnixTimestamp(EventTime),
+      SearchEngineID <> 0 AND IsRefresh = 0,
+      DontCountHits = 0 AND IsRefresh = 0,
+      AdvEngineID = 0 AND IsRefresh = 0) AS lvl
+  FROM hits WHERE IsRefresh = 0
+  GROUP BY UserID);
+\end{lstlisting}
+
+\begin{table}[t]
+\caption{ClickHouse \sql{windowFunnel(600)} against two funnel queries that count distinct users.
+No variant raises an error.}
+\label{tab:dialect}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_dialect.tex}
+\end{table}
+
+\paragraph{A dialect function with mode flags.} ClickHouse's \sql{windowFunnel}
+aggregate~\cite{windowfunnel} computes, per user, the longest prefix of an event chain inside a sliding
+window (Listing~\ref{lst:wf}). It can express the two queries that count distinct users of a
+three-step funnel; it cannot express the path counts or the grouped funnel.
+Table~\ref{tab:dialect} gives four evaluations. With both \sql{'strict\_increase'} and
+\sql{'strict\_once'} it reproduces the total-span 3-step funnel exactly in
+\N{wa.ROB3.chdb_windowfunnel_strict_once.cmp}\ms, faster than every flat statement
+(\N{ms.ROB3.duck}\ms in \duck). Without \sql{'strict\_once'} it returns
+\N{wf.ROB3.chdb_windowfunnel_strict_inc_only.got} users instead of
+\N{wf.ROB3.chdb_windowfunnel_strict_inc_only.ref}, \N{wf.ROB3.chdb_windowfunnel_strict_inc_only.absrel}\%
+fewer: in this data one event can satisfy the predicates of two steps. On the adjacent-step funnel
+the same correctly flagged call returns \N{wf.C3_03.chdb_windowfunnel_strict_once.got} users where the
+reference is \N{wf.C3_03.chdb_windowfunnel_strict_once.ref}, because a total-span window is a
+different condition from two adjacent gaps; the \N{wf.C3_03.chdb_windowfunnel_strict_once.absrel}\%
+error would pass a plausibility check. With default
+flags it returns \N{wf.C3_03.chdb_windowfunnel_default.got} users,
+\N{wf.C3_03.chdb_windowfunnel_default.factor}\x the reference, because events with equal timestamps
+may then form a chain. The function is fast and correct for exactly one of the four funnel semantics in
+the benchmark, under exactly one flag combination.
+
+\begin{lstlisting}[float=t, label={lst:skyline},
+  caption={(a) The 2D product skyline as flat SQL. (b) The weighted-sum top-$K$ substitute (NULL
+  guards omitted). With $K$ set to the true skyline size, (b) runs in
+  \N{wa.C6_01.weighted_sum_proxy.cmp}\ms and misses \N{px.C6_01.zloss}\% of the skyline.}]
+-- (a) Exact: products that no other product dominates
+SELECT COUNT(*) FROM prod_2d a
+WHERE NOT EXISTS (
+  SELECT 1 FROM prod_2d b
+  WHERE b.price <= a.price AND b.latency <= a.latency
+    AND (b.price < a.price OR b.latency < a.latency));
+-- (b) Proxy: rank by the sum of z-scores, keep the top K
+WITH stats AS (
+  SELECT AVG(price) AS mx, STDDEV_POP(price) AS sx,
+         AVG(latency) AS my, STDDEV_POP(latency) AS sy
+  FROM prod_2d)
+SELECT t.id FROM prod_2d t, stats s
+ORDER BY (t.price - s.mx) / s.sx
+       + (t.latency - s.my) / s.sy ASC, t.id ASC
+LIMIT K;
+\end{lstlisting}
+
+\begin{table}[t]
+\caption{Weighted-sum top-$K$ as a skyline proxy in DuckDB, with $K$ set to the true skyline size.
+``Dominated rows returned'' are rows in the $z$-score top-$K$ that are not on the skyline.}
+\label{tab:proxy}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_proxy.tex}
+\end{table}
+
+\paragraph{A weighted sum instead of a skyline.} The usual substitute for a Pareto frontier is a
+ranking: standardize each dimension, add them, and take the top $K$ (Listing~\ref{lst:skyline}). It
+runs in \N{px.ms.min}--\N{px.ms.max}\ms. We give the proxy the best case, the true skyline size as
+$K$, and measure how much of the true skyline it returns (Table~\ref{tab:proxy},
+Figure~\ref{fig:hatches}d). On the 2D product skyline it recovers \N{px.C6_01.zrec}\% of the
+\N{px.C6_01.K} skyline rows: it misses \N{px.C6_01.zloss}\% and fills their places with
+\N{px.C6_01.zfp} dominated rows. With min--max scaling instead of $z$-scores the loss is
+\N{px.C6_01.mmloss}\%. On the per-category skyline the losses are \N{px.ROB4.zloss}\% and
+\N{px.ROB4.mmloss}\%. A linear score attains its optimum on the convex hull of the point set, so
+points of the skyline~\cite{borzsonyi2001skyline} that lie in a concave part of the frontier are
+ranked below dominated points. The proxy is exact on the two inputs where that geometry cannot
+bite: the user-profile skyline, whose frontier has \N{px.C6_02.K} rows, and the negative control whose
+frontier is a straight line. A team that validates the proxy on such an input will conclude that it
+works.
+
+\subsection{Summary across strategies}
+\label{sec:s-summary}
+
+Hand rewrites have no tax and the largest factors, cost \N{st.S1.locx}\x the code, and carry a tuning
+parameter that can turn a win into a timeout (Table~\ref{tab:strategy}, Figure~\ref{fig:hatches}g).
+The graph DBMS is short to write and wins on one query shape. Libraries are exact everywhere we tried
+them, answer \N{st.S3.only} evaluations that no engine answers, cost \N{st.S3.locx}\x the code, and
+pay the split tax. Dialect functions and proxies cost almost nothing and are wrong in \N{st.S4.div}
+dialect evaluations and on the two proxy inputs with a curved frontier. Every exact strategy moves
+work from the optimizer to a person.
+
+% =============================================================================
+\section{Lessons and Limitations}
+\label{sec:lessons}
+
+\subsection{Lessons}
+
+\paragraph{For engine builders.} Off the paved road each engine has a different set of cliffs, so
+each can find queries on which a competitor's stock plan is ten times faster.
+Section~\ref{sec:s1} lists rewrites that the engines can already execute and do not derive: semijoin
+reduction under \sql{DISTINCT}, aggregate pushdown below fan-out joins, and value pruning under a cube
+threshold. They are candidates for optimizer rules. The fuzzy-join wall, the skyline anti-join and the
+path-counting funnel need operators, and the oracles show that the missing algorithms are short. The
+split tax argues for an in-process, zero-copy path to columnar
+memory~\cite{arrow,raasveldt2017hostage}.
+
+\paragraph{For benchmark designers.} Report status counts next to every mean, and compute means on
+the commonly completed set. Verify results by hash, and write a standalone oracle for every query no
+engine completes; without one, \N{core.allfail} of our queries would have no reference. Include
+negative controls that move the cost parameter and rephrasings that keep the question and change the
+SQL. And measure the workarounds: ``timeout'' alone hides what the practical alternative costs.
+
+\paragraph{For practitioners.} (1) Try a rewrite inside the engine first when the query has algebraic
+structure: semijoin chains and pre-aggregation were worth two orders of magnitude or more on the
+4-table distinct join and the 3-table covariance join in every engine and cost a few lines. (2) Export when the specialist's compute is the
+large term; for a query that a library answers in milliseconds, the pipeline's latency is the export.
+(3) Deduplicate before any all-pairs computation. (4) Treat a tuned bucket width as a liability:
+measure it at a too-small and a too-large value before shipping it. (5) Never adopt a dialect function
+or a ranking proxy without comparing it with an exact answer on data that has the hard property
+(overlapping step predicates, tied timestamps, a concave frontier). Both fail without an error and
+both pass on easy inputs.
+
+\subsection{Threats to validity and scope}
+\label{sec:threats}
+
+\paragraph{Query selection and realism.} The core classes were chosen because a better algorithm than
+the textbook plan is known. The core group therefore measures the size of the gap where a gap exists.
+It does not sample analytical workloads, and its completion rates are not the share of real
+statements that fail. Several queries are stylized. The 6-cycle and 7-cycle queries run on induced
+subgraphs of 120 and 45 node IDs, sized so that the engines finish. Two funnels count paths, and the
+5-hop blast radius uses a naive phrasing with \sql{UNION ALL}. Production entity resolution uses
+blocking keys, where our fuzzy joins compute exact edit distance over raw strings. The fan-out class,
+the dense interval lattice and part of the skyline class use regular synthetic tables, which can
+favor some plans.
+
+\paragraph{Workaround selection and skill.} We wrote the workarounds. A specialist in each tool could
+write faster ones, and a less careful practitioner slower or wrong ones; the deduplication and
+bucket-width variants bracket this for two cases only. We evaluated one graph DBMS (in its final
+release), one fuzzy-matching library and one dialect function. The lines-of-code measure ignores
+library code, schema knowledge and the time needed to find a reformulation. One of the eight queries
+that no engine completes has no workaround in the suite.
+
+\paragraph{Measurement, scale and configuration.} One run per configuration, median of three hot
+executions, no confidence intervals; the one repeated statement differs by up to \N{rep.max.pct}\%
+between two runs. Flat-SQL and workaround latencies come from two nodes with the same CPU model and
+cache hierarchy, and we did not rerun the flat statements on the second node, so comparisons that rest
+on a factor below about 1.1, such as the tie on the 128-seed reachability query, are within what this
+can explain. Export and ingest are measured once and include a cold read of the source file.
+ClickBench is a 10M-row subset, fuzzy-join inputs have 10k to 50k strings, and the split tax was
+measured on exports of at most ten million rows, with 16 threads and no concurrent load. We did not
+tune any engine: no sort keys for \ch, no in-memory tables for \df, no keyed recursion for \duck. A
+specialist could narrow several gaps, and the benchmark should attract such results. The off-road track and all workarounds are hash-verified; the
+paved-road track is checked by row count and numeric digest only, and the sweep study used a
+tolerance.
+
+% =============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Benchmarks and their blind spots.} TPC-H and TPC-DS have been analyzed for the choke points
+they exercise~\cite{boncz2013tpch,dreseler2020chokepoints}, and JOB showed the weight of cardinality
+estimation on realistic join graphs~\cite{leis2015job}. Production workloads differ from the TPC
+suites in data types, statement mix and
+repetition~\cite{vogelsgesang2018getreal,vanrenen2024redset}. SQLStorm~\cite{schmidt2025sqlstorm}
+scales statement diversity with a language model, and ClickBench~\cite{clickbench} compares many
+systems on one table. Our audit asks which standard primitives no corpus exercises, and our benchmark
+measures those. We follow Raasveldt et al.~\cite{raasveldt2018fair} on configuration disclosure and
+add status accounting, hash-verified parity, oracles and controls.
+
+\paragraph{The algorithms behind the classes.} Worst-case optimal
+joins~\cite{atserias2008agm,ngo2012wcoj,veldhuizen2014lftj} have been integrated into relational
+systems~\cite{freitag2020wcoj,neumann2020umbra} and graph
+systems~\cite{feng2023kuzu,tenwolde2023duckpgq}. The data cube~\cite{gray1997datacube} has iceberg
+variants~\cite{fang1998iceberg,beyer1999buc,agarwal1996pipesort}. Skyline
+computation~\cite{borzsonyi2001skyline} builds on maxima-finding~\cite{kung1975maxima,bentley1980dc}.
+Inequality, band and interval joins have dedicated
+algorithms~\cite{dewitt1991nonequi,khayyat2015iejoin,allen1983intervals}. Similarity joins use
+partition and prefix filters~\cite{li2011passjoin,xiao2008ppjoin,chaudhuri2006ssjoin,bayardo2007allpairs}
+with bit-parallel verification~\cite{myers1999bitvector} over the classical edit
+distances~\cite{levenshtein1966codes,damerau1964spelling,wagner1974string,lowrance1975extension}.
+Factorized aggregation~\cite{olteanu2015factorised,schleich2016factorized,abokhamis2016faq} and
+semijoin reduction~\cite{yannakakis1981acyclic} avoid materializing joins. We measure how far three
+production engines are from these on plain SQL, and what a person must do to close the distance.
+
+\paragraph{Leaving the engine.} Raasveldt and M\"uhleisen quantified the cost of moving data out of a
+database for client protocols~\cite{raasveldt2017hostage}; columnar interchange formats~\cite{arrow}
+and in-process engines~\cite{raasveldt2019duckdb,chdb} were built to reduce it. We measure, for one set of queries with verified answers, the time, code and
+correctness of each exit next to the flat statement it replaces. Differential
+testing~\cite{slutz1998rags,mckeeman1998differential,rigger2020pqs} finds logic bugs in engines. The
+divergences of Section~\ref{sec:s4} are errors of substitution: each function does what its
+documentation says, and only a reference result exposes the difference.
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+On the paved road, three mainstream engines complete every query and differ by small factors. A few
+lines of standard SQL further, on \N{n.core} off-road queries, they complete \N{ok.core.duck},
+\N{ok.core.ch} and \N{ok.core.df} within 30\,s, and \N{core.allfail} have no finisher although each
+has a short exact computation. No escape hatch is free. A hand rewrite inside the engine can be more than a thousand times
+faster and can also time out on a badly chosen bucket width. A specialist library is exact and can
+spend \N{tax.light.max}\% of its time receiving the data. A dialect function or a ranking proxy
+answers in milliseconds and can be wrong by \N{wf.ROB3.chdb_windowfunnel_strict_inc_only.absrel}\%
+without an error. Single-node analytics is solved where benchmarks have looked. We release the
+queries, oracles, workarounds and result files so that the rest of the terrain can be measured.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+% =============================================================================
+\appendix
+\section{Configuration and Measurement Details}
+\label{app:config}
+
+\paragraph{Storage layout and memory.} \duck reads its native database file on both tracks. \ch reads
+\sql{ENGINE = Memory} tables loaded from Parquet on the off-road track, with
+\sql{group\_by\_use\_nulls = 1} so that \sql{CUBE} returns \sql{NULL}s as the standard requires, and
+on-disk \sql{MergeTree ORDER BY tuple()} tables on the paved-road track. Neither layout has a sort
+key, which a tuned ClickHouse deployment would have. \df registers a Parquet export of the same tables
+with \N{cfg.threads} target partitions and decodes it inside every timed run. Load time is not part of
+any latency; building the MergeTree tables took \N{p1.tpch.ch.load}\,s for TPC-H and
+\N{p1.cb.ch.load}\,s for ClickBench. \duck and \ch run under a \N{cfg.memgib}\,GiB limit
+(\N{cfg.membytes} bytes) on the off-road track. \df has no limit set; its out-of-memory entries are
+process aborts. The \ch paved-road run used a 42\,GB limit and peaked at \N{p1.tpch.ch.ram}\,MB. Peak
+resident set size is read from \texttt{VmHWM}.
+
+\paragraph{Paved-road result checks.} On TPC-H the row-count and numeric-sum digest is identical for
+\duck and \df on all \N{p1.tpch.df.agree} queries, and on ClickBench on \N{p1.cb.df.agree} of
+\N{p1.cb.n}. Five queries differ by more than a relative $10^{-4}$ (\N{p1.cb.df.diff4}); each applies
+\sql{LIMIT} to an order with ties or to no order. Two more (\N{p1.cb.df.small}) differ in the sixth
+significant digit. For \ch only row counts were recorded. They match \duck on all
+\N{p1.cb.ch.rowmatch} ClickBench queries and on \N{p1.tpch.ch.rowmatch} of \N{p1.tpch.n} TPC-H
+queries; the exception is \N{p1.tpch.ch.rowdiff} rows, and we have not confirmed the cause.
+
+\paragraph{Sweep study.} The scaling curves of Figure~\ref{fig:scaling} come from a separate study.
+\ch ran with a 38\,GB limit, results were compared with \duck by row count and numeric checksum with a
+relative tolerance of $10^{-4}$, and the URL table of the fuzzy curve is the lexicographically first
+30k URLs and is therefore prefix-clustered.
+
+\section{Workload Catalog and Artifact IDs}
+\label{app:tasks}
+
+This appendix maps every plain-English workload name used in the paper to the identifier of the same
+workload in the artifact's result files, so that each row can be cross-referenced one to one.
+Tables~\ref{tab:summary} and~\ref{tab:class} give the results of the off-road track by query group
+and by class. Tables~\ref{tab:appcore} and~\ref{tab:appother} list all \N{n.total} off-road queries
+with their artifact ID, input, the shape of the SQL statement, the number of result rows, the hot
+latency of each engine and the source of the reference hash. Abbreviations: TO = timeout at
+\N{cfg.timeout}\,s, OOM = memory limit or abort, n/s = not supported by the engine. The fastest engine
+per query is bold. All completed results of a query have the same SHA-256 hash. The complete SQL text
+of every query, in each engine's dialect, is in the artifact.
+
+\begin{table*}[p]
+\caption{The off-road track by query group: status counts (completed / timeout / out of memory /
+unsupported), geometric mean in ms over completed queries (gm), penalized geometric mean with failures
+set to 30{,}000\ms (pen.), and the number of queries on which DuckDB, ClickHouse (CH) and DataFusion
+(DF) are the fastest. The last row covers the core queries that all three engines complete.}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\input{generated/tab_track2_summary.tex}
+\end{table*}
+
+\begin{table*}[p]
+\caption{The core off-road queries per class: geometric mean of hot latency (ms) over the queries each
+engine completes, with status counts where an engine fails. TO = timeout at 30\,s, OOM = memory limit
+or abort, n/s = unsupported.}
+\label{tab:class}
+\footnotesize
+\input{generated/tab_core_class.tex}
+\end{table*}
+
+\begin{table*}[p]
+\caption{The \N{n.core} core off-road queries with their artifact IDs. Latency in ms.}
+\label{tab:appcore}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\input{generated/tab_app_core.tex}
+\end{table*}
+
+\begin{table*}[p]
+\caption{The incumbent-strength queries (IDs CH01--CH04), negative controls (NC01--NC10) and SQL
+rephrasings (ROB1--ROB6) with their artifact IDs. Latency in ms.}
+\label{tab:appother}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\input{generated/tab_app_other.tex}
+\end{table*}
+
+\section{All Workaround Evaluations}
+\label{app:wa}
+
+Table~\ref{tab:appwa} lists all \N{wa.n} workaround evaluations of Section~\ref{sec:escape}. ``Str.''
+is the strategy: S1 hand rewrite in the same engine, S2 graph DBMS, S3 Python and C++ libraries, S4
+vendor dialect or approximate proxy. Export and ingest is zero for a statement that runs in the engine
+that already holds the data. Result: exact = same SHA-256 hash as the reference; diverges = dialect
+variant with different semantics (Table~\ref{tab:dialect}); proxy = approximation
+(Table~\ref{tab:proxy}). The three right-hand columns repeat the flat-SQL latency of each engine on
+the same query for comparison.
+
+\begin{table*}[p]
+\caption{All \N{wa.n} workaround evaluations with the artifact ID of the query each one replaces.
+Latency in ms; LOC is flat statement $\rightarrow$ workaround.}
+\label{tab:appwa}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\input{generated/tab_app_wa.tex}
+\end{table*}
+
+\end{document}

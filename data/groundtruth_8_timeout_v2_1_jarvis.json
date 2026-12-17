@@ -1,0 +1,180 @@
+{
+  "oracle": "independent_8_timeout_groundtruth_v1",
+  "compiler": "/cm/local/apps/gcc/13.1.0/bin/g++",
+  "openmp_enabled": true,
+  "threads": 16,
+  "tasks": {
+    "C2_02_BlastRadius_H5_EuCore": {
+      "task_id": "C2_02_BlastRadius_H5_EuCore",
+      "method": "pure_python_bellman_ford_5hop",
+      "elapsed_ms": 41.46,
+      "digest": {
+        "row_count": 1,
+        "num_sum": 2625.0,
+        "exact_row_hash": "c0819e538f42cc0bbd2ceb36e981358645cf733435eaa04f6ccebb4fd0448b70",
+        "sample": [
+          [
+            "965",
+            "1660"
+          ]
+        ]
+      },
+      "exact_row_hash": "c0819e538f42cc0bbd2ceb36e981358645cf733435eaa04f6ccebb4fd0448b70",
+      "rows": [
+        [
+          965,
+          1660
+        ]
+      ]
+    },
+    "C3_02_Funnel4_Organic_10M": {
+      "task_id": "C3_02_Funnel4_Organic_10M",
+      "method": "standalone_cpp_two_pointer_int128_dp",
+      "elapsed_ms": 791.71,
+      "digest": {
+        "row_count": 1,
+        "num_sum": 20738213814.0,
+        "exact_row_hash": "3fb97654841c81a8dab8e496f81c65f3128e2aa9810f810c5087223a2c0a9394",
+        "sample": [
+          [
+            "20738213814"
+          ]
+        ]
+      },
+      "exact_row_hash": "3fb97654841c81a8dab8e496f81c65f3128e2aa9810f810c5087223a2c0a9394",
+      "rows": [
+        [
+          20738213814
+        ]
+      ]
+    },
+    "C7_02_BI_Fanout_DistinctTree_4Way": {
+      "task_id": "C7_02_BI_Fanout_DistinctTree_4Way",
+      "method": "pure_python_hashset_semijoin",
+      "elapsed_ms": 93.6,
+      "digest": {
+        "row_count": 1,
+        "num_sum": 6250037500.0,
+        "exact_row_hash": "8e5bd89ee3a51259844cc42b59976132de775fd2beb8a906262af9076edbf3db",
+        "sample": [
+          [
+            "100000",
+            "6249937500.000000"
+          ]
+        ]
+      },
+      "exact_row_hash": "8e5bd89ee3a51259844cc42b59976132de775fd2beb8a906262af9076edbf3db",
+      "rows": [
+        [
+          100000,
+          6249937500.0
+        ]
+      ]
+    },
+    "C8_01_FuzzyURL_Lev2_10k": {
+      "task_id": "C8_01_FuzzyURL_Lev2_10k",
+      "method": "standalone_cpp_openmp_bruteforce_lev",
+      "elapsed_ms": 1807.06,
+      "digest": {
+        "row_count": 1,
+        "num_sum": 18.0,
+        "exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+        "sample": [
+          [
+            "18"
+          ]
+        ]
+      },
+      "exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+      "rows": [
+        [
+          18
+        ]
+      ]
+    },
+    "C8_02_FuzzyPhrase_UTF8_Lev2_15k": {
+      "task_id": "C8_02_FuzzyPhrase_UTF8_Lev2_15k",
+      "method": "standalone_cpp_openmp_bruteforce_lev",
+      "elapsed_ms": 685.12,
+      "digest": {
+        "row_count": 1,
+        "num_sum": 253.0,
+        "exact_row_hash": "1430000d87b180fcdb97c0acac41e8994725f8bb93005ec6e673e47525c1270c",
+        "sample": [
+          [
+            "253"
+          ]
+        ]
+      },
+      "exact_row_hash": "1430000d87b180fcdb97c0acac41e8994725f8bb93005ec6e673e47525c1270c",
+      "rows": [
+        [
+          253
+        ]
+      ]
+    },
+    "C8_03_FuzzyURL_Damerau2_10k": {
+      "task_id": "C8_03_FuzzyURL_Damerau2_10k",
+      "method": "standalone_cpp_openmp_bruteforce_damerau",
+      "elapsed_ms": 4009.06,
+      "digest": {
+        "row_count": 1,
+        "num_sum": 18.0,
+        "exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+        "sample": [
+          [
+            "18"
+          ]
+        ]
+      },
+      "exact_row_hash": "7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60",
+      "rows": [
+        [
+          18
+        ]
+      ]
+    },
+    "C8_04_FuzzyPhrase_Jaccard085_15k": {
+      "task_id": "C8_04_FuzzyPhrase_Jaccard085_15k",
+      "method": "standalone_cpp_openmp_bruteforce_jaccard",
+      "elapsed_ms": 396.78,
+      "digest": {
+        "row_count": 1,
+        "num_sum": 36567.0,
+        "exact_row_hash": "5f658f57a221256a1a2113ca074b765b9dc9431cab5046afba8b8efc3b11c9fc",
+        "sample": [
+          [
+            "36567"
+          ]
+        ]
+      },
+      "exact_row_hash": "5f658f57a221256a1a2113ca074b765b9dc9431cab5046afba8b8efc3b11c9fc",
+      "rows": [
+        [
+          36567
+        ]
+      ]
+    },
+    "C8_05_FuzzySkew_Cross_Lev1_50k": {
+      "task_id": "C8_05_FuzzySkew_Cross_Lev1_50k",
+      "method": "standalone_cpp_openmp_bruteforce_lev",
+      "elapsed_ms": 2353.54,
+      "digest": {
+        "row_count": 1,
+        "num_sum": 163454.0,
+        "exact_row_hash": "2b85c567a4264abeedb241b6ac3ba177364e97dfe72fe39aa17802f1fbd8e4a7",
+        "sample": [
+          [
+            "163454"
+          ]
+        ]
+      },
+      "exact_row_hash": "2b85c567a4264abeedb241b6ac3ba177364e97dfe72fe39aa17802f1fbd8e4a7",
+      "rows": [
+        [
+          163454
+        ]
+      ]
+    }
+  }
+}

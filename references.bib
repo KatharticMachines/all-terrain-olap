@@ -1,0 +1,543 @@
+% References for "All-Terrain OLAP". Every entry is a published, canonical work.
+% No DOIs are listed on purpose: none were copied from a primary record, so none are asserted.
+
+% ---------------------------------------------------------------- benchmarks and workloads
+@misc{tpch,
+  author       = {{Transaction Processing Performance Council}},
+  title        = {{TPC Benchmark H (Decision Support) Standard Specification}},
+  howpublished = {\url{https://www.tpc.org/tpch/}},
+  year         = {2022}
+}
+
+@inproceedings{nambiar2006tpcds,
+  author    = {Raghunath Othayoth Nambiar and Meikel Poess},
+  title     = {The Making of {TPC-DS}},
+  booktitle = {Proceedings of the 32nd International Conference on Very Large Data Bases (VLDB)},
+  pages     = {1049--1058},
+  year      = {2006}
+}
+
+@misc{clickbench,
+  author       = {{ClickHouse, Inc.}},
+  title        = {{ClickBench}: A Benchmark for Analytical {DBMS}},
+  howpublished = {\url{https://github.com/ClickHouse/ClickBench}},
+  year         = {2022}
+}
+
+@article{leis2015job,
+  author  = {Viktor Leis and Andrey Gubichev and Atanas Mirchev and Peter Boncz and Alfons Kemper and Thomas Neumann},
+  title   = {How Good Are Query Optimizers, Really?},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {9},
+  number  = {3},
+  pages   = {204--215},
+  year    = {2015}
+}
+
+@inproceedings{vogelsgesang2018getreal,
+  author    = {Adrian Vogelsgesang and Michael Haubenschild and Jan Finis and Alfons Kemper and Viktor Leis and Tobias M{\"u}hlbauer and Thomas Neumann and Manuel Then},
+  title     = {Get Real: How Benchmarks Fail to Represent the Real World},
+  booktitle = {Proceedings of the Workshop on Testing Database Systems (DBTest)},
+  year      = {2018}
+}
+
+@misc{publicbi,
+  author       = {{CWI Database Architectures Group}},
+  title        = {{Public BI Benchmark}},
+  howpublished = {\url{https://github.com/cwida/public_bi_benchmark}},
+  year         = {2019}
+}
+
+@article{vanrenen2024redset,
+  author  = {Alexander van Renen and Dominik Horn and Pascal Pfeil and Kapil Vaidya and Wenjian Dong and Murali Narayanaswamy and Zhengchun Liu and Gaurav Saxena and Andreas Kipf and Tim Kraska},
+  title   = {Why {TPC} Is Not Enough: An Analysis of the {Amazon Redshift} Fleet},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {17},
+  number  = {11},
+  pages   = {3694--3706},
+  year    = {2024}
+}
+
+@article{schmidt2025sqlstorm,
+  author  = {Tobias Schmidt and Viktor Leis and Peter Boncz and Thomas Neumann},
+  title   = {{SQLStorm}: Taking Database Benchmarking into the {LLM} Era},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {18},
+  number  = {11},
+  pages   = {4144--4157},
+  year    = {2025}
+}
+
+@inproceedings{raasveldt2018fair,
+  author    = {Mark Raasveldt and Pedro Holanda and Tim Gubner and Hannes M{\"u}hleisen},
+  title     = {Fair Benchmarking Considered Difficult: Common Pitfalls in Database Performance Testing},
+  booktitle = {Proceedings of the Workshop on Testing Database Systems (DBTest)},
+  year      = {2018}
+}
+
+@inproceedings{boncz2013tpch,
+  author    = {Peter Boncz and Thomas Neumann and Orri Erling},
+  title     = {{TPC-H} Analyzed: Hidden Messages and Lessons Learned from an Influential Benchmark},
+  booktitle = {Performance Characterization and Benchmarking (TPCTC)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {8391},
+  pages     = {61--76},
+  publisher = {Springer},
+  year      = {2013}
+}
+
+@article{dreseler2020chokepoints,
+  author  = {Markus Dreseler and Martin Boissier and Tilmann Rabl and Matthias Uflacker},
+  title   = {Quantifying {TPC-H} Choke Points and Their Optimizations},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {13},
+  number  = {8},
+  pages   = {1206--1220},
+  year    = {2020}
+}
+
+@article{fleming1986geomean,
+  author  = {Philip J. Fleming and John J. Wallace},
+  title   = {How Not to Lie with Statistics: The Correct Way to Summarize Benchmark Results},
+  journal = {Communications of the ACM},
+  volume  = {29},
+  number  = {3},
+  pages   = {218--221},
+  year    = {1986}
+}
+
+@inproceedings{mytkowicz2009wrongdata,
+  author    = {Todd Mytkowicz and Amer Diwan and Matthias Hauswirth and Peter F. Sweeney},
+  title     = {Producing Wrong Data Without Doing Anything Obviously Wrong!},
+  booktitle = {Proceedings of the 14th International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+  pages     = {265--276},
+  year      = {2009}
+}
+
+@misc{snap,
+  author       = {Jure Leskovec and Andrej Krevl},
+  title        = {{SNAP Datasets}: {Stanford} Large Network Dataset Collection},
+  howpublished = {\url{http://snap.stanford.edu/data}},
+  year         = {2014}
+}
+
+% ---------------------------------------------------------------- systems
+
+@inproceedings{raasveldt2019duckdb,
+  author    = {Mark Raasveldt and Hannes M{\"u}hleisen},
+  title     = {{DuckDB}: An Embeddable Analytical Database},
+  booktitle = {Proceedings of the 2019 International Conference on Management of Data (SIGMOD)},
+  pages     = {1981--1984},
+  year      = {2019}
+}
+
+@article{schulze2024clickhouse,
+  author  = {Robert Schulze and Tom Schreiber and Ilya Yatsishin and Ryadh Dahimene and Alexey Milovidov},
+  title   = {{ClickHouse} -- Lightning Fast Analytics for Everyone},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {17},
+  number  = {12},
+  pages   = {3731--3744},
+  year    = {2024}
+}
+
+@inproceedings{lamb2024datafusion,
+  author    = {Andrew Lamb and Yijie Shen and Dani{\"e}l Heres and Jayjeet Chakraborty and Mehmet Ozan Kabak and Liang-Chi Hsieh and Chao Sun},
+  title     = {{Apache Arrow DataFusion}: A Fast, Embeddable, Modular Analytic Query Engine},
+  booktitle = {Companion of the 2024 International Conference on Management of Data (SIGMOD)},
+  pages     = {5--17},
+  year      = {2024}
+}
+
+@inproceedings{neumann2020umbra,
+  author    = {Thomas Neumann and Michael J. Freitag},
+  title     = {Umbra: A Disk-Based System with In-Memory Performance},
+  booktitle = {10th Conference on Innovative Data Systems Research (CIDR)},
+  year      = {2020}
+}
+
+@inproceedings{feng2023kuzu,
+  author    = {Xiyang Feng and Guodong Jin and Ziyi Chen and Chang Liu and Semih Salihoglu},
+  title     = {{K{\`U}ZU} Graph Database Management System},
+  booktitle = {13th Conference on Innovative Data Systems Research (CIDR)},
+  year      = {2023}
+}
+
+@inproceedings{tenwolde2023duckpgq,
+  author    = {Daniel ten Wolde and Tavneet Singh and G{\'a}bor Sz{\'a}rnyas and Peter Boncz},
+  title     = {{DuckPGQ}: Efficient Property Graph Queries in an Analytical {RDBMS}},
+  booktitle = {13th Conference on Innovative Data Systems Research (CIDR)},
+  year      = {2023}
+}
+
+% ---------------------------------------------------------------- joins: cyclic, worst-case optimal
+
+@inproceedings{atserias2008agm,
+  author    = {Albert Atserias and Martin Grohe and D{\'a}niel Marx},
+  title     = {Size Bounds and Query Plans for Relational Joins},
+  booktitle = {49th Annual IEEE Symposium on Foundations of Computer Science (FOCS)},
+  pages     = {739--748},
+  year      = {2008}
+}
+
+@inproceedings{ngo2012wcoj,
+  author    = {Hung Q. Ngo and Ely Porat and Christopher R{\'e} and Atri Rudra},
+  title     = {Worst-Case Optimal Join Algorithms},
+  booktitle = {Proceedings of the 31st ACM Symposium on Principles of Database Systems (PODS)},
+  pages     = {37--48},
+  year      = {2012}
+}
+
+@inproceedings{veldhuizen2014lftj,
+  author    = {Todd L. Veldhuizen},
+  title     = {Leapfrog Triejoin: A Simple, Worst-Case Optimal Join Algorithm},
+  booktitle = {Proceedings of the 17th International Conference on Database Theory (ICDT)},
+  pages     = {96--106},
+  year      = {2014}
+}
+
+@article{freitag2020wcoj,
+  author  = {Michael Freitag and Maximilian Bandle and Tobias Schmidt and Alfons Kemper and Thomas Neumann},
+  title   = {Adopting Worst-Case Optimal Joins in Relational Database Systems},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {13},
+  number  = {11},
+  pages   = {1891--1904},
+  year    = {2020}
+}
+
+@inproceedings{yannakakis1981acyclic,
+  author    = {Mihalis Yannakakis},
+  title     = {Algorithms for Acyclic Database Schemes},
+  booktitle = {Proceedings of the 7th International Conference on Very Large Data Bases (VLDB)},
+  pages     = {82--94},
+  year      = {1981}
+}
+
+% ---------------------------------------------------------------- factorization, semirings, recursion
+
+@article{olteanu2015factorised,
+  author  = {Dan Olteanu and Jakub Z{\'a}vodn{\'y}},
+  title   = {Size Bounds for Factorised Representations of Query Results},
+  journal = {ACM Transactions on Database Systems},
+  volume  = {40},
+  number  = {1},
+  pages   = {2:1--2:44},
+  year    = {2015}
+}
+
+@inproceedings{schleich2016factorized,
+  author    = {Maximilian Schleich and Dan Olteanu and Radu Ciucanu},
+  title     = {Learning Linear Regression Models over Factorized Joins},
+  booktitle = {Proceedings of the 2016 International Conference on Management of Data (SIGMOD)},
+  pages     = {3--18},
+  year      = {2016}
+}
+
+@inproceedings{abokhamis2016faq,
+  author    = {Mahmoud Abo Khamis and Hung Q. Ngo and Atri Rudra},
+  title     = {{FAQ}: Questions Asked Frequently},
+  booktitle = {Proceedings of the 35th ACM Symposium on Principles of Database Systems (PODS)},
+  pages     = {13--28},
+  year      = {2016}
+}
+
+@article{gray1997datacube,
+  author  = {Jim Gray and Surajit Chaudhuri and Adam Bosworth and Andrew Layman and Don Reichart and Murali Venkatrao and Frank Pellow and Hamid Pirahesh},
+  title   = {Data Cube: A Relational Aggregation Operator Generalizing Group-By, Cross-Tab, and Sub-Totals},
+  journal = {Data Mining and Knowledge Discovery},
+  volume  = {1},
+  number  = {1},
+  pages   = {29--53},
+  year    = {1997}
+}
+
+@inproceedings{agarwal1996pipesort,
+  author    = {Sameet Agarwal and Rakesh Agrawal and Prasad M. Deshpande and Ashish Gupta and Jeffrey F. Naughton and Raghu Ramakrishnan and Sunita Sarawagi},
+  title     = {On the Computation of Multidimensional Aggregates},
+  booktitle = {Proceedings of the 22nd International Conference on Very Large Data Bases (VLDB)},
+  pages     = {506--521},
+  year      = {1996}
+}
+
+@inproceedings{beyer1999buc,
+  author    = {Kevin Beyer and Raghu Ramakrishnan},
+  title     = {Bottom-Up Computation of Sparse and Iceberg {CUBE}s},
+  booktitle = {Proceedings of the 1999 ACM SIGMOD International Conference on Management of Data},
+  pages     = {359--370},
+  year      = {1999}
+}
+
+@inproceedings{fang1998iceberg,
+  author    = {Min Fang and Narayanan Shivakumar and Hector Garcia-Molina and Rajeev Motwani and Jeffrey D. Ullman},
+  title     = {Computing Iceberg Queries Efficiently},
+  booktitle = {Proceedings of the 24th International Conference on Very Large Data Bases (VLDB)},
+  pages     = {299--310},
+  year      = {1998}
+}
+
+@inproceedings{agrawal1994apriori,
+  author    = {Rakesh Agrawal and Ramakrishnan Srikant},
+  title     = {Fast Algorithms for Mining Association Rules in Large Databases},
+  booktitle = {Proceedings of the 20th International Conference on Very Large Data Bases (VLDB)},
+  pages     = {487--499},
+  year      = {1994}
+}
+
+@inproceedings{borzsonyi2001skyline,
+  author    = {Stephan B{\"o}rzs{\"o}nyi and Donald Kossmann and Konrad Stocker},
+  title     = {The Skyline Operator},
+  booktitle = {Proceedings of the 17th International Conference on Data Engineering (ICDE)},
+  pages     = {421--430},
+  year      = {2001}
+}
+
+@article{kung1975maxima,
+  author  = {H. T. Kung and Fabrizio Luccio and Franco P. Preparata},
+  title   = {On Finding the Maxima of a Set of Vectors},
+  journal = {Journal of the ACM},
+  volume  = {22},
+  number  = {4},
+  pages   = {469--476},
+  year    = {1975}
+}
+
+@article{bentley1980dc,
+  author  = {Jon Louis Bentley},
+  title   = {Multidimensional Divide-and-Conquer},
+  journal = {Communications of the ACM},
+  volume  = {23},
+  number  = {4},
+  pages   = {214--229},
+  year    = {1980}
+}
+
+@article{khayyat2015iejoin,
+  author  = {Zuhair Khayyat and William Lucia and Meghna Singh and Mourad Ouzzani and Paolo Papotti and Jorge-Arnulfo Quian{\'e}-Ruiz and Nan Tang and Panos Kalnis},
+  title   = {Lightning Fast and Space Efficient Inequality Joins},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {8},
+  number  = {13},
+  pages   = {2074--2085},
+  year    = {2015}
+}
+
+@inproceedings{dewitt1991nonequi,
+  author    = {David J. DeWitt and Jeffrey F. Naughton and Donovan A. Schneider},
+  title     = {An Evaluation of Non-Equijoin Algorithms},
+  booktitle = {Proceedings of the 17th International Conference on Very Large Data Bases (VLDB)},
+  pages     = {443--452},
+  year      = {1991}
+}
+
+@article{allen1983intervals,
+  author  = {James F. Allen},
+  title   = {Maintaining Knowledge about Temporal Intervals},
+  journal = {Communications of the ACM},
+  volume  = {26},
+  number  = {11},
+  pages   = {832--843},
+  year    = {1983}
+}
+
+% ---------------------------------------------------------------- similarity joins and edit distance
+
+@article{li2011passjoin,
+  author  = {Guoliang Li and Dong Deng and Jiannan Wang and Jianhua Feng},
+  title   = {{Pass-Join}: A Partition-based Method for Similarity Joins},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {5},
+  number  = {3},
+  pages   = {253--264},
+  year    = {2011}
+}
+
+@inproceedings{xiao2008ppjoin,
+  author    = {Chuan Xiao and Wei Wang and Xuemin Lin and Jeffrey Xu Yu},
+  title     = {Efficient Similarity Joins for Near Duplicate Detection},
+  booktitle = {Proceedings of the 17th International Conference on World Wide Web (WWW)},
+  pages     = {131--140},
+  year      = {2008}
+}
+
+@inproceedings{chaudhuri2006ssjoin,
+  author    = {Surajit Chaudhuri and Venkatesh Ganti and Raghav Kaushik},
+  title     = {A Primitive Operator for Similarity Joins in Data Cleaning},
+  booktitle = {Proceedings of the 22nd International Conference on Data Engineering (ICDE)},
+  pages     = {5},
+  year      = {2006}
+}
+
+@article{myers1999bitvector,
+  author  = {Gene Myers},
+  title   = {A Fast Bit-Vector Algorithm for Approximate String Matching Based on Dynamic Programming},
+  journal = {Journal of the ACM},
+  volume  = {46},
+  number  = {3},
+  pages   = {395--415},
+  year    = {1999}
+}
+
+@article{wagner1974string,
+  author  = {Robert A. Wagner and Michael J. Fischer},
+  title   = {The String-to-String Correction Problem},
+  journal = {Journal of the ACM},
+  volume  = {21},
+  number  = {1},
+  pages   = {168--173},
+  year    = {1974}
+}
+
+@article{lowrance1975extension,
+  author  = {Roy Lowrance and Robert A. Wagner},
+  title   = {An Extension of the String-to-String Correction Problem},
+  journal = {Journal of the ACM},
+  volume  = {22},
+  number  = {2},
+  pages   = {177--183},
+  year    = {1975}
+}
+
+@article{damerau1964spelling,
+  author  = {Fred J. Damerau},
+  title   = {A Technique for Computer Detection and Correction of Spelling Errors},
+  journal = {Communications of the ACM},
+  volume  = {7},
+  number  = {3},
+  pages   = {171--176},
+  year    = {1964}
+}
+
+@article{levenshtein1966codes,
+  author  = {Vladimir I. Levenshtein},
+  title   = {Binary Codes Capable of Correcting Deletions, Insertions, and Reversals},
+  journal = {Soviet Physics Doklady},
+  volume  = {10},
+  number  = {8},
+  pages   = {707--710},
+  year    = {1966}
+}
+
+% ---------------------------------------------------------------- verification and testing
+
+@article{mckeeman1998differential,
+  author  = {William M. McKeeman},
+  title   = {Differential Testing for Software},
+  journal = {Digital Technical Journal},
+  volume  = {10},
+  number  = {1},
+  pages   = {100--107},
+  year    = {1998}
+}
+
+@inproceedings{slutz1998rags,
+  author    = {Donald R. Slutz},
+  title     = {Massive Stochastic Testing of {SQL}},
+  booktitle = {Proceedings of the 24th International Conference on Very Large Data Bases (VLDB)},
+  pages     = {618--622},
+  year      = {1998}
+}
+
+@inproceedings{rigger2020pqs,
+  author    = {Manuel Rigger and Zhendong Su},
+  title     = {Testing Database Engines via Pivoted Query Synthesis},
+  booktitle = {14th USENIX Symposium on Operating Systems Design and Implementation (OSDI)},
+  pages     = {667--682},
+  year      = {2020}
+}
+
+@article{virtanen2020scipy,
+  author  = {Virtanen, Pauli and Gommers, Ralf and Oliphant, Travis E. and Haberland, Matt and Reddy, Tyler and Cournapeau, David and Burovski, Evgeni and Peterson, Pearu and Weckesser, Warren and Bright, Jonathan and others},
+  title   = {{SciPy} 1.0: Fundamental Algorithms for Scientific Computing in {Python}},
+  journal = {Nature Methods},
+  volume  = {17},
+  pages   = {261--272},
+  year    = {2020}
+}
+
+@article{harris2020numpy,
+  author  = {Harris, Charles R. and Millman, K. Jarrod and van der Walt, St{\'e}fan J. and Gommers, Ralf and Virtanen, Pauli and Cournapeau, David and Wieser, Eric and Taylor, Julian and Berg, Sebastian and Smith, Nathaniel J. and others},
+  title   = {Array Programming with {NumPy}},
+  journal = {Nature},
+  volume  = {585},
+  pages   = {357--362},
+  year    = {2020}
+}
+
+@article{csardi2006igraph,
+  author  = {Cs{\'a}rdi, G{\'a}bor and Nepusz, Tam{\'a}s},
+  title   = {The igraph Software Package for Complex Network Research},
+  journal = {InterJournal, Complex Systems},
+  pages   = {1695},
+  year    = {2006}
+}
+
+@misc{rapidfuzz,
+  author       = {Bachmann, Max},
+  title        = {{RapidFuzz}: Rapid Fuzzy String Matching in {Python} and {C++}},
+  howpublished = {\url{https://github.com/rapidfuzz/RapidFuzz}},
+  year         = {2025},
+  note         = {Version 3.14}
+}
+
+@misc{arrow,
+  author       = {{Apache Software Foundation}},
+  title        = {{Apache Arrow}: A Cross-Language Development Platform for In-Memory Analytics},
+  howpublished = {\url{https://arrow.apache.org/}},
+  year         = {2025}
+}
+
+@misc{chdb,
+  author       = {{chDB Contributors}},
+  title        = {{chDB}: An In-Process {OLAP} {SQL} Engine Powered by {ClickHouse}},
+  howpublished = {\url{https://github.com/chdb-io/chdb}},
+  year         = {2025}
+}
+
+@misc{windowfunnel,
+  author       = {{ClickHouse, Inc.}},
+  title        = {Parametric Aggregate Functions: \texttt{windowFunnel}},
+  howpublished = {\url{https://clickhouse.com/docs/sql-reference/aggregate-functions/parametric-functions}},
+  year         = {2025}
+}
+
+@article{raasveldt2017hostage,
+  author  = {Raasveldt, Mark and M{\"u}hleisen, Hannes},
+  title   = {Don't Hold My Data Hostage -- A Case for Client Protocol Redesign},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {10},
+  number  = {10},
+  pages   = {1022--1033},
+  year    = {2017}
+}
+
+@inproceedings{francis2018cypher,
+  author    = {Francis, Nadime and Green, Alastair and Guagliardo, Paolo and Libkin, Leonid and Lindaaker, Tobias and Marsault, Victor and Plantikow, Stefan and Rydberg, Mats and Selmer, Petra and Taylor, Andr{\'e}s},
+  title     = {Cypher: An Evolving Query Language for Property Graphs},
+  booktitle = {Proceedings of the 2018 International Conference on Management of Data (SIGMOD)},
+  pages     = {1433--1445},
+  year      = {2018}
+}
+
+@inproceedings{deutsch2022gql,
+  author    = {Deutsch, Alin and Francis, Nadime and Green, Alastair and Hare, Keith and Li, Bei and Libkin, Leonid and Lindaaker, Tobias and Marsault, Victor and Martens, Wim and Michels, Jan and others},
+  title     = {Graph Pattern Matching in {GQL} and {SQL/PGQ}},
+  booktitle = {Proceedings of the 2022 International Conference on Management of Data (SIGMOD)},
+  pages     = {2246--2258},
+  year      = {2022}
+}
+
+@inproceedings{bayardo2007allpairs,
+  author    = {Bayardo, Roberto J. and Ma, Yiming and Srikant, Ramakrishnan},
+  title     = {Scaling Up All Pairs Similarity Search},
+  booktitle = {Proceedings of the 16th International Conference on World Wide Web (WWW)},
+  pages     = {131--140},
+  year      = {2007}
+}
+
+@misc{kuzurepo,
+  author       = {{K{\`u}zu Inc.}},
+  title        = {{K{\`u}zu}: Embedded Property Graph Database Management System (Repository, Archived October 2025)},
+  howpublished = {\url{https://github.com/kuzudb/kuzu}},
+  year         = {2025}
+}

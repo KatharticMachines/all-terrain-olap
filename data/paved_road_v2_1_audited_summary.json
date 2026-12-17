@@ -1,0 +1,77 @@
+{
+  "source_json": "data/paved_road_v2_1_audited_jarvis_results.json",
+  "threads": 16,
+  "timeout_s": 60,
+  "suites": {
+    "tpch": {
+      "total_queries": 22,
+      "engines": {
+        "duckdb_pypi": {
+          "completed": 22,
+          "total": 22,
+          "counts": {
+            "OK": 22,
+            "TIMEOUT": 0,
+            "OOM": 0,
+            "UNSUPPORTED": 0,
+            "ERROR": 0
+          },
+          "total_completed_ms": 1182.53,
+          "geomean_completed_ms": 42.57,
+          "geomean_timeout_oom_penalized_ms": 42.57,
+          "vmhwm_mb": 3319.59
+        },
+        "datafusion": {
+          "completed": 22,
+          "total": 22,
+          "counts": {
+            "OK": 22,
+            "TIMEOUT": 0,
+            "OOM": 0,
+            "UNSUPPORTED": 0,
+            "ERROR": 0
+          },
+          "total_completed_ms": 6192.31,
+          "geomean_completed_ms": 219.25,
+          "geomean_timeout_oom_penalized_ms": 219.25,
+          "vmhwm_mb": 6459.34
+        }
+      }
+    },
+    "clickbench": {
+      "total_queries": 43,
+      "engines": {
+        "duckdb_pypi": {
+          "completed": 43,
+          "total": 43,
+          "counts": {
+            "OK": 43,
+            "TIMEOUT": 0,
+            "OOM": 0,
+            "UNSUPPORTED": 0,
+            "ERROR": 0
+          },
+          "total_completed_ms": 1185.62,
+          "geomean_completed_ms": 10.27,
+          "geomean_timeout_oom_penalized_ms": 10.27,
+          "vmhwm_mb": 3552.24
+        },
+        "datafusion": {
+          "completed": 43,
+          "total": 43,
+          "counts": {
+            "OK": 43,
+            "TIMEOUT": 0,
+            "OOM": 0,
+            "UNSUPPORTED": 0,
+            "ERROR": 0
+          },
+          "total_completed_ms": 3754.03,
+          "geomean_completed_ms": 37.03,
+          "geomean_timeout_oom_penalized_ms": 37.03,
+          "vmhwm_mb": 4747.19
+        }
+      }
+    }
+  }
+}
